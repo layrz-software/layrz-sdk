@@ -159,6 +159,15 @@ _Device _$DeviceFromJson(Map<String, dynamic> json) => _Device(
       ? null
       : ModbusConfig.fromJson(json['modbus'] as Map<String, dynamic>),
   isSuspended: json['isSuspended'] as bool?,
+  suspendedAt: const LooseTimestampOrNullConverter().fromJson(
+    json['suspendedAt'],
+  ),
+  lastSuspendedAt: const LooseTimestampOrNullConverter().fromJson(
+    json['lastSuspendedAt'],
+  ),
+  lastReactivatedAt: const LooseTimestampOrNullConverter().fromJson(
+    json['lastReactivatedAt'],
+  ),
   hwModel: json['hwModel'] == null
       ? null
       : HwModel.fromJson(json['hwModel'] as Map<String, dynamic>),
@@ -207,6 +216,15 @@ Map<String, dynamic> _$DeviceToJson(_Device instance) => <String, dynamic>{
   'phone': instance.phone?.toJson(),
   'modbus': instance.modbus?.toJson(),
   'isSuspended': instance.isSuspended,
+  'suspendedAt': const LooseTimestampOrNullConverter().toJson(
+    instance.suspendedAt,
+  ),
+  'lastSuspendedAt': const LooseTimestampOrNullConverter().toJson(
+    instance.lastSuspendedAt,
+  ),
+  'lastReactivatedAt': const LooseTimestampOrNullConverter().toJson(
+    instance.lastReactivatedAt,
+  ),
   'hwModel': instance.hwModel?.toJson(),
   'hwModelId': instance.hwModelId,
   'macAddress': instance.macAddress,

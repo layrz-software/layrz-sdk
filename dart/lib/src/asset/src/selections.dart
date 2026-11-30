@@ -43,10 +43,19 @@ List<GqlField> get _assetWidgetFields => [
     ),
 ];
 
+/// Suspension selection: whether the asset is suspended and since when. A suspended asset does not store telemetry.
+List<GqlField> get _assetSuspensionFields => [
+  GqlField(name: 'isSuspended'),
+  GqlField(name: 'suspendedAt'),
+  GqlField(name: 'lastSuspendedAt'),
+  GqlField(name: 'lastReactivatedAt'),
+];
+
 /// Base asset selection shared by every operation.
 List<GqlField> _assetBaseFields(AssetVariant variant) => [
   GqlField(name: 'id'),
   GqlField(name: 'name'),
+  ..._assetSuspensionFields,
   if (variant != .mappit) ..._assetAuditFields,
   GqlField(name: 'plate'),
   GqlField(name: 'vin'),

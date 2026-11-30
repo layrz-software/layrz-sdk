@@ -1,5 +1,22 @@
 # Changelog
 
+## 4.33.0
+
+### Python
+
+* No changes in this release.
+
+### Dart
+
+* Added `suspendedAt`, `lastSuspendedAt` and `lastReactivatedAt` to `Asset` and `Device`, next to the existing `isSuspended`. `lastSuspendedAt` is kept after the entity is reactivated, while `suspendedAt` is cleared.
+* `Asset.fetchAll`, `Asset.fetch`, `Device.fetchAll`, `Device.fragment` and `Device.reducedFragment` now request `isSuspended` and the three dates. Until now `isSuspended` was in the model but no query selected it, so it always decoded to `null`.
+* Added `Asset.editSuspension`, a wrapper of the `editSuspension` mutation. It suspends or reactivates an asset, a device, or both. Each id travels with its flag, and the API takes one asset and one device per call.
+* Corrected the doc of `Device.isSuspended`, which said "asset".
+
+### Go
+
+* No changes in this release.
+
 ## 4.32.2
 
 ### Python
