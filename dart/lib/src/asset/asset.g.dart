@@ -147,6 +147,15 @@ _Asset _$AssetFromJson(Map<String, dynamic> json) => _Asset(
       ?.map((e) => e as String)
       .toList(),
   isSuspended: json['isSuspended'] as bool?,
+  suspendedAt: const LooseTimestampOrNullConverter().fromJson(
+    json['suspendedAt'],
+  ),
+  lastSuspendedAt: const LooseTimestampOrNullConverter().fromJson(
+    json['lastSuspendedAt'],
+  ),
+  lastReactivatedAt: const LooseTimestampOrNullConverter().fromJson(
+    json['lastReactivatedAt'],
+  ),
   createdAt: const LooseTimestampOrNullConverter().fromJson(json['createdAt']),
   createdBy: json['createdBy'] == null
       ? null
@@ -251,6 +260,15 @@ Map<String, dynamic> _$AssetToJson(_Asset instance) => <String, dynamic>{
   'geofences': instance.geofences?.map((e) => e.toJson()).toList(),
   'mappitSecondaryRoutesIds': instance.mappitSecondaryRoutesIds,
   'isSuspended': instance.isSuspended,
+  'suspendedAt': const LooseTimestampOrNullConverter().toJson(
+    instance.suspendedAt,
+  ),
+  'lastSuspendedAt': const LooseTimestampOrNullConverter().toJson(
+    instance.lastSuspendedAt,
+  ),
+  'lastReactivatedAt': const LooseTimestampOrNullConverter().toJson(
+    instance.lastReactivatedAt,
+  ),
   'createdAt': const LooseTimestampOrNullConverter().toJson(instance.createdAt),
   'createdBy': instance.createdBy?.toJson(),
   'updatedAt': const LooseTimestampOrNullConverter().toJson(instance.updatedAt),

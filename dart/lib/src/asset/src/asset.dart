@@ -190,6 +190,16 @@ abstract class Asset with _$Asset {
     /// [isSuspended] if the asset is suspended.
     bool? isSuspended,
 
+    /// [suspendedAt] is the date and time when the asset was suspended. It is cleared when the asset is
+    /// reactivated, use [lastSuspendedAt] to keep the date after that.
+    @LooseTimestampOrNullConverter() DateTime? suspendedAt,
+
+    /// [lastSuspendedAt] is the date and time of the last suspension, kept after the asset is reactivated.
+    @LooseTimestampOrNullConverter() DateTime? lastSuspendedAt,
+
+    /// [lastReactivatedAt] is the date and time of the last reactivation of the asset.
+    @LooseTimestampOrNullConverter() DateTime? lastReactivatedAt,
+
     /// [createdAt] is the date and time when the asset was created. Read-only; only selected by the ATS and standard
     /// variants.
     @LooseTimestampOrNullConverter() DateTime? createdAt,
@@ -418,6 +428,57 @@ abstract class Asset with _$Asset {
       onResponse?.call(.internalError);
       return false;
     }
+  }
+  // coverage:ignore-end
+
+  // coverage:ignore-start
+  /// [editSuspension] suspends or reactivates an asset, a device, or both in the same request.
+  ///
+  /// Each id travels with its flag: [suspendAsset] applies to [assetId] and [suspendDevice] applies to
+  /// [deviceId]. `true` suspends, `false` reactivates and `null` leaves the entity as it is. The API refuses an id
+  /// without its flag (and the other way around) with [ApiStatus.badRequest], and a [deviceId] that does not belong
+  /// to [assetId]. Suspended devices do not store telemetry.
+  ///
+  /// The API takes a single asset and a single device per call, so suspending several devices of an asset takes one
+  /// call per device.
+  static Future<bool> editSuspension({
+    /// [apiToken] is the API token to authenticate the request
+    required String apiToken,
+
+    /// [uri] is the URI of the API, must include the path.
+    required Uri uri,
+
+    /// [assetId] is the ID of the asset to suspend or reactivate. Requires [suspendAsset].
+    String? assetId,
+
+    /// [suspendAsset] is `true` to suspend the asset, `false` to reactivate it, `null` to leave it as it is.
+    bool? suspendAsset,
+
+    /// [deviceId] is the ID of the device to suspend or reactivate. Requires [suspendDevice].
+    String? deviceId,
+
+    /// [suspendDevice] is `true` to suspend the device, `false` to reactivate it, `null` to leave it as it is.
+    bool? suspendDevice,
+
+    /// [onResponse] is the callback to handle the response status
+    ValueChanged<ApiStatus>? onResponse,
+  }) {
+    assert((assetId == null) == (suspendAsset == null), 'assetId and suspendAsset must be sent together');
+    assert((deviceId == null) == (suspendDevice == null), 'deviceId and suspendDevice must be sent together');
+    assert(assetId != null || deviceId != null, 'At least one of assetId or deviceId is required');
+
+    return _runAssetStatusMutation(
+      apiToken: apiToken,
+      uri: uri,
+      onResponse: onResponse,
+      name: 'editSuspension',
+      variables: [
+        if (assetId != null) GqlVariable(name: 'assetId', value: assetId, type: .id),
+        if (assetId != null) GqlVariable(name: 'suspendAsset', value: suspendAsset, type: .boolean),
+        if (deviceId != null) GqlVariable(name: 'deviceId', value: deviceId, type: .id),
+        if (deviceId != null) GqlVariable(name: 'suspendDevice', value: suspendDevice, type: .boolean),
+      ],
+    );
   }
   // coverage:ignore-end
 

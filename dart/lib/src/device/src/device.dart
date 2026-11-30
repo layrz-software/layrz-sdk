@@ -65,8 +65,18 @@ abstract class Device with _$Device {
     /// [modbus] is the configuration of the modbus device.
     ModbusConfig? modbus,
 
-    /// [isSuspended] if the asset is suspended.
+    /// [isSuspended] if the device is suspended. A suspended device does not store telemetry.
     bool? isSuspended,
+
+    /// [suspendedAt] is the date and time when the device was suspended. It is cleared when the device is
+    /// reactivated, use [lastSuspendedAt] to keep the date after that.
+    @LooseTimestampOrNullConverter() DateTime? suspendedAt,
+
+    /// [lastSuspendedAt] is the date and time of the last suspension, kept after the device is reactivated.
+    @LooseTimestampOrNullConverter() DateTime? lastSuspendedAt,
+
+    /// [lastReactivatedAt] is the date and time of the last reactivation of the device.
+    @LooseTimestampOrNullConverter() DateTime? lastReactivatedAt,
 
     /// [hwModel] is the hardware model of the device.
     HwModel? hwModel,
@@ -135,6 +145,7 @@ abstract class Device with _$Device {
       GqlField(name: 'model', fragment: Model.reducedFragment),
       GqlField(name: 'hwModelId'),
       GqlField(name: 'hwModel', fragment: HwModel.reducedFragment),
+      ..._deviceSuspensionFields,
       GqlField(name: 'visionProfileId'),
       GqlField(
         name: 'phone',
@@ -194,10 +205,20 @@ abstract class Device with _$Device {
       GqlField(name: 'protocol', fragment: InboundProtocol.reducedFragment),
       GqlField(name: 'modelId'),
       GqlField(name: 'model', fragment: Model.reducedFragment),
+      ..._deviceSuspensionFields,
       GqlField(name: 'telemetry', fragment: DeviceTelemetry.fragment),
     ],
   );
   // coverage:ignore-end
+
+  /// [_deviceSuspensionFields] are the fields every listing and detail selection needs to know if the device is
+  /// suspended and since when.
+  static List<GqlField> get _deviceSuspensionFields => [
+    GqlField(name: 'isSuspended'),
+    GqlField(name: 'suspendedAt'),
+    GqlField(name: 'lastSuspendedAt'),
+    GqlField(name: 'lastReactivatedAt'),
+  ];
 
   // coverage:ignore-start
   /// [fetchAll] fetches all devices visible to the user. The returned devices carry a lightweight payload
@@ -265,6 +286,7 @@ abstract class Device with _$Device {
                         GqlField(name: 'protocol', fragment: InboundProtocol.reducedFragment),
                         GqlField(name: 'modelId'),
                         GqlField(name: 'model', fragment: Model.reducedFragment),
+                        ..._deviceSuspensionFields,
                         GqlField(name: 'telemetry', fragment: DeviceTelemetry.fragment),
                         ...?extraFields,
                       ],
