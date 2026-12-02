@@ -69,3 +69,50 @@ def test_non_json_serializable_input_returns_invalid_arguments() -> None:
 def test_nan_and_int_float_are_preserved() -> None:
   assert LclCore(script="GET_PARAM('a')", payload={'a': 3}).perform() == '3'
   assert LclCore(script="GET_PARAM('a')", payload={'a': 3.5}).perform() == '3.5'
+
+
+def test_musl_guard_raises_clear_error_on_perform(monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.setattr(_native, '_is_musl', lambda: True)
+  with pytest.raises(ImportError, match='not supported on musl') as info:
+    LclCore(script='1').perform()
+  assert 'python:3.13-slim' in str(info.value)
+  assert not _native.is_loaded()
+
+
+def test_musl_guard_ignores_library_override(monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.setenv(_native.LIBRARY_ENV_VAR, str(_native.library_path()))
+  monkeypatch.setattr(_native, '_is_musl', lambda: True)
+  with pytest.raises(ImportError, match='not supported on musl'):
+    _native.get_library()
+
+
+def test_import_still_works_on_musl() -> None:
+  code = (
+    'import layrz_sdk, layrz_sdk.lcl as l; from layrz_sdk.lcl import _native as n; '
+    'n._is_musl = lambda: True; assert not n.is_loaded(); '
+    "\ntry:\n  l.LclCore(script='1').perform()\nexcept ImportError as e:\n  assert 'musl' in str(e)"
+    '\nelse:\n  raise SystemExit(1)'
+  )
+  subprocess.run([sys.executable, '-I', '-c', code], check=True)
+
+
+def test_glibc_path_is_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.setattr(_native, '_is_musl', lambda: False)
+  assert LclCore(script='1').perform() == '1'
+  assert _native.is_loaded()
+
+
+def test_is_musl_detection(monkeypatch: pytest.MonkeyPatch) -> None:
+  monkeypatch.setattr(_native.sys, 'platform', 'darwin')
+  assert not _native._is_musl()
+
+  monkeypatch.setattr(_native.sys, 'platform', 'linux')
+  monkeypatch.setattr(_native.platform, 'libc_ver', lambda: ('glibc', '2.39'))
+  assert not _native._is_musl()
+
+  monkeypatch.setattr(_native.platform, 'libc_ver', lambda: ('', ''))
+  monkeypatch.setattr(_native.glob, 'glob', lambda pattern: ['/lib/ld-musl-x86_64.so.1'])
+  assert _native._is_musl()
+
+  monkeypatch.setattr(_native.glob, 'glob', lambda pattern: [])
+  assert not _native._is_musl()

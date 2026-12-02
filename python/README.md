@@ -33,10 +33,12 @@ Prebuilt wheels:
 - Linux x86_64 and aarch64 (`manylinux_2_28`, glibc).
 - macOS arm64 and x86_64 (macOS 12+).
 
-On any other platform (Alpine/musl, Windows, older glibc), pip installs the source distribution (sdist) and compiles the library during installation. The sdist embeds the Go source it needs, so no network access beyond the Go toolchain is required, and you need:
+The LCL engine (`LclCore`) is **not supported on musl-based systems such as Alpine Linux**: the Go shared library cannot be loaded there. On musl, the sdist installs without Go or a C compiler (the library build is skipped), `import layrz_sdk` works and everything except `LclCore.perform` is available; `LclCore.perform` raises `ImportError`. Use a glibc-based image such as `python:3.13-slim` if you need LCL. The `LAYRZ_SDK_LCL_LIB` override does not lift this limitation.
+
+On other platforms without a prebuilt wheel (for example Windows or older glibc), pip installs the source distribution (sdist) and compiles the library during installation. The sdist embeds the Go source it needs, so you need:
 
 - Go matching the version declared in `go/go.mod` (currently `1.27.0`).
-- A C compiler (`gcc` or `clang`; `musl-dev` on Alpine) and `CGO_ENABLED=1`.
+- A C compiler (`gcc` or `clang`) and `CGO_ENABLED=1`.
 
 ### Building from source
 
@@ -75,8 +77,10 @@ If you need more assistance, you can open an issue on the [Repository](https://g
 
 This project is licensed under the MIT License - see the [LICENSE](https://github.com/layrz-software/layrz-sdk/blob/main/LICENSE) file for details.
 
-This project is maintained by [Golden M](https://goldenm.com) with authorization of [Layrz LTD](https://layrz.com).
+Copyright © 2026 Layrz, Inc.
 
-## Who are you? / Want to work with us?
+## Who are we? / Want to work with us?
 
-<b>Golden M</b> is a software and hardware development company what is working on a new, innovative and disruptive technologies. For more information, contact us at [sales@goldenm.com](mailto:sales@goldenm.com) or via WhatsApp at [+(507)-6979-3073](https://wa.me/50769793073?text="From%20layrz-sdk%20python%20library.%20Hello").
+**Layrz, Inc.** is leading the next industrial revolution. We build Layrz, a modular, plug & play IoT platform that helps companies and industries monitor, automate and control their operations in real time, from sensors and alerts to decisions, across Latin America, the United States and Europe.
+
+Want to build with us? Contact us at [sales@layrz.com](mailto:sales@layrz.com) or via WhatsApp at [+(507)-6979-3073](https://wa.me/50769793073?text=From%20layrz-sdk%20python%20library.%20Hello).

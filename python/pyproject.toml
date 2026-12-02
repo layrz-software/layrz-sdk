@@ -1,23 +1,23 @@
 [project]
 name = "layrz-sdk"
-version = "4.35.0"
+version = "4.35.1"
 description = "Layrz SDK for Python"
-authors = [{ name = "Golden M, Inc.", email = "software@goldenm.com" }]
+authors = [{ name = "Layrz, Inc." }]
 requires-python = ">=3.13"
 
 maintainers = [
-  { name = "Kenny Mochizuki", email = "kenny@goldenm.com" },
-  { name = "Luis Reyes", email = "lreyes@goldenm.com" },
-  { name = "Kasen Li", email = "kli@goldenm.com" },
-  { name = "Miguel Zauzich", email = "miguel@goldenm.com" },
-  { name = "Angel Prieto", email = "aprieto@goldenm.com" },
+  { name = "Kenny Mochizuki", email = "kenny@layrz.com" },
+  { name = "Luis Reyes" },
+  { name = "Kasen Li" },
+  { name = "Miguel Zauzich" },
+  { name = "Angel Prieto" },
 ]
 
 readme = "README.md"
 
 license = "MIT"
 
-keywords = ["sdk", "goldenm", "lcl", "layrz compute language", "layrz"]
+keywords = ["sdk", "lcl", "layrz compute language", "layrz"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.13",
