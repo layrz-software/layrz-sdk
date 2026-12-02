@@ -43,6 +43,14 @@ The parity fixtures under `go/reports/testdata/parity/` are produced by the Pyth
 cd python && uv run python -I ../go/reports/testdata/parity/generate_fixtures.py
 ```
 
+### Generated Data (Go time zones)
+
+The embedded time zone database `go/lcl/internal/tzdb/{zoneinfo.zip,VERSION}` is built from the Python `tzdata` package pinned in `python/uv.lock` and must never be hand-edited. Regenerate it whenever that pin changes:
+
+```bash
+cd python && uv run python -I ../go/lcl/internal/tzdb/generate_zoneinfo.py
+```
+
 ### Generated Code (Dart)
 
 The Dart icon registry (`dart/lib/src/icons/{classes,mapping}.g.dart`) is generated from Material Design Icons. Regenerate when MDI updates:
