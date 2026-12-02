@@ -33,10 +33,12 @@ Prebuilt wheels:
 - Linux x86_64 and aarch64 (`manylinux_2_28`, glibc).
 - macOS arm64 and x86_64 (macOS 12+).
 
-On any other platform (Alpine/musl, Windows, older glibc), pip installs the source distribution (sdist) and compiles the library during installation. The sdist embeds the Go source it needs, so no network access beyond the Go toolchain is required, and you need:
+The LCL engine (`LclCore`) is **not supported on musl-based systems such as Alpine Linux**: the Go shared library cannot be loaded there. On musl, the sdist installs without Go or a C compiler (the library build is skipped), `import layrz_sdk` works and everything except `LclCore.perform` is available; `LclCore.perform` raises `ImportError`. Use a glibc-based image such as `python:3.13-slim` if you need LCL. The `LAYRZ_SDK_LCL_LIB` override does not lift this limitation.
+
+On other platforms without a prebuilt wheel (for example Windows or older glibc), pip installs the source distribution (sdist) and compiles the library during installation. The sdist embeds the Go source it needs, so you need:
 
 - Go matching the version declared in `go/go.mod` (currently `1.27.0`).
-- A C compiler (`gcc` or `clang`; `musl-dev` on Alpine) and `CGO_ENABLED=1`.
+- A C compiler (`gcc` or `clang`) and `CGO_ENABLED=1`.
 
 ### Building from source
 
