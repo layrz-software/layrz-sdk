@@ -554,7 +554,7 @@ enum ReferenceCategory {
 
   /// The translation key for this category value.
   ///
-  /// Defined by the Layrz team and intended for use with the Layrz
+  /// Defined by the Golden M team and intended for use with the Layrz
   /// translation system.
   String get translationKey => 'references.categories.${toString()}';
 }
