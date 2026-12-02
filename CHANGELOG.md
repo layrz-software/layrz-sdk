@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 4.35.2
+
+### Python
+
+* No changes in this release (version aligned).
+
+### Dart
+
+* No changes in this release (version aligned).
 
 ### Go
 
