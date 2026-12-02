@@ -1,9 +1,11 @@
 // Package tzdb resolves IANA time zone names for the LCL engine.
 //
-// Lookups try the host zoneinfo directories first and fall back to an embedded copy of the database generated from
-// the Python tzdata package (see README.md). Go's own embedded database (time/tzdata) and the zoneinfo.zip that
-// ships with the Go toolchain are deliberately never used: they are built with backzone data, so zones such as
-// Europe/Amsterdam carry pre-1970 history that Python's tzdata does not have.
+// Lookups try an embedded copy of the database generated from the Python tzdata package first (see README.md) and
+// consult the host zoneinfo directories only for zones the embedded data does not contain, so results never depend
+// on the host. Go's own embedded database (time/tzdata) and the zoneinfo.zip that ships with the Go toolchain are
+// deliberately never used, and the host copy must not win over the embedded one: they are built with backzone data
+// (as are Debian and Ubuntu's tzdata packages), so zones such as Europe/Amsterdam carry pre-1970 history that
+// Python's tzdata does not have.
 package tzdb
 
 import (
@@ -18,15 +20,15 @@ import (
 var ErrNotFound = errors.New("unknown time zone")
 
 var (
-	cache         sync.Map // zone name -> *time.Location
-	systemEnabled = true   // false forces the embedded database (tests)
-	systemMu      sync.RWMutex
+	cache        sync.Map // zone name -> *time.Location
+	systemMu     sync.RWMutex
+	systemReader = readSystem // host zoneinfo lookup; replaceable by tests
 )
 
 // Load returns the location for an IANA zone name.
 //
 // "" and "UTC" yield time.UTC and "Local" yields time.Local, like time.LoadLocation. Any other name is read from the
-// host zoneinfo database when available and from the embedded database otherwise. Results are cached. When the zone
+// embedded database and, only when the embedded data does not contain it, from the host zoneinfo database. Results are cached. When the zone
 // cannot be found the returned error wraps ErrNotFound.
 func Load(name string) (*time.Location, error) {
 	switch name {
@@ -38,7 +40,10 @@ func Load(name string) (*time.Location, error) {
 	if cached, ok := cache.Load(name); ok {
 		return cached.(*time.Location), nil //nolint:forcetypeassert // only *time.Location is stored
 	}
-	loc, err := loadWith(name, readSystem)
+	systemMu.RLock()
+	system := systemReader
+	systemMu.RUnlock()
+	loc, err := loadWith(name, system)
 	if err != nil {
 		return nil, err
 	}
@@ -46,27 +51,28 @@ func Load(name string) (*time.Location, error) {
 	return actual.(*time.Location), nil //nolint:forcetypeassert // only *time.Location is stored
 }
 
-// loadWith resolves a zone with the given system reader (nil data means "not available") and the embedded database.
+// loadWith resolves a zone from the embedded database first and, only when the embedded data does not contain the
+// name, with the given system reader (nil data means "not available").
 func loadWith(name string, system func(string) []byte) (*time.Location, error) {
 	if !validName(name) {
 		return nil, fmt.Errorf("%w: %s", ErrNotFound, name)
 	}
+	data, err := readEmbedded(name)
+	if err == nil {
+		loc, lerr := time.LoadLocationFromTZData(name, data)
+		if lerr != nil {
+			return nil, fmt.Errorf("embedded zone %s: %w", name, lerr)
+		}
+		return loc, nil
+	}
 	if system != nil {
 		if data := system(name); data != nil {
-			if loc, err := time.LoadLocationFromTZData(name, data); err == nil {
+			if loc, lerr := time.LoadLocationFromTZData(name, data); lerr == nil {
 				return loc, nil
 			}
 		}
 	}
-	data, err := readEmbedded(name)
-	if err != nil {
-		return nil, fmt.Errorf("%w: %s", ErrNotFound, name)
-	}
-	loc, err := time.LoadLocationFromTZData(name, data)
-	if err != nil {
-		return nil, fmt.Errorf("embedded zone %s: %w", name, err)
-	}
-	return loc, nil
+	return nil, fmt.Errorf("%w: %s", ErrNotFound, name)
 }
 
 // validName rejects names that could escape the zoneinfo directory.
@@ -82,11 +88,14 @@ func validName(name string) bool {
 	return true
 }
 
-// SetSystemLookup enables or disables the host zoneinfo lookup and clears the cache. It exists so tests can force
-// the embedded database; production code never calls it.
-func SetSystemLookup(enabled bool) {
+// SetSystemReader replaces the host zoneinfo lookup (nil restores the default) and clears the cache. It exists so
+// tests can inject host data; production code never calls it.
+func SetSystemReader(read func(string) []byte) {
+	if read == nil {
+		read = readSystem
+	}
 	systemMu.Lock()
-	systemEnabled = enabled
+	systemReader = read
 	systemMu.Unlock()
 	cache.Clear()
 }

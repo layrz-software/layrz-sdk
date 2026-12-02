@@ -14,14 +14,8 @@ var systemDirs = []string{
 }
 
 // readSystem returns the TZif bytes of a zone from the ZONEINFO directory or the standard host directories, or nil
-// when the host has no such file (or system lookups are disabled).
+// when the host has no such file.
 func readSystem(name string) []byte {
-	systemMu.RLock()
-	enabled := systemEnabled
-	systemMu.RUnlock()
-	if !enabled {
-		return nil
-	}
 	dirs := systemDirs
 	if env := os.Getenv("ZONEINFO"); env != "" {
 		dirs = append([]string{env}, dirs...)

@@ -22,33 +22,54 @@ func TestEmbeddedMatchesPythonTzdata(t *testing.T) {
 	}
 }
 
-func TestLoadFallsBackToEmbedded(t *testing.T) {
-	missing := func(string) []byte { return nil }
-	loc, err := loadWith("America/Mexico_City", missing)
+// fixedOffsetReader returns a system reader that serves a fixed-offset zone for every name, to prove who wins.
+func fixedOffsetReader(t *testing.T) func(string) []byte {
+	t.Helper()
+	data, err := readEmbedded("Etc/GMT-5")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if loc.String() != "America/Mexico_City" {
-		t.Fatalf("name = %q", loc.String())
+	return func(string) []byte { return data }
+}
+
+func TestLoadPrefersEmbeddedOverSystem(t *testing.T) {
+	called := false
+	data := fixedOffsetReader(t)
+	loc, err := loadWith("Europe/Amsterdam", func(n string) []byte { called = true; return data(n) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	if called {
+		t.Fatal("system reader consulted although the zone is embedded")
+	}
+	if got := time.Unix(amsterdamEpoch, 0).In(loc).Format("2006-01-02 15:04:05 MST"); got != "1906-08-16 20:26:40 WET" {
+		t.Fatalf("got %q, want embedded data", got)
 	}
 }
 
-func TestLoadPrefersSystemData(t *testing.T) {
-	embedded, err := readEmbedded("Asia/Tokyo")
+func TestLoadFallsBackToSystem(t *testing.T) {
+	data, err := readEmbedded("Asia/Tokyo")
 	if err != nil {
 		t.Fatal(err)
 	}
-	called := false
-	loc, err := loadWith("Asia/Tokyo", func(string) []byte { called = true; return embedded })
-	if err != nil || !called || loc == nil {
-		t.Fatalf("system reader not used: called=%v err=%v", called, err)
+	loc, err := loadWith("Host/Only", func(string) []byte { return data })
+	if err != nil || loc == nil || loc.String() != "Host/Only" {
+		t.Fatalf("host-only zone not resolved: %v, %v", loc, err)
 	}
 }
 
 func TestLoadIgnoresCorruptSystemData(t *testing.T) {
-	loc, err := loadWith("Asia/Tokyo", func(string) []byte { return []byte("garbage") })
-	if err != nil || loc == nil {
-		t.Fatalf("corrupt system data must fall back to embedded: %v", err)
+	if _, err := loadWith("Host/Only", func(string) []byte { return []byte("garbage") }); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("err = %v, want ErrNotFound", err)
+	}
+}
+
+func TestLoadUnknownEverywhere(t *testing.T) {
+	if _, err := loadWith("Not/AZone", func(string) []byte { return nil }); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("err = %v, want ErrNotFound", err)
+	}
+	if _, err := loadWith("Not/AZone", nil); !errors.Is(err, ErrNotFound) {
+		t.Fatalf("nil system: err = %v, want ErrNotFound", err)
 	}
 }
 
@@ -70,8 +91,6 @@ func TestLoadSpecialNames(t *testing.T) {
 }
 
 func TestLoadCaches(t *testing.T) {
-	SetSystemLookup(false)
-	t.Cleanup(func() { SetSystemLookup(true) })
 	a, err := Load("Europe/Madrid")
 	if err != nil {
 		t.Fatal(err)
@@ -82,9 +101,9 @@ func TestLoadCaches(t *testing.T) {
 	}
 }
 
-func TestSystemLookupDisabledUsesEmbedded(t *testing.T) {
-	SetSystemLookup(false)
-	t.Cleanup(func() { SetSystemLookup(true) })
+func TestLoadIgnoresConflictingSystemReader(t *testing.T) {
+	SetSystemReader(fixedOffsetReader(t))
+	t.Cleanup(func() { SetSystemReader(nil) })
 	loc, err := Load("Europe/Amsterdam")
 	if err != nil {
 		t.Fatal(err)
@@ -107,10 +126,11 @@ func TestZoneinfoEnvDirectory(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("ZONEINFO", dir)
+	SetSystemReader(nil) // reset the cache
 	if _, err := Load("Custom/Zone"); err != nil {
 		t.Fatalf("zone from ZONEINFO dir: %v", err)
 	}
-	SetSystemLookup(true) // reset the cache
+	SetSystemReader(nil)
 }
 
 func TestVersion(t *testing.T) {

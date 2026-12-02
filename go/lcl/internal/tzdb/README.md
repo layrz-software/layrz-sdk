@@ -3,13 +3,20 @@
 Embedded IANA time zone database used by the Go LCL engine (`UNIX_TO_STR`, `STR_TO_UNIX` and every other function
 that takes a zone name).
 
-## Why not `time/tzdata`
+## Lookup order
 
-Go's embedded database (and the `zoneinfo.zip` shipped with the Go toolchain) is built with backzone data, so
-`Europe/Amsterdam` has its own pre-1970 history (`AMT`). The Python `tzdata` package, which the Python reference
-engine uses, is built without backzone (`Europe/Amsterdam` is a link to Brussels, `WET`). To keep Go and Python
-output identical on hosts without system zoneinfo, `tzdb.Load` looks at the host zoneinfo directories first and then
-falls back to `zoneinfo.zip`, which is generated from the Python `tzdata` package.
+`tzdb.Load` resolves a zone from the embedded `zoneinfo.zip` first. Only a zone name that is missing from the
+embedded data is looked up in the host zoneinfo directories (`ZONEINFO`, `/usr/share/zoneinfo`, ...). A name found
+nowhere returns an error wrapping `ErrNotFound`.
+
+## Why embedded first, and why not `time/tzdata`
+
+The results must not depend on the host. Go's embedded database (and the `zoneinfo.zip` shipped with the Go
+toolchain) is built with backzone data, and so is the `tzdata` package of Debian and Ubuntu, so `Europe/Amsterdam`
+has its own pre-1970 history (`AMT`) there. The Python `tzdata` package, which the Python reference engine uses, is
+built without backzone (`Europe/Amsterdam` is a link to Brussels, `WET`). Reading the host first made parity case
+1175 fail on Ubuntu runners. The embedded zip is generated from the Python `tzdata` package, and rules update by
+regenerating it in an SDK release, never through the host.
 
 ## Contents
 
