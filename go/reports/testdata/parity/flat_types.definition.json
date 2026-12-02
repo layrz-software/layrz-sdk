@@ -1,0 +1,269 @@
+{
+  "name": "flat_types",
+  "pages": [
+    {
+      "name": "Types",
+      "headers": [
+        {
+          "content": "Name",
+          "color": "#1565c0",
+          "align": "left",
+          "bold": true,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Count",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Ratio",
+          "color": "#ffeb3b",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Active",
+          "color": "#ffffff",
+          "align": "right",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "When",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": true,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Price",
+          "color": "#2e7d32",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "header_rows": [],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "Alpha",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": true,
+              "lock": false
+            },
+            {
+              "content": 42,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "right",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 3.14159,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "center",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": true,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "bool",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "2024-01-02T03:04:05Z",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 1234.5,
+              "color": "#e8f5e9",
+              "text_color": null,
+              "align": "left",
+              "data_type": "currency",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "$",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "Beta",
+              "color": "#ffcdd2",
+              "text_color": null,
+              "align": "justify",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "17",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 2,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": false,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "bool",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": true,
+              "lock": false
+            },
+            {
+              "content": "2023-12-31T23:59:58-05:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "%d/%m/%Y %H:%M",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": -99.999,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "currency",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "EUR",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "Ünïcødé ñ 日本語",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 0,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 0,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "bool",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "freeze_header": false
+    },
+    {
+      "name": "Second page",
+      "headers": [
+        {
+          "content": "Only",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "header_rows": [],
+      "rows": [],
+      "freeze_header": false
+    }
+  ]
+}

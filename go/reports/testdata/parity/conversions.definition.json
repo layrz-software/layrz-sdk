@@ -1,0 +1,646 @@
+{
+  "name": "conversions",
+  "pages": [
+    {
+      "name": "Conversions",
+      "headers": [
+        {
+          "content": "Value",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "header_rows": [],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "1.5",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1.9,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "7",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": " +1_000 ",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "abc",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 3,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "1e3",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 0,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "bool",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "bool",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "false",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "bool",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": null,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": true,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 0.30000000000000004,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1.0,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1e+16,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1e-05,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1234.5,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "currency",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "$",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "1999-12-31T23:00:00-05:30",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2000-01-01T00:00:00Z",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "%A %d %B %Y",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%Y]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%m]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%d]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%H]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%M]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%S]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%y]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%b]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%B]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%a]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%A]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%p]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%I]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%f]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%z]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%Z]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%j]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "[%%]",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "2024-03-09T07:05:04.123456+02:00",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "datetime",
+              "datetime_format": "%Y %m %d %H %M %S %y %b %B %a %A %p %I %f %z %Z %j %%",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "freeze_header": false
+    }
+  ]
+}

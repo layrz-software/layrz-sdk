@@ -1,0 +1,364 @@
+{
+  "name": "formulas_and_urls",
+  "pages": [
+    {
+      "name": "Tokens",
+      "headers": [
+        {
+          "content": "Token",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "header_rows": [],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "=1+1",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "{=SUM(A1:A2)}",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "=STDEV.S(A1:A2)",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "http://x.com/a b",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "https://x.com/p#frag",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "mailto:a@b.c",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "internal:Sheet1!A1",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "ftp://f.org",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "HTTP://upper.com",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "http://x.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "freeze_header": false
+    },
+    {
+      "name": "Header tokens",
+      "headers": [
+        {
+          "content": "=2+2",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "http://h.com",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": 42,
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": 1.5,
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": true,
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": null,
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "{=SUM(1,2)}",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "header_rows": [],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": "v",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "freeze_header": false
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "sheets": [
+    {
+      "name": "Dark",
+      "freeze_rows": 0,
+      "protected": false,
+      "merges": [],
+      "columns": {
+        "A": 15.140625,
+        "B": 15.140625,
+        "C": 15.140625,
+        "D": 15.140625,
+        "E": 15.140625,
+        "F": 15.140625,
+        "G": 15.140625,
+        "H": 15.140625,
+        "I": 15.140625,
+        "J": 15.140625,
+        "K": 15.140625
+      },
+      "rows": {},
+      "cells": {
+        "A1": {
+          "type": "string",
+          "value": "#000000",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "FFFFFF",
+            "fill": "000000",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B1": {
+          "type": "string",
+          "value": "#1A1A2E",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "1A1A2E",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C1": {
+          "type": "string",
+          "value": "#333333",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "FFFFFF",
+            "fill": "333333",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D1": {
+          "type": "string",
+          "value": "#7f7f7f",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "7F7F7F",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "E1": {
+          "type": "string",
+          "value": "#808080",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "000000",
+            "fill": "808080",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "F1": {
+          "type": "string",
+          "value": "#ffffff",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "G1": {
+          "type": "string",
+          "value": "#FF0000",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "FFFFFF",
+            "fill": "FF0000",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "H1": {
+          "type": "string",
+          "value": "#00ff00",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "00FF00",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "I1": {
+          "type": "string",
+          "value": "#0000ff",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "FFFFFF",
+            "fill": "0000FF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "J1": {
+          "type": "string",
+          "value": "#ffff00",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFF00",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "K1": {
+          "type": "string",
+          "value": "#AbCdEf",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "000000",
+            "fill": "ABCDEF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A2": {
+          "type": "string",
+          "value": "cell #000000",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "000000",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B2": {
+          "type": "string",
+          "value": "cell #1A1A2E",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "1A1A2E",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C2": {
+          "type": "string",
+          "value": "cell #333333",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "333333",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D2": {
+          "type": "string",
+          "value": "cell #7f7f7f",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "7F7F7F",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "E2": {
+          "type": "string",
+          "value": "cell #808080",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "808080",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "F2": {
+          "type": "string",
+          "value": "cell #ffffff",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "G2": {
+          "type": "string",
+          "value": "cell #FF0000",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "FF0000",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "H2": {
+          "type": "string",
+          "value": "cell #00ff00",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "00FF00",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "I2": {
+          "type": "string",
+          "value": "cell #0000ff",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "0000FF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "J2": {
+          "type": "string",
+          "value": "cell #ffff00",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFF00",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "K2": {
+          "type": "string",
+          "value": "cell #AbCdEf",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "ABCDEF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A3": {
+          "type": "number",
+          "value": 0,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "000000",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B3": {
+          "type": "number",
+          "value": 1,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "1A1A2E",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C3": {
+          "type": "number",
+          "value": 2,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "333333",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D3": {
+          "type": "number",
+          "value": 3,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "7F7F7F",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "E3": {
+          "type": "number",
+          "value": 4,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "808080",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "F3": {
+          "type": "number",
+          "value": 5,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "G3": {
+          "type": "number",
+          "value": 6,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "FF0000",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "H3": {
+          "type": "number",
+          "value": 7,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "00FF00",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "I3": {
+          "type": "number",
+          "value": 8,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "0000FF",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "J3": {
+          "type": "number",
+          "value": 9,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFF00",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "K3": {
+          "type": "number",
+          "value": 10,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "ABCDEF",
+            "h_align": "right",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        }
+      }
+    }
+  ]
+}

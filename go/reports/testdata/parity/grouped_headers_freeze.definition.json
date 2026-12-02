@@ -1,0 +1,380 @@
+{
+  "name": "grouped_headers_freeze",
+  "pages": [
+    {
+      "name": "Grouped",
+      "headers": [
+        {
+          "content": "Asset",
+          "color": "#263238",
+          "align": "center",
+          "bold": true,
+          "colspan": 1,
+          "rowspan": 2
+        },
+        {
+          "content": "Max",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Avg",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Used",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Left",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        }
+      ],
+      "header_rows": [
+        [
+          {
+            "content": "Asset",
+            "color": "#263238",
+            "align": "center",
+            "bold": true,
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "content": "Speed",
+            "color": "#0277bd",
+            "align": "center",
+            "bold": false,
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "content": "Fuel",
+            "color": "#ef6c00",
+            "align": "left",
+            "bold": false,
+            "colspan": 2,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "content": "Max",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Avg",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Used",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Left",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "Truck 1",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 98.5,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 61,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 40.25,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 12,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "Truck 2",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": true,
+              "lock": false
+            },
+            {
+              "content": 80,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 55,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 30.0,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "float",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 9,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "freeze_header": true
+    },
+    {
+      "name": "Three levels",
+      "headers": [
+        {
+          "content": "Asset",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 3
+        },
+        {
+          "content": "Max",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Avg",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 1
+        },
+        {
+          "content": "Fuel",
+          "color": "#ffffff",
+          "align": "center",
+          "bold": false,
+          "colspan": 1,
+          "rowspan": 2
+        }
+      ],
+      "header_rows": [
+        [
+          {
+            "content": "Asset",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 3
+          },
+          {
+            "content": "Telemetry",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 3,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "content": "Speed",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "content": "Fuel",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ],
+        [
+          {
+            "content": "Max",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Avg",
+            "color": "#ffffff",
+            "align": "center",
+            "bold": false,
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "A",
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "str",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 1,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 2,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            },
+            {
+              "content": 3,
+              "color": "#ffffff",
+              "text_color": null,
+              "align": "left",
+              "data_type": "int",
+              "datetime_format": "%Y-%m-%d %H:%M:%S",
+              "currency_symbol": "",
+              "bold": false,
+              "lock": false
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "freeze_header": true
+    }
+  ]
+}

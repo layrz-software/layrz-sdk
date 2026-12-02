@@ -1,0 +1,575 @@
+{
+  "sheets": [
+    {
+      "name": "Grouped",
+      "freeze_rows": 2,
+      "protected": false,
+      "merges": [
+        "A1:A2",
+        "B1:C1",
+        "D1:E1"
+      ],
+      "columns": {
+        "A": 9.710938,
+        "B": 6.140625,
+        "C": 6.140625,
+        "D": 7.855469,
+        "E": 7.855469
+      },
+      "rows": {},
+      "cells": {
+        "A1": {
+          "type": "string",
+          "value": "Asset",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "FFFFFF",
+            "fill": "263238",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B1": {
+          "type": "string",
+          "value": "Speed",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "0277BD",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C1": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "FFFFFF",
+            "fill": "0277BD",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D1": {
+          "type": "string",
+          "value": "Fuel",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "EF6C00",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "E1": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "EF6C00",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A2": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "FFFFFF",
+            "fill": "263238",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B2": {
+          "type": "string",
+          "value": "Max",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C2": {
+          "type": "string",
+          "value": "Avg",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D2": {
+          "type": "string",
+          "value": "Used",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "E2": {
+          "type": "string",
+          "value": "Left",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A3": {
+          "type": "string",
+          "value": "Truck 1",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B3": {
+          "type": "number",
+          "value": 98.5,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "0.00"
+          }
+        },
+        "C3": {
+          "type": "number",
+          "value": 61,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D3": {
+          "type": "number",
+          "value": 40.25,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "0.00"
+          }
+        },
+        "E3": {
+          "type": "string",
+          "value": "12",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A4": {
+          "type": "string",
+          "value": "Truck 2",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": true,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B4": {
+          "type": "number",
+          "value": 80,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C4": {
+          "type": "string",
+          "value": "55",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D4": {
+          "type": "number",
+          "value": 30,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "0.00"
+          }
+        },
+        "E4": {
+          "type": "number",
+          "value": 9,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        }
+      }
+    },
+    {
+      "name": "Three levels",
+      "freeze_rows": 3,
+      "protected": false,
+      "merges": [
+        "A1:A3",
+        "B1:D1",
+        "B2:C2",
+        "D2:D3"
+      ],
+      "columns": {
+        "A": 9.710938,
+        "B": 6.140625,
+        "C": 6.140625,
+        "D": 7.855469
+      },
+      "rows": {},
+      "cells": {
+        "A1": {
+          "type": "string",
+          "value": "Asset",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B1": {
+          "type": "string",
+          "value": "Telemetry",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C1": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D1": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A2": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B2": {
+          "type": "string",
+          "value": "Speed",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C2": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D2": {
+          "type": "string",
+          "value": "Fuel",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A3": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B3": {
+          "type": "string",
+          "value": "Max",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C3": {
+          "type": "string",
+          "value": "Avg",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D3": {
+          "type": "blank",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "center",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A4": {
+          "type": "string",
+          "value": "A",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B4": {
+          "type": "number",
+          "value": 1,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "C4": {
+          "type": "number",
+          "value": 2,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "D4": {
+          "type": "number",
+          "value": 3,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@ To use this package, add it to your project:
 go get github.com/layrz-software/layrz-sdk/go/v4
 ```
 
-Requires Go `1.25.5` or later.
+Requires Go `1.27.0` or later.
 
 ## FAQ
 
@@ -26,7 +26,7 @@ All packages developed by [Layrz](https://layrz.com) are prefixed with `layrz`, 
 
 This is the Go side of the multi-language Layrz SDK monorepo, which also ships a Python SDK (published on PyPI as `layrz-sdk`) and a Dart/Flutter SDK (`layrz_sdk` on pub.dev).
 
-<b>What's inside:</b> Go structs mirroring the Python entities with JSON struct tags (`entities/`), string-based enum types (`enums/`), and custom marshaling wrappers for Time, Duration, Unix timestamps and UUID (`types/`) — converting Layrz API and platform payloads into typed Go objects. More information about our SDKs can be found in our [documentation](https://developers.layrz.com/Kits/Sdk).
+<b>What's inside:</b> Go structs mirroring the Python entities with JSON struct tags (`entities/`), string-based enum types (`enums/`), custom marshaling wrappers for Time, Duration, Unix timestamps and UUID (`types/`), and a report engine with JSON and XLSX export built on excelize (`reports/`) — converting Layrz API and platform payloads into typed Go objects. More information about our SDKs can be found in our [documentation](https://developers.layrz.com/Kits/Sdk).
 
 ### I have a question, how can I contact you?
 

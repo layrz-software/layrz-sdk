@@ -1,0 +1,268 @@
+{
+  "name": "grouped_headers_freeze",
+  "pages": [
+    {
+      "name": "Grouped",
+      "headers": [
+        {
+          "content": "Asset",
+          "text_color": "#ffffff",
+          "color": "#263238"
+        },
+        {
+          "content": "Max",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Avg",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Used",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Left",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "Truck 1",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 98.5,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            },
+            {
+              "content": 61,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 40.25,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            },
+            {
+              "content": 12,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "Truck 2",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 80,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 55,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 30.0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            },
+            {
+              "content": 9,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "header_rows": [
+        [
+          {
+            "content": "Asset",
+            "text_color": "#ffffff",
+            "color": "#263238",
+            "colspan": 1,
+            "rowspan": 2
+          },
+          {
+            "content": "Speed",
+            "text_color": "#ffffff",
+            "color": "#0277bd",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "content": "Fuel",
+            "text_color": "#000000",
+            "color": "#ef6c00",
+            "colspan": 2,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "content": "Max",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Avg",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Used",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Left",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Three levels",
+      "headers": [
+        {
+          "content": "Asset",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Max",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Avg",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Fuel",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "A",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 1,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 2,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 3,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        }
+      ],
+      "header_rows": [
+        [
+          {
+            "content": "Asset",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 3
+          },
+          {
+            "content": "Telemetry",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 3,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "content": "Speed",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "content": "Fuel",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 2
+          }
+        ],
+        [
+          {
+            "content": "Max",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "content": "Avg",
+            "text_color": "#000000",
+            "color": "#ffffff",
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      ]
+    }
+  ]
+}

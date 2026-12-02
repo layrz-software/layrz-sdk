@@ -1,0 +1,100 @@
+{
+  "name": "wide_and_empty",
+  "pages": [
+    {
+      "name": "Wide",
+      "headers": [
+        {
+          "content": "Wide",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Empty",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "x",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "short",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        }
+      ]
+    },
+    {
+      "name": "Only empty",
+      "headers": [],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        }
+      ]
+    }
+  ]
+}

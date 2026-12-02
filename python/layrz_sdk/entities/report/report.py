@@ -2,8 +2,8 @@ import logging
 import os
 import time
 import warnings
+from io import BytesIO
 from pathlib import Path
-from subprocess import call
 from typing import Any, Literal, Optional, Self, overload
 
 import xlsxwriter
@@ -13,10 +13,12 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from layrz_sdk.helpers.color import use_black
 
 from .custom_report_page import CustomReportPage
+from .encryption import encrypt_xlsx, validate_password
 from .header_layout import layout_header_grid, leaf_headers
 from .report_data_type import ReportDataType
 from .report_format import ReportFormat
 from .report_page import ReportPage
+from .sheet_names import unique_sheet_names
 
 log = logging.getLogger(__name__)
 DEFAULT_FONT = 'Calibri'
@@ -60,7 +62,7 @@ class Report(BaseModel):
     path: Path | str,
     export_format: Literal[ReportFormat.MICROSOFT_EXCEL] = ReportFormat.MICROSOFT_EXCEL,
     password: str | None = None,
-    msoffice_crypt_path: str = '/opt/msoffice/bin/msoffice-crypt.exe',
+    msoffice_crypt_path: str | None = None,
   ) -> Path: ...
 
   @overload
@@ -69,7 +71,7 @@ class Report(BaseModel):
     path: Path | str,
     export_format: Literal[ReportFormat.JSON] = ReportFormat.JSON,
     password: str | None = None,
-    msoffice_crypt_path: str = '/opt/msoffice/bin/msoffice-crypt.exe',
+    msoffice_crypt_path: str | None = None,
   ) -> dict[str, Any]: ...
 
   def export(
@@ -77,7 +79,7 @@ class Report(BaseModel):
     path: Path | str,
     export_format: ReportFormat | None = None,
     password: str | None = None,
-    msoffice_crypt_path: str = '/opt/msoffice/bin/msoffice-crypt.exe',
+    msoffice_crypt_path: str | None = None,
   ) -> Path | dict[str, Any]:
     """
     Export report to file
@@ -85,10 +87,11 @@ class Report(BaseModel):
     :param path: Path or string to save the report
     :param export_format: Format to export the report
     :param password: Password to protect the file (Only works with Microsoft Excel format)
-    :param msoffice_crypt_path: Path to the msoffice-crypt.exe executable, used to encrypt the file
+    :param msoffice_crypt_path: Deprecated and ignored, files are encrypted in memory. Kept for backwards compatibility
     :return: Full path of the exported file or JSON representation of the report
 
     :raises AttributeError: If the export format is not supported
+    :raises ValueError: If the password is longer than 255 UTF-16 units (Microsoft Excel format only)
     """
     if export_format:
       if export_format == ReportFormat.MICROSOFT_EXCEL:
@@ -188,35 +191,35 @@ class Report(BaseModel):
     Export to Microsoft Excel (.xlsx)
 
     :param path: Path to save the report
-    :param password: Password to protect the file
-    :param msoffice_crypt_path: Path to the msoffice-crypt.exe executable, used to encrypt the file
+    :param password: Password to protect the file. Empty or `None` writes a plain file
+    :param msoffice_crypt_path: Deprecated and ignored, files are encrypted in memory. Kept for backwards compatibility
 
     :return: Full path of the exported file
 
-    :raises AttributeError: If the export format is not supported
+    :raises AttributeError: If a custom page has no builder
+    :raises ValueError: If the password is longer than 255 UTF-16 units. Nothing is written in that case
     """
+    if msoffice_crypt_path is not None:
+      warnings.warn(
+        'msoffice_crypt_path is deprecated and ignored, the file is now encrypted in memory',
+        DeprecationWarning,
+        stacklevel=3,
+      )
+
+    if password:
+      validate_password(password)
 
     if isinstance(path, str):
       path = Path(path).resolve()
 
     full_path = path / self.filename
-    if full_path.exists():
-      log.warning(f'File {full_path} already exists, overwriting it')
-      os.remove(full_path)
 
-    book = xlsxwriter.Workbook(full_path)
+    buffer = BytesIO()
+    book = xlsxwriter.Workbook(buffer, {'in_memory': True})
 
-    pages_name: list[str] = []
+    sheet_names = unique_sheet_names([page.name for page in self.pages])
 
-    for page in self.pages:
-      sheet_name = page.name[0:20]
-
-      if sheet_name in pages_name:
-        sheet_name = f'{sheet_name} ({pages_name.count(sheet_name) + 1})'
-
-      # Allow only numbers, letters, spaces and _ or - characters
-      # Other characters will be removed
-      sheet_name = ''.join(e for e in sheet_name if e.isalnum() or e in [' ', '_', '-'])
+    for page, sheet_name in zip(self.pages, sheet_names, strict=True):
       sheet = book.add_worksheet(sheet_name)
 
       if isinstance(page, CustomReportPage):
@@ -357,16 +360,15 @@ class Report(BaseModel):
 
     book.close()
 
-    if password and msoffice_crypt_path:
-      new_path = os.path.join(path, f'encrypted_{self.filename}')
-      log.debug(f'Executing `{msoffice_crypt_path} -e -p "{password}" "{full_path}" "{new_path}"`')
-      call(f'{msoffice_crypt_path} -e -p "{password}" "{full_path}" "{new_path}"', shell=True)
+    content = buffer.getvalue()
+    if password:
+      content = encrypt_xlsx(content, password)
+
+    if full_path.exists():
+      log.warning(f'File {full_path} already exists, overwriting it')
       os.remove(full_path)
 
-      with open(new_path, 'rb') as f:
-        with open(full_path, 'wb') as f2:
-          f2.write(f.read())
-
-      os.remove(new_path)
+    with open(full_path, 'wb') as file:
+      file.write(content)
 
     return full_path

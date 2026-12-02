@@ -1,0 +1,238 @@
+{
+  "name": "formulas_and_urls",
+  "pages": [
+    {
+      "name": "Tokens",
+      "headers": [
+        {
+          "content": "Token",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "=1+1",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "{=SUM(A1:A2)}",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "=STDEV.S(A1:A2)",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "http://x.com/a b",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "https://x.com/p#frag",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "mailto:a@b.c",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "internal:Sheet1!A1",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "ftp://f.org",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "HTTP://upper.com",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "http://x.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        }
+      ]
+    },
+    {
+      "name": "Header tokens",
+      "headers": [
+        {
+          "content": "=2+2",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "http://h.com",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": 42,
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": 1.5,
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": true,
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": null,
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "{=SUM(1,2)}",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "v",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        }
+      ]
+    }
+  ]
+}
