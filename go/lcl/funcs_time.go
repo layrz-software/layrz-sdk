@@ -7,7 +7,8 @@ import (
 	"path"
 	"strings"
 	"time"
-	_ "time/tzdata" // embed the IANA database so zone names resolve without system tzdata
+
+	"github.com/layrz-software/layrz-sdk/go/v4/lcl/internal/tzdb"
 )
 
 // Limits that mirror CPython's datetime.fromtimestamp behavior.
@@ -71,7 +72,7 @@ func resolveZone(key Value) (*time.Location, error) {
 	if name == "Local" {
 		return time.UTC, nil
 	}
-	loc, err := time.LoadLocation(name)
+	loc, err := tzdb.Load(name)
 	if err != nil {
 		return time.UTC, nil //nolint:nilerr // ZoneInfoNotFoundError falls back to UTC
 	}
