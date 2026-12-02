@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.35.1
+
+### Python
+
+* LCL (`LclCore`) is not supported on musl-based systems (Alpine): Go shared libraries cannot be loaded by musl, so `perform()` raises a clear `ImportError` there. The rest of the SDK installs from the sdist on Alpine without Go or a C compiler. This fixes the 4.35.0 release, which was not published to PyPI because the Alpine verification failed.
+* CI: the release no longer verifies the sdist on Alpine; musl-based systems are not supported for LCL.
+
+### Dart
+
+* No changes in this release (version aligned).
+
+### Go
+
+* No changes in this release.
+
 ## 4.35.0
 
 ### Python
@@ -21,6 +36,7 @@
 * Added the `lcl` package (`github.com/layrz-software/layrz-sdk/go/v4/lcl`), a Go port of the LCL engine. It includes a parser and evaluator for the supported subset of Python expressions and all 50 LCL functions.
 * Parity evidence: output is byte-identical to the 4.34.0 Python engine across 10,901 fixtures under `go/lcl/testdata/parity`. The fixtures are regenerable from a frozen `reference_core.py`.
 * Added the `cabi` package, which exports `LclPerform` and `LclFree` as a C shared library. Build it with `make -C go cabi`.
+* The LCL engine resolves time zones from an embedded copy of the Python `tzdata` database (version in `go/lcl/internal/tzdb/VERSION`, currently 2026.6 / IANA 2026f), falling back to the host zoneinfo only for zones it does not contain, so results are identical on every host.
 
 ## 4.34.0
 

@@ -1,6 +1,6 @@
 # Layrz SDK
 
-Managed by Golden M, Inc.
+Managed by Layrz, Inc.
 
 ## Description
 
@@ -17,17 +17,14 @@ Encryption of MS Excel reports is built in (`msoffcrypto-tool` in Python, native
 
 It's available in our documentation site [developers.layrz.com](https://developers.layrz.com/Kits/Sdk)
 
-## Work with us
+## Who are we? / Want to work with us?
 
-Golden M is a software/hardware development company what is working on
-a new, innovative and disruptive technologies.
+**Layrz, Inc.** is leading the next industrial revolution. We build Layrz, a modular, plug & play IoT platform that helps companies and industries monitor, automate and control their operations in real time, from sensors and alerts to decisions, across Latin America, the United States and Europe.
 
-For more information, contact us at [sales@goldenm.com](mailto:sales@goldenm.com)
+Want to build with us? Contact us at [sales@layrz.com](mailto:sales@layrz.com) or via WhatsApp at [+(507)-6979-3073](https://wa.me/50769793073?text=From%20layrz-sdk%20repository.%20Hello).
 
 ## License
 
 This project is under MIT License, for more information, check out the `LICENCE`
 
-## Golang support
-
-We're currently working to add Go support to this SDK. Stay tuned for updates!
+Copyright © 2026 Layrz, Inc.

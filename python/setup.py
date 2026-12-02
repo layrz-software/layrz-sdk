@@ -1,6 +1,8 @@
 """Build hooks that compile the Go LCL engine into a shared library and package it with the SDK."""
 
+import glob
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -18,7 +20,25 @@ MONOREPO_GO = ROOT.parent / 'go'
 EMBEDDED_GO = ROOT / '_go'
 PACKAGE = 'layrz_sdk'
 LIBRARY_STEM = 'liblayrz_lcl'
-GO_PACKAGES = ('lcl', 'cabi')
+GO_PACKAGES = ('lcl', 'lcl/internal/tzdb', 'cabi')
+GO_DATA_FILES = ('zoneinfo.zip', 'VERSION')
+
+
+def is_musl() -> bool:
+  """
+  Detects whether the build host uses the musl C library (for example Alpine Linux).
+
+  Mirrors `layrz_sdk.lcl._native._is_musl`: musl when `platform.libc_ver()` does not report glibc and a musl dynamic
+  loader (`/lib/ld-musl-*.so.1`) is present. Always False on non-Linux hosts.
+
+  :return: True on musl-based Linux hosts.
+  :rtype: bool
+  """
+  if not sys.platform.startswith('linux'):
+    return False
+  if platform.libc_ver()[0] == 'glibc':
+    return False
+  return bool(glob.glob('/lib/ld-musl-*.so.1') or glob.glob('/usr/lib/ld-musl-*.so.1'))
 
 
 def library_filename() -> str:
@@ -46,7 +66,7 @@ def find_go_source() -> Path:
   raise RuntimeError(f'Go source for the LCL engine not found (looked in {MONOREPO_GO} and {EMBEDDED_GO}).')
 
 
-def build_library(destination: Path) -> Path:
+def build_library(destination: Path) -> Path | None:
   """
   Compiles the Go C-ABI package into a shared library inside `destination`.
 
@@ -55,10 +75,18 @@ def build_library(destination: Path) -> Path:
 
   :param destination: Directory that receives the library (created if missing).
   :type destination: Path
-  :return: Path of the compiled library.
-  :rtype: Path
+  :return: Path of the compiled library, or None when the build is skipped (musl hosts, where the library cannot be
+    loaded at runtime).
+  :rtype: Path | None
   :raises RuntimeError: When `go` is missing or the build fails.
   """
+  if is_musl():
+    sys.stderr.write(
+      'layrz-sdk: musl-based system detected (e.g. Alpine). Skipping the native LCL engine build because it cannot be '
+      'loaded on musl; LclCore.perform will raise ImportError. The rest of the SDK works normally.\n'
+    )
+    return None
+
   go = shutil.which('go')
   if go is None:
     raise RuntimeError(
@@ -121,7 +149,8 @@ class Sdist(sdist):
 
 def embed_go_source() -> None:
   """
-  Writes `_go/` with a minimal go.mod and the non-test sources of `lcl/` and `cabi/`.
+  Writes `_go/` with a minimal go.mod and the non-test sources of `lcl/` and `cabi/`
+  plus the embedded data files (`GO_DATA_FILES`) of `lcl/internal/tzdb/`.
 
   The go.mod keeps only the module path and Go version because the engine imports the standard library only,
   so no third-party module (or network access) is needed at install time.
@@ -140,10 +169,14 @@ def embed_go_source() -> None:
   kept = [match.group(0) for match in matches if match]
   (EMBEDDED_GO / 'go.mod').write_text('\n\n'.join(kept) + '\n', encoding='utf-8')
   for package in GO_PACKAGES:
-    (EMBEDDED_GO / package).mkdir()
+    (EMBEDDED_GO / package).mkdir(parents=True)
     for file in sorted((MONOREPO_GO / package).glob('*.go')):
       if not file.name.endswith('_test.go'):
         shutil.copy2(file, EMBEDDED_GO / package / file.name)
+    for name in GO_DATA_FILES:
+      data_file = MONOREPO_GO / package / name
+      if data_file.is_file():
+        shutil.copy2(data_file, EMBEDDED_GO / package / name)
 
 
 class BinaryDistribution(Distribution):

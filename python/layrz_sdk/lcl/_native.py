@@ -1,7 +1,9 @@
 """Loader for the native LCL engine (a Go shared library driven through `ctypes`)."""
 
 import ctypes
+import glob
 import os
+import platform
 import sys
 import threading
 from pathlib import Path
@@ -17,8 +19,31 @@ _BUILD_HINT = (
   f'copy the result to `layrz_sdk/_lib/` or point the {LIBRARY_ENV_VAR} environment variable at it.'
 )
 
+_MUSL_MESSAGE = (
+  'The LCL engine (LclCore.perform) is not supported on musl-based systems such as Alpine Linux: the Go shared '
+  'library behind it cannot be loaded there (Go c-shared libraries use initial-exec TLS, which musl rejects). Use a '
+  f'glibc-based image such as python:3.13-slim. The {LIBRARY_ENV_VAR} override cannot work around this limitation.'
+)
+
 _lock = threading.Lock()
 _library: ctypes.CDLL | None = None
+
+
+def _is_musl() -> bool:
+  """
+  Detects whether the running Linux system uses the musl C library (for example Alpine Linux).
+
+  The system is considered musl when `platform.libc_ver()` does not report glibc and a musl dynamic loader
+  (`/lib/ld-musl-*.so.1`) is present. Always False on non-Linux platforms.
+
+  :return: True on musl-based Linux systems.
+  :rtype: bool
+  """
+  if not sys.platform.startswith('linux'):
+    return False
+  if platform.libc_ver()[0] == 'glibc':
+    return False
+  return bool(glob.glob('/lib/ld-musl-*.so.1') or glob.glob('/usr/lib/ld-musl-*.so.1'))
 
 
 def library_filename() -> str:
@@ -54,8 +79,11 @@ def _load() -> ctypes.CDLL:
 
   :return: The configured library handle.
   :rtype: ctypes.CDLL
-  :raises ImportError: When the library is missing or cannot be loaded.
+  :raises ImportError: When the system is musl-based, or the library is missing or cannot be loaded.
   """
+  if _is_musl():
+    raise ImportError(_MUSL_MESSAGE)
+
   path = library_path()
   if not path.is_file():
     raise ImportError(f'Layrz SDK LCL native library not found at {path}. {_BUILD_HINT}')
