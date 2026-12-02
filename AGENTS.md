@@ -35,6 +35,14 @@ cd go && go mod tidy                       # tidy deps
 
 Setup: `make install-hooks` to enable pre-commit hooks. Python uses `uv` for package management (`uv sync` to install deps).
 
+### Generated Fixtures (Go reports)
+
+The parity fixtures under `go/reports/testdata/parity/` are produced by the Python exporter and must never be hand-edited. Regenerate them with:
+
+```bash
+cd python && uv run python -I ../go/reports/testdata/parity/generate_fixtures.py
+```
+
 ### Generated Code (Dart)
 
 The Dart icon registry (`dart/lib/src/icons/{classes,mapping}.g.dart`) is generated from Material Design Icons. Regenerate when MDI updates:
@@ -51,6 +59,7 @@ These generated files are produced by `dart/tool/generate_icons.dart` and must n
 
 - `python/` — Python SDK (published to PyPI as `layrz-sdk`)
 - `go/` — Go SDK (module `github.com/layrz-software/layrz-sdk/go/v4`)
+- `interop/` — Manual cross-language report check: Go and Python programs that export the same report, plus a compare step. Not part of `make checks` or CI; see `interop/README.md`.
 - `.github/workflows/` — CI (PR checks) and CD (tag-based PyPI + GitHub release)
 
 ### Python SDK (`python/layrz_sdk/`)
@@ -66,6 +75,7 @@ These generated files are produced by `dart/tool/generate_icons.dart` and must n
 - **`entities/`** — Go struct equivalents of Python entities with JSON struct tags. Tests are co-located as `*_test.go` files.
 - **`enums/`** — String-based enum types (asset operation modes, broadcast status, trigger kinds, etc.).
 - **`types/`** — Custom marshaling wrappers for Time, Duration, Unix timestamps, UUID. Tests are co-located as `*_test.go` files.
+- **`reports/`** — Report engine: models, header layout, and JSON and XLSX export on excelize, with pure Python/xlsxwriter-emulation helpers under `reports/internal/`.
 
 ### Cross-Language Patterns
 
@@ -81,6 +91,6 @@ When adding or modifying an entity, update both Python and Go to maintain parity
 - `ty` for type checking
 
 ### Go
-- Go 1.25.5+
+- Go 1.27+
 - `golangci-lint-v2` with strict linter set (see `.golangci.yaml`)
 - `gofmt` + `goimports` for formatting

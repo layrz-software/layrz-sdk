@@ -9,9 +9,9 @@ incorporate them into your own projects.
 
 ## Requirements
 
-This library uses at least Python 3.13 or higher or golang 1.25.5 or higher.
+This library uses at least Python 3.13 or higher or golang 1.27.0 or higher.
 
-If you want to encrypt MS Excel files, you need to have the [`msoffice`](https://github.com/herumi/msoffice) utility installed in your system.
+Encryption of MS Excel reports is built in (`msoffcrypto-tool` in Python, native through excelize in Go) and needs no external binary.
 
 ## Documentation
 
