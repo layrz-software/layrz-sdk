@@ -31,23 +31,35 @@ type AssetMessage struct {
 	ElapsedTime types.Duration `json:"elapsed_time"`
 }
 
-// MarshalJSON ensures nil maps/slices serialize as {}/{} rather than null, matching Python defaults.
+// MarshalJSON ensures nil maps/slices serialize as {}/[] rather than null, matching Python
+// defaults, and writes every float (distance_traveled, received_at, elapsed_time and the floats
+// inside position, payload and sensors) with Python repr formatting, like json.dumps.
 func (a AssetMessage) MarshalJSON() ([]byte, error) {
-	type alias AssetMessage
-	a2 := alias(a)
-	if a2.Position == nil {
-		a2.Position = map[string]any{}
+	geofences := a.GeofencesIds
+	if geofences == nil {
+		geofences = []int64{}
 	}
-	if a2.Payload == nil {
-		a2.Payload = map[string]any{}
-	}
-	if a2.Sensors == nil {
-		a2.Sensors = map[string]any{}
-	}
-	if a2.GeofencesIds == nil {
-		a2.GeofencesIds = []int64{}
-	}
-	return json.Marshal(a2)
+	return json.Marshal(struct {
+		Id               *string        `json:"id"`
+		AssetId          int64          `json:"asset_id"`
+		Position         map[string]any `json:"position"`
+		Payload          map[string]any `json:"payload"`
+		Sensors          map[string]any `json:"sensors"`
+		GeofencesIds     []int64        `json:"geofences_ids"`
+		DistanceTraveled types.PyFloat  `json:"distance_traveled"`
+		ReceivedAt       types.UnixTime `json:"received_at"`
+		ElapsedTime      types.Duration `json:"elapsed_time"`
+	}{
+		Id:               a.Id,
+		AssetId:          a.AssetId,
+		Position:         pyMap(a.Position),
+		Payload:          pyMap(a.Payload),
+		Sensors:          pyMap(a.Sensors),
+		GeofencesIds:     geofences,
+		DistanceTraveled: types.PyFloat(a.DistanceTraveled),
+		ReceivedAt:       a.ReceivedAt,
+		ElapsedTime:      a.ElapsedTime,
+	})
 }
 
 // UnmarshalJSON validates that Id, if present, is a valid UUIDv7 string.

@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/layrz-software/layrz-sdk/go/v4/types"
+	"github.com/layrz-software/layrz-sdk/go/v4/helpers"
 )
 
 // DeviceMessage represents a message sent from or to a device.
@@ -20,7 +20,9 @@ type DeviceMessage struct {
 	Payload    map[string]any `json:"payload"`
 }
 
-// MarshalJSON ensures nil maps serialize as {} rather than null, matching Python defaults.
+// MarshalJSON ensures nil maps serialize as {} rather than null, matching Python defaults, and
+// writes the floats inside position and payload with Python repr formatting, like json.dumps
+// (json.Number values are emitted verbatim).
 func (d DeviceMessage) MarshalJSON() ([]byte, error) {
 	type alias DeviceMessage
 	a := alias(d)
@@ -30,6 +32,8 @@ func (d DeviceMessage) MarshalJSON() ([]byte, error) {
 	if a.Payload == nil {
 		a.Payload = map[string]any{}
 	}
+	a.Position = pyMap(a.Position)
+	a.Payload = pyMap(a.Payload)
 	return json.Marshal(a)
 }
 
@@ -57,16 +61,11 @@ func (a *DeviceMessage) ReceivedAt() time.Time {
 	if a.Id == nil {
 		return time.Now().UTC()
 	}
-	parsed, err := uuid.Parse(*a.Id)
+	ts, err := helpers.ExtractTimestampFromUUIDv7(*a.Id)
 	if err != nil {
 		return time.Now().UTC()
 	}
-	u := types.Uuid(parsed)
-	ts := u.TimestampFromV7()
-	if ts == nil {
-		return time.Now().UTC()
-	}
-	return *ts
+	return ts
 }
 
 // DatumGis returns the EPSG code for WGS 84
@@ -146,7 +145,7 @@ func DeviceMessageFromMap(data *map[string]any, device *Device) (*DeviceMessage,
 		}
 	}
 
-	idStr := uuidV7FromTime(receivedAt).String()
+	idStr := helpers.ComposeUUIDv7String(receivedAt, helpers.BoundLower)
 
 	return &DeviceMessage{
 		Id:         &idStr,

@@ -20,9 +20,10 @@ type UnixTime struct {
 }
 
 // MarshalJSON converts the UnixTime to a JSON number representing seconds since epoch
-// For precision, it uses the time.Time.UnixMicro method and divide it by 1e6
+// For precision, it uses the time.Time.UnixMicro method and divide it by 1e6. The number is
+// written with Python repr formatting, so a whole second is "1700000000.0".
 func (u UnixTime) MarshalJSON() ([]byte, error) {
-	return json.Marshal(float64(u.UnixMicro()) / MicrosecondsToSeconds)
+	return PyFloat(float64(u.UnixMicro()) / MicrosecondsToSeconds).MarshalJSON()
 }
 
 // UnmarshalJSON parses a JSON number or string into a UnixTime.

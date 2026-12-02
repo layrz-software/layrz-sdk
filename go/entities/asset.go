@@ -4,8 +4,9 @@ import "github.com/layrz-software/layrz-sdk/go/v4/enums"
 
 // Asset represents an asset entity.
 //
-// The JSON output always carries every field, in the same order as the Python SDK: nil slices
-// serialize as [] and nil pointers as null.
+// The JSON output carries every field, in the same order as the Python SDK: nil slices serialize
+// as [] and nil pointers as null. The two exceptions are authenticated_users and
+// authenticated_assets, which Python 4.2.11 does not have: they are omitted when empty.
 type Asset struct {
 	// Id is the unique identifier of the asset.
 	Id int64 `json:"id"`
@@ -40,9 +41,9 @@ type Asset struct {
 	// PartitionNumber is the partition number the asset belongs to, useful on multi-tenant systems
 	PartitionNumber *int64 `json:"partition_number"`
 	// AuthenticatedUsers is the list of users authenticated to operate this asset
-	AuthenticatedUsers []User `json:"authenticated_users"`
+	AuthenticatedUsers []User `json:"authenticated_users,omitempty"`
 	// AuthenticatedAssets is the list of assets authenticated to interact with this asset
-	AuthenticatedAssets []AuthenticatedAsset `json:"authenticated_assets"`
+	AuthenticatedAssets []AuthenticatedAsset `json:"authenticated_assets,omitempty"`
 }
 
 // Primary returns the Device of the primary device associated with the asset

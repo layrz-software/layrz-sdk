@@ -1,13 +1,12 @@
 package entities
 
 import (
-	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"math"
 	"time"
 
-	"github.com/google/uuid"
+	"github.com/layrz-software/layrz-sdk/go/v4/helpers"
 )
 
 // maxUnixSeconds is the last second of year 9999, the upper bound of Python's datetime.
@@ -53,25 +52,8 @@ func timeFromTimestamp(raw any) (time.Time, error) {
 	}
 
 	t := time.Unix(int64(whole), int64(micros)*1000).UTC()
-	if uuidMillis(t) < 0 {
+	if helpers.MillisFromTime(t) < 0 {
 		return time.Time{}, fmt.Errorf("timestamp %v cannot be encoded as a UUIDv7", seconds)
 	}
 	return t, nil
-}
-
-// uuidMillis reproduces compose_uuid's int(ts.timestamp() * 1000), including its float rounding.
-func uuidMillis(t time.Time) int64 {
-	return int64(float64(t.UnixMicro()) / 1e6 * 1000)
-}
-
-// uuidV7FromTime builds a UUIDv7 with the given timestamp encoded in the first 48 bits and every
-// other bit zeroed except version and variant, like Python's compose_uuid(bound='lower').
-func uuidV7FromTime(t time.Time) uuid.UUID {
-	var u uuid.UUID
-	msec := uint64(uuidMillis(t))
-	binary.BigEndian.PutUint16(u[0:2], uint16(msec>>32))
-	binary.BigEndian.PutUint32(u[2:6], uint32(msec))
-	u[6] = (u[6] & 0x0f) | 0x70
-	u[8] = (u[8] & 0x3f) | 0x80
-	return u
 }

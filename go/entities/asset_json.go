@@ -9,7 +9,8 @@ import (
 )
 
 // MarshalJSON serializes every field, turning nil slices into [] (nil pointers already become
-// null), which is what the Python SDK dump produces.
+// null), which is what the Python SDK dump produces. authenticated_users and
+// authenticated_assets are not part of Python 4.2.11 and stay omitted when empty.
 func (a Asset) MarshalJSON() ([]byte, error) {
 	type alias Asset
 	out := alias(a)
@@ -30,12 +31,6 @@ func (a Asset) MarshalJSON() ([]byte, error) {
 	}
 	if out.Contacts == nil {
 		out.Contacts = []AssetContact{}
-	}
-	if out.AuthenticatedUsers == nil {
-		out.AuthenticatedUsers = []User{}
-	}
-	if out.AuthenticatedAssets == nil {
-		out.AuthenticatedAssets = []AuthenticatedAsset{}
 	}
 	return json.Marshal(out)
 }

@@ -3,9 +3,10 @@ package entities
 import (
 	"encoding/json"
 	"fmt"
-	"math"
 	"strconv"
 	"strings"
+
+	"github.com/layrz-software/layrz-sdk/go/v4/types"
 )
 
 // toFloat64 converts the numeric types found in decoded JSON maps to *float64.
@@ -97,7 +98,7 @@ func pyNumberRepr(v any) string {
 		if i, isInt := normalized.(int64); isInt {
 			return strconv.FormatInt(i, 10)
 		}
-		return pyFloatRepr(normalized.(float64))
+		return types.FormatPyFloat(normalized.(float64))
 	}
 	return fmt.Sprint(v)
 }
@@ -107,52 +108,11 @@ func pointWKT(longitude, latitude any) string {
 	return "POINT(" + pyNumberRepr(longitude) + " " + pyNumberRepr(latitude) + ")"
 }
 
-// pyFloatRepr formats a float64 like Python's repr(float): the shortest string that round-trips,
-// in scientific notation when the decimal exponent is below -4 or at least 16, with a two-digit
-// minimum exponent, and with a trailing ".0" on integral values in positional notation.
-func pyFloatRepr(f float64) string {
-	switch {
-	case math.IsNaN(f):
-		return "nan"
-	case math.IsInf(f, 1):
-		return "inf"
-	case math.IsInf(f, -1):
-		return "-inf"
-	case f == 0:
-		if math.Signbit(f) {
-			return "-0.0"
-		}
-		return "0.0"
+// pyMap returns a copy of m in which every float64 is a types.PyFloat, recursively, so the JSON
+// encoder writes it with Python repr formatting.
+func pyMap(m map[string]any) map[string]any {
+	if m == nil {
+		return map[string]any{}
 	}
-
-	s := strconv.FormatFloat(f, 'e', -1, 64)
-	sign := ""
-	if strings.HasPrefix(s, "-") {
-		sign = "-"
-		s = s[1:]
-	}
-	mantissa, expText, _ := strings.Cut(s, "e")
-	exp, _ := strconv.Atoi(expText)
-	digits := strings.Replace(mantissa, ".", "", 1)
-
-	switch {
-	case exp < -4 || exp >= 16:
-		out := digits[:1]
-		if len(digits) > 1 {
-			out += "." + digits[1:]
-		}
-		expSign := "+"
-		if exp < 0 {
-			expSign = "-"
-			exp = -exp
-		}
-		return fmt.Sprintf("%s%se%s%02d", sign, out, expSign, exp)
-	case exp >= 0:
-		if len(digits) <= exp+1 {
-			return sign + digits + strings.Repeat("0", exp+1-len(digits)) + ".0"
-		}
-		return sign + digits[:exp+1] + "." + digits[exp+1:]
-	default:
-		return sign + "0." + strings.Repeat("0", -exp-1) + digits
-	}
+	return types.PyValue(m).(map[string]any)
 }

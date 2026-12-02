@@ -9,9 +9,10 @@ import (
 // Useful to keep precision in multi-language environments.
 type Duration time.Duration
 
+// MarshalJSON writes the duration as float seconds with Python repr formatting ("0.0", "1.5").
 func (d Duration) MarshalJSON() ([]byte, error) {
 	seconds := float64(d) / float64(time.Second)
-	return json.Marshal(seconds)
+	return PyFloat(seconds).MarshalJSON()
 }
 
 func (d *Duration) UnmarshalJSON(data []byte) error {
