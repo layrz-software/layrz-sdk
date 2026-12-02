@@ -17,3 +17,6 @@ tests.py
 
 .env
 .coverage
+# LCL native library and embedded Go source (generated at build time)
+layrz_sdk/_lib/
+_go/

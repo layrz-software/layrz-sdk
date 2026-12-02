@@ -1,0 +1,3 @@
+graft _go
+prune layrz_sdk/_lib
+global-exclude *.so *.dylib *.dll
