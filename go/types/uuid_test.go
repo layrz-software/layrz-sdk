@@ -107,3 +107,13 @@ func TestUuidTimestampFromV7NonV7(t *testing.T) {
 		t.Error("Expected nil timestamp for non-v7 UUID")
 	}
 }
+
+func TestUuidUnmarshalRejectsInvalid(t *testing.T) {
+	t.Log("Running tests for Uuid unmarshal of invalid input")
+	for _, in := range []string{`"not-a-uuid"`, `""`, `123`, `{}`} {
+		var u Uuid
+		if err := json.Unmarshal([]byte(in), &u); err == nil {
+			t.Errorf("expected an error for %s", in)
+		}
+	}
+}
