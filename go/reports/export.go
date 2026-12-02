@@ -10,17 +10,16 @@ import (
 )
 
 // Export renders the report like Write and saves it in the directory dir, in a file named by Report.Filename at the
-// instant opts.Now returns (time.Now when it is nil). It returns the full path of the file.
+// instant opts.Now returns (time.Now when it is nil). The same instant is recorded in the document properties. It
+// returns the full path of the file.
 //
 // The workbook is rendered, and encrypted when opts.Password is set, completely in memory before the file is created,
 // so a failed export never leaves a plain or partial file behind: a password that is too long, a missing builder or a
 // builder error all fail before anything touches the disk, and a failure while writing removes the file. An existing
 // file of the same name is replaced, and a warning says so. The directory must exist.
 func (r Report) Export(dir string, opts ExportOptions) (path string, res Result, err error) {
-	now := time.Now
-	if opts.Now != nil {
-		now = opts.Now
-	}
+	at := opts.now()
+	opts.Now = func() time.Time { return at }
 
 	data, res, err := r.render(opts)
 	if err != nil {
@@ -32,7 +31,7 @@ func (r Report) Export(dir string, opts ExportOptions) (path string, res Result,
 		return "", Result{}, fmt.Errorf("resolve directory %q: %w", dir, err)
 	}
 
-	path = filepath.Join(abs, r.Filename(now()))
+	path = filepath.Join(abs, r.Filename(at))
 
 	replaced, err := exportSave(path, data)
 	if err != nil {
