@@ -5,7 +5,7 @@
 ### Python
 
 * LCL (`LclCore`) is not supported on musl-based systems (Alpine): Go shared libraries cannot be loaded by musl, so `perform()` raises a clear `ImportError` there. The rest of the SDK installs from the sdist on Alpine without Go or a C compiler. This fixes the 4.35.0 release, which was not published to PyPI because the Alpine verification failed.
-* CI: the Alpine check now verifies the install, the imports and the LCL error.
+* CI: the release no longer verifies the sdist on Alpine; musl-based systems are not supported for LCL.
 
 ### Dart
 

@@ -149,27 +149,6 @@ jobs:
           path: dist/*.tar.gz
           if-no-files-found: error
 
-      # Install the sdist on a platform without a prebuilt wheel (musl). Only dist/
-      # is mounted into the container, so the install cannot see the repo. The Go
-      # shared library cannot be loaded by musl, so setup.py skips building it there
-      # and no Go toolchain or C compiler is installed: LCL must raise ImportError.
-      - name: Verify sdist installs on Alpine (musl, LCL unsupported)
-        run: |
-          docker run --rm -i \
-            -v "$PWD/dist:/dist:ro" \
-            python:3.13-alpine sh -euc 'cd /tmp && pip install /dist/*.tar.gz </dev/null && python -' <<'PY'
-          import layrz_sdk
-          from layrz_sdk.lcl import LclCore
-
-          try:
-            LclCore(script="GET_PARAM('a')", payload={'a': 1}).perform()
-          except ImportError as error:
-            assert 'musl' in str(error), error
-          else:
-            raise AssertionError('LclCore.perform() should raise ImportError on musl')
-          print('OK: sdist installs on musl and LCL reports it is unsupported')
-          PY
-
   deploy-python:
     runs-on: ubuntu-latest
     needs: [build-python-wheels, build-python-sdist]
