@@ -1,0 +1,100 @@
+{
+  "name": "compact_rows",
+  "pages": [
+    {
+      "name": "Compact",
+      "headers": [
+        {
+          "content": "Text",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "N",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "compact first",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": true
+        },
+        {
+          "content": [
+            {
+              "content": "regular",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 1,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "compact a",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": true
+        },
+        {
+          "content": [
+            {
+              "content": "compact b",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": true
+        },
+        {
+          "content": [
+            {
+              "content": "regular 2",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 2,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "compact last",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,446 @@
+{
+  "name": "conversions",
+  "pages": [
+    {
+      "name": "Conversions",
+      "headers": [
+        {
+          "content": "Value",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "1.5",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1.9,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "7",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": " +1_000 ",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "abc",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 3,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "1e3",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "BOOL"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "BOOL"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "false",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "BOOL"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": null,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": true,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 0.30000000000000004,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1.0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1e+16,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1e-05,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1234.5,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "CURRENCY"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 946701000.0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 946684800.0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 1709960704.123456,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            }
+          ],
+          "compact": false
+        }
+      ]
+    }
+  ]
+}

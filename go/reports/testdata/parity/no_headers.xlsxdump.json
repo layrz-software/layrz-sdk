@@ -1,0 +1,159 @@
+{
+  "sheets": [
+    {
+      "name": "Plain",
+      "freeze_rows": 0,
+      "protected": false,
+      "merges": [],
+      "columns": {
+        "A": 7.855469,
+        "B": 4.285156
+      },
+      "rows": {},
+      "cells": {
+        "A2": {
+          "type": "string",
+          "value": "first",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B2": {
+          "type": "number",
+          "value": 1,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A3": {
+          "type": "string",
+          "value": "second",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B3": {
+          "type": "number",
+          "value": 2.5,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "0.00"
+          }
+        }
+      }
+    },
+    {
+      "name": "Frozen",
+      "freeze_rows": 1,
+      "protected": false,
+      "merges": [],
+      "columns": {
+        "A": 7.855469,
+        "B": 4.285156
+      },
+      "rows": {},
+      "cells": {
+        "A2": {
+          "type": "string",
+          "value": "first",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B2": {
+          "type": "number",
+          "value": 1,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "A3": {
+          "type": "string",
+          "value": "second",
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "General"
+          }
+        },
+        "B3": {
+          "type": "number",
+          "value": 2.5,
+          "style": {
+            "font_name": "Calibri",
+            "font_size": 11,
+            "bold": false,
+            "font_color": "000000",
+            "fill": "FFFFFF",
+            "h_align": "left",
+            "v_align": "center",
+            "border": "thin",
+            "num_fmt": "0.00"
+          }
+        }
+      }
+    },
+    {
+      "name": "Nothing",
+      "freeze_rows": 0,
+      "protected": false,
+      "merges": [],
+      "columns": {},
+      "rows": {},
+      "cells": {}
+    }
+  ]
+}

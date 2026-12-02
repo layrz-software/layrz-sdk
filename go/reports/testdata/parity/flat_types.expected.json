@@ -1,0 +1,164 @@
+{
+  "name": "flat_types",
+  "pages": [
+    {
+      "name": "Types",
+      "headers": [
+        {
+          "content": "Name",
+          "text_color": "#ffffff",
+          "color": "#1565c0"
+        },
+        {
+          "content": "Count",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Ratio",
+          "text_color": "#000000",
+          "color": "#ffeb3b"
+        },
+        {
+          "content": "Active",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "When",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "Price",
+          "text_color": "#ffffff",
+          "color": "#2e7d32"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "Alpha",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 42,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 3.14159,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            },
+            {
+              "content": true,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "BOOL"
+            },
+            {
+              "content": 1704164645.0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            },
+            {
+              "content": 1234.5,
+              "text_color": "#000000",
+              "color": "#e8f5e9",
+              "data_type": "CURRENCY"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "Beta",
+              "text_color": "#000000",
+              "color": "#ffcdd2",
+              "data_type": "STR"
+            },
+            {
+              "content": "17",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 2,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            },
+            {
+              "content": false,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "BOOL"
+            },
+            {
+              "content": 1704085198.0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "DATETIME"
+            },
+            {
+              "content": -99.999,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "CURRENCY"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": "Ünïcødé ñ 日本語",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": 0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 0,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "FLOAT"
+            },
+            {
+              "content": "",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "BOOL"
+            }
+          ],
+          "compact": false
+        }
+      ]
+    },
+    {
+      "name": "Second page",
+      "headers": [
+        {
+          "content": "Only",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        }
+      ],
+      "rows": []
+    }
+  ]
+}

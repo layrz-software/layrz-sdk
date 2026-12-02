@@ -1,0 +1,209 @@
+{
+  "name": "dark_colors",
+  "pages": [
+    {
+      "name": "Dark",
+      "headers": [
+        {
+          "content": "#000000",
+          "text_color": "#ffffff",
+          "color": "#000000"
+        },
+        {
+          "content": "#1A1A2E",
+          "text_color": "#ffffff",
+          "color": "#1A1A2E"
+        },
+        {
+          "content": "#333333",
+          "text_color": "#ffffff",
+          "color": "#333333"
+        },
+        {
+          "content": "#7f7f7f",
+          "text_color": "#ffffff",
+          "color": "#7f7f7f"
+        },
+        {
+          "content": "#808080",
+          "text_color": "#000000",
+          "color": "#808080"
+        },
+        {
+          "content": "#ffffff",
+          "text_color": "#000000",
+          "color": "#ffffff"
+        },
+        {
+          "content": "#FF0000",
+          "text_color": "#ffffff",
+          "color": "#FF0000"
+        },
+        {
+          "content": "#00ff00",
+          "text_color": "#000000",
+          "color": "#00ff00"
+        },
+        {
+          "content": "#0000ff",
+          "text_color": "#ffffff",
+          "color": "#0000ff"
+        },
+        {
+          "content": "#ffff00",
+          "text_color": "#000000",
+          "color": "#ffff00"
+        },
+        {
+          "content": "#AbCdEf",
+          "text_color": "#000000",
+          "color": "#AbCdEf"
+        }
+      ],
+      "rows": [
+        {
+          "content": [
+            {
+              "content": "cell #000000",
+              "text_color": "#ffffff",
+              "color": "#000000",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #1A1A2E",
+              "text_color": "#ffffff",
+              "color": "#1A1A2E",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #333333",
+              "text_color": "#ffffff",
+              "color": "#333333",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #7f7f7f",
+              "text_color": "#ffffff",
+              "color": "#7f7f7f",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #808080",
+              "text_color": "#000000",
+              "color": "#808080",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #ffffff",
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #FF0000",
+              "text_color": "#ffffff",
+              "color": "#FF0000",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #00ff00",
+              "text_color": "#000000",
+              "color": "#00ff00",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #0000ff",
+              "text_color": "#ffffff",
+              "color": "#0000ff",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #ffff00",
+              "text_color": "#000000",
+              "color": "#ffff00",
+              "data_type": "STR"
+            },
+            {
+              "content": "cell #AbCdEf",
+              "text_color": "#000000",
+              "color": "#AbCdEf",
+              "data_type": "STR"
+            }
+          ],
+          "compact": false
+        },
+        {
+          "content": [
+            {
+              "content": 0,
+              "text_color": "#ffffff",
+              "color": "#000000",
+              "data_type": "INT"
+            },
+            {
+              "content": 1,
+              "text_color": "#ffffff",
+              "color": "#1A1A2E",
+              "data_type": "INT"
+            },
+            {
+              "content": 2,
+              "text_color": "#ffffff",
+              "color": "#333333",
+              "data_type": "INT"
+            },
+            {
+              "content": 3,
+              "text_color": "#ffffff",
+              "color": "#7f7f7f",
+              "data_type": "INT"
+            },
+            {
+              "content": 4,
+              "text_color": "#000000",
+              "color": "#808080",
+              "data_type": "INT"
+            },
+            {
+              "content": 5,
+              "text_color": "#000000",
+              "color": "#ffffff",
+              "data_type": "INT"
+            },
+            {
+              "content": 6,
+              "text_color": "#ffffff",
+              "color": "#FF0000",
+              "data_type": "INT"
+            },
+            {
+              "content": 7,
+              "text_color": "#000000",
+              "color": "#00ff00",
+              "data_type": "INT"
+            },
+            {
+              "content": 8,
+              "text_color": "#ffffff",
+              "color": "#0000ff",
+              "data_type": "INT"
+            },
+            {
+              "content": 9,
+              "text_color": "#000000",
+              "color": "#ffff00",
+              "data_type": "INT"
+            },
+            {
+              "content": 10,
+              "text_color": "#000000",
+              "color": "#AbCdEf",
+              "data_type": "INT"
+            }
+          ],
+          "compact": false
+        }
+      ]
+    }
+  ]
+}
