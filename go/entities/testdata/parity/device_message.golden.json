@@ -1,0 +1,1682 @@
+[
+  {
+    "name": "full_telemetry",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "timestamp_int",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-6800-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6
+        }
+      },
+      "received_at": 1700000000.0,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "timestamp_string",
+    "input": {
+      "payload": {
+        "timestamp": "1700000000",
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": false,
+    "output": null,
+    "error": "TypeError: argument must be int or float, not str"
+  },
+  {
+    "name": "timestamp_ms",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000123,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValueError: year must be in 1..9999, not 55840"
+  },
+  {
+    "name": "timestamp_bool_true",
+    "input": {
+      "payload": {
+        "timestamp": true,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "00000000-03e8-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6
+        }
+      },
+      "received_at": 1.0,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "timestamp_null",
+    "input": {
+      "payload": {
+        "timestamp": null,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": false,
+    "output": null,
+    "error": "TypeError: argument must be int or float, not NoneType"
+  },
+  {
+    "name": "timestamp_negative",
+    "input": {
+      "payload": {
+        "timestamp": -1.5,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValueError: year must be in 1..9999, not 10889"
+  },
+  {
+    "name": "timestamp_zero",
+    "input": {
+      "payload": {
+        "timestamp": 0,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "00000000-0000-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6
+        }
+      },
+      "received_at": 0.0,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_values_bool",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": true,
+        "position.longitude": false
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 1.0,
+          "longitude": 0.0
+        },
+        "payload": {
+          "position.latitude": true,
+          "position.longitude": false
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(0.0 1.0)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_only_latitude",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4
+        },
+        "payload": {
+          "position.latitude": 19.4
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": false,
+      "point_gis": null,
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_only_longitude",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.longitude": -99.1
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "longitude": -99.1
+        },
+        "payload": {
+          "position.longitude": -99.1
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": false,
+      "point_gis": null,
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_latitude_out_of_range",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 120,
+        "position.longitude": 10
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 120,
+          "longitude": 10
+        },
+        "payload": {
+          "position.latitude": 120,
+          "position.longitude": 10
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(10 120)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_small_floats",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 1e-05,
+        "position.longitude": -1e-05
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 1e-05,
+          "longitude": -1e-05
+        },
+        "payload": {
+          "position.latitude": 1e-05,
+          "position.longitude": -1e-05
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-1e-05 1e-05)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_many_decimals",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.123456789012344,
+        "position.longitude": -99.12345678901234
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.123456789012344,
+          "longitude": -99.12345678901234
+        },
+        "payload": {
+          "position.latitude": 19.123456789012344,
+          "position.longitude": -99.12345678901234
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99.12345678901234 19.123456789012344)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_int_coords",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19,
+        "position.longitude": -99
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19,
+          "longitude": -99
+        },
+        "payload": {
+          "position.latitude": 19,
+          "position.longitude": -99
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99 19)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_zero_coords",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 0,
+        "position.longitude": 0
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 0,
+          "longitude": 0
+        },
+        "payload": {
+          "position.latitude": 0,
+          "position.longitude": 0
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(0 0)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_large_float",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 1e+21,
+        "position.longitude": 1.5e-07
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 1e+21,
+          "longitude": 1.5e-07
+        },
+        "payload": {
+          "position.latitude": 1e+21,
+          "position.longitude": 1.5e-07
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(1.5e-07 1e+21)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_string_values_ignored",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": "19.4",
+        "position.longitude": "-99.1"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {},
+        "payload": {
+          "position.latitude": "19.4",
+          "position.longitude": "-99.1"
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": false,
+      "point_gis": null,
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_null_values_ignored",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": null,
+        "position.longitude": null
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {},
+        "payload": {
+          "position.latitude": null,
+          "position.longitude": null
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": false,
+      "point_gis": null,
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "position_nested_key",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "position.a.b": 1.5
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "a.b": 1.5
+        },
+        "payload": {
+          "position.a.b": 1.5
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": false,
+      "point_gis": null,
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "device_protocol_id_zero",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 0,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValueError: Device protocol_id is required to parse DeviceMessage"
+  },
+  {
+    "name": "device_protocol_id_none",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": null,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValueError: Device protocol_id is required to parse DeviceMessage"
+  },
+  {
+    "name": "payload_nested_object",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "obj": {
+          "a": 1,
+          "b": {
+            "c": [
+              1,
+              2,
+              {
+                "d": null
+              }
+            ]
+          }
+        }
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6,
+          "obj": {
+            "a": 1,
+            "b": {
+              "c": [
+                1,
+                2,
+                {
+                  "d": null
+                }
+              ]
+            }
+          }
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "payload_list_value",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "list": [
+          1,
+          "two",
+          3.5,
+          null,
+          true
+        ]
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6,
+          "list": [
+            1,
+            "two",
+            3.5,
+            null,
+            true
+          ]
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "payload_unicode",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "name": "Camión ñandú 日本語 🚚",
+        "ключ": "значение"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6,
+          "name": "Camión ñandú 日本語 🚚",
+          "ключ": "значение"
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "payload_numeric_variety",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "big": 9007199254740993,
+        "small": 1e-07,
+        "neg": -0.0,
+        "f": 1.0,
+        "e": 1e+21
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6,
+          "big": 9007199254740993,
+          "small": 1e-07,
+          "neg": -0.0,
+          "f": 1.0,
+          "e": 1e+21
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "payload_null_values",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "a": null,
+        "b": ""
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "018bcfe5-687b-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6,
+          "a": null,
+          "b": ""
+        }
+      },
+      "received_at": 1700000000.123,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null
+  },
+  {
+    "name": "timestamp_missing",
+    "input": {
+      "payload": {
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      }
+    },
+    "ok": true,
+    "output": {
+      "dump": {
+        "id": "01a237d3-6324-7000-8000-000000000000",
+        "ident": "abc",
+        "device_id": 10,
+        "protocol_id": 5,
+        "position": {
+          "latitude": 19.4326,
+          "longitude": -99.1332,
+          "altitude": 2240,
+          "speed": 42.5,
+          "direction": 180,
+          "satellites": 11,
+          "hdop": 0.9
+        },
+        "payload": {
+          "protocol_id": 5,
+          "position.latitude": 19.4326,
+          "position.longitude": -99.1332,
+          "position.altitude": 2240,
+          "position.speed": 42.5,
+          "position.direction": 180,
+          "position.satellites": 11,
+          "position.hdop": 0.9,
+          "engine.on": true,
+          "battery.voltage": 12.6
+        }
+      },
+      "received_at": 1796232930.084,
+      "has_point": true,
+      "point_gis": "POINT(-99.1332 19.4326)",
+      "datum_gis": 4326
+    },
+    "error": null,
+    "nondeterministic_fields": [
+      "id",
+      "received_at"
+    ]
+  },
+  {
+    "name": "messageid_valid_uuidv7_assigned_as_uuid",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "pk": "018bcfe5-687b-7000-8000-000000000000",
+      "as_uuid": true
+    },
+    "ok": true,
+    "output": {
+      "received_at": 1700000000.123
+    },
+    "error": null
+  },
+  {
+    "name": "messageid_valid_uuidv7_assigned_as_string",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "pk": "018bcfe5-687b-7000-8000-000000000000"
+    },
+    "ok": false,
+    "output": null,
+    "error": "AttributeError: 'str' object has no attribute 'version'"
+  },
+  {
+    "name": "messageid_invalid_string",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "pk": "not-a-uuid"
+    },
+    "ok": false,
+    "output": null,
+    "error": "AttributeError: 'str' object has no attribute 'version'"
+  },
+  {
+    "name": "messageid_uuidv4_string",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "pk": "550e8400-e29b-41d4-a716-446655440000"
+    },
+    "ok": false,
+    "output": null,
+    "error": "AttributeError: 'str' object has no attribute 'version'"
+  },
+  {
+    "name": "messageid_uuidv4_as_uuid",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "pk": "550e8400-e29b-41d4-a716-446655440000",
+      "as_uuid": true
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValueError: Cannot extract timestamp from non-UUIDv7"
+  },
+  {
+    "name": "messageid_empty_string",
+    "input": {
+      "payload": {
+        "timestamp": 1700000000.123456,
+        "ident": "abc",
+        "server.timestamp": 1700000001.5,
+        "protocol.id": 5,
+        "channel.id": 9,
+        "device.name": "Truck 1",
+        "device.id": 10,
+        "device.type.id": 3,
+        "protocol_id": 5,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.altitude": 2240,
+        "position.speed": 42.5,
+        "position.direction": 180,
+        "position.satellites": 11,
+        "position.hdop": 0.9,
+        "engine.on": true,
+        "battery.voltage": 12.6
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "pk": ""
+    },
+    "ok": false,
+    "output": null,
+    "error": "AttributeError: 'str' object has no attribute 'version'"
+  }
+]

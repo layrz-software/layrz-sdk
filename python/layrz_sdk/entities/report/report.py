@@ -22,6 +22,8 @@ from .sheet_names import unique_sheet_names
 
 log = logging.getLogger(__name__)
 DEFAULT_FONT = 'Calibri'
+XLSX_AUTHOR = 'Layrz'
+"""Author and last editor recorded in the document properties of every workbook, as the Go engine does"""
 
 
 class Report(BaseModel):
@@ -216,6 +218,8 @@ class Report(BaseModel):
 
     buffer = BytesIO()
     book = xlsxwriter.Workbook(buffer, {'in_memory': True})
+    # The author is also written as the last editor; created and modified default to the export instant
+    book.set_properties({'title': self.name, 'author': XLSX_AUTHOR})
 
     sheet_names = unique_sheet_names([page.name for page in self.pages])
 

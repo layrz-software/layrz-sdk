@@ -66,6 +66,12 @@ import (
 // application. If the outline attributes cannot be added to a sheet that needs them, Write fails with an error
 // wrapping ErrOutlinePatch; that signals a bug or an incompatible excelize version, never bad input.
 //
+// # Document properties
+//
+// Like the Python engine, the workbook records the report name as its title, XLSXAuthor as its author and last
+// editor, the instant ExportOptions.Now returns (time.Now when nil) as its creation and modification time, in UTC, and
+// Microsoft Excel 12 as its application, instead of the excelize defaults.
+//
 // # Password
 //
 // A non-empty ExportOptions.Password encrypts the workbook in memory with ECMA-376 Standard encryption (AES-128 with
@@ -99,6 +105,10 @@ func (r Report) render(opts ExportOptions) ([]byte, Result, error) {
 
 	f := excelize.NewFile()
 	defer func() { _ = f.Close() }()
+
+	if err := setXlsxProperties(f, r.Name, opts.now()); err != nil {
+		return nil, Result{}, err
+	}
 
 	book := &xlsxBook{file: f, styles: newXlsxStyles(f)}
 
