@@ -8,7 +8,7 @@ tidy:
 
 .PHONY: format
 format:
-	golangci-lint-v2 fmt ./...
+	golangci-lint fmt ./...
 
 .PHONY: tests
 tests:
@@ -16,7 +16,7 @@ tests:
 
 .PHONY: lint
 lint:
-	golangci-lint-v2 run ./...
+	golangci-lint run ./...
 
 .PHONY: checks
 checks:
@@ -40,3 +40,20 @@ checks:
 	@# 4. Running tests
 	$(MAKE) tests
 	@echo "All pre-commit checks passed."
+
+GOOS_NAME := $(shell go env GOOS)
+ifeq ($(GOOS_NAME),darwin)
+CABI_EXT := dylib
+else ifeq ($(GOOS_NAME),windows)
+CABI_EXT := dll
+else
+CABI_EXT := so
+endif
+
+# Output path of the C shared library (override with `make cabi OUT=...`).
+OUT ?= build/liblayrz_lcl.$(CABI_EXT)
+
+.PHONY: cabi
+cabi:
+	@mkdir -p $(dir $(OUT))
+	CGO_ENABLED=1 go build -buildmode=c-shared -trimpath -ldflags "-s -w" -o $(OUT) ./cabi

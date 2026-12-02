@@ -22,6 +22,39 @@ uv add layrz-sdk
 
 Requires Python `>=3.13`.
 
+## Requirements
+
+### Installing from PyPI
+
+Nothing extra is needed on the platforms with a prebuilt wheel. The published wheels are platform-specific (`py3-none-<platform>`) and bundle the compiled LCL engine (`layrz_sdk/_lib/liblayrz_lcl.so` on Linux, `layrz_sdk/_lib/liblayrz_lcl.dylib` on macOS).
+
+Prebuilt wheels:
+
+- Linux x86_64 and aarch64 (`manylinux_2_28`, glibc).
+- macOS arm64 and x86_64 (macOS 12+).
+
+On any other platform (Alpine/musl, Windows, older glibc), pip installs the source distribution (sdist) and compiles the library during installation. The sdist embeds the Go source it needs, so no network access beyond the Go toolchain is required, and you need:
+
+- Go matching the version declared in `go/go.mod` (currently `1.27.0`).
+- A C compiler (`gcc` or `clang`; `musl-dev` on Alpine) and `CGO_ENABLED=1`.
+
+### Building from source
+
+Installing from a git checkout, running `uv build`, `uv sync` or the test suite compiles the LCL engine, so you need:
+
+- The monorepo layout (`python/` next to `go/`).
+- Go matching the version declared in `go/go.mod` (currently `1.27.0`).
+- CGO enabled (`CGO_ENABLED=1`) and a C compiler (`gcc` or `clang`; on macOS, the Xcode Command Line Tools).
+- On macOS, `MACOSX_DEPLOYMENT_TARGET` set to `12.0` or higher.
+
+The library is built with `make -C go cabi OUT=<path>`, which runs `go build -buildmode=c-shared` on `go/cabi`. The Python build runs it automatically and writes the result to `python/layrz_sdk/_lib/`.
+
+### Layrz Compute Language (LCL)
+
+`layrz_sdk.lcl.LclCore` is backed by a Go engine that is loaded with the standard library `ctypes`. The library is loaded lazily on first LCL use, so a missing library only breaks LCL and never `import layrz_sdk`.
+
+`LclCore.perform()` keeps returning a JSON-encoded string. The `additional_globals` and `additional_locals` arguments are deprecated as of `4.35.0`: `LclCore.perform()` still accepts them but ignores them (the Go engine cannot use Python callables or values from them) and emits a `DeprecationWarning` when they are passed. They will be removed in a future major version. Formulas support LCL function calls, literals, arithmetic, comparisons and `and` / `or` / `not`, but no arbitrary Python.
+
 ## FAQ
 
 ### Why is this package called `layrz-sdk`?

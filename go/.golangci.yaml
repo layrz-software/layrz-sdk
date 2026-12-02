@@ -21,6 +21,9 @@ linters:
     - unparam
     - unused
   settings:
+    misspell:
+      ignore-rules:
+        - substract # LCL function name SUBSTRACT is part of the public language
     revive:
       rules:
         - name: comment-spacings

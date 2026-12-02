@@ -1,5 +1,28 @@
 # Changelog
 
+## 4.35.0
+
+### Python
+
+* `LclCore` now runs on the Go LCL engine through `ctypes`. The library is loaded lazily on first use, and the `LAYRZ_SDK_LCL_LIB` environment variable overrides its path. The public API is unchanged, and `perform()` still returns a JSON string.
+* **Deprecated:** the `additional_globals` and `additional_locals` arguments of `perform()` are ignored and emit a `DeprecationWarning`. They will be removed in a future major release.
+* **Behaviour change (formulas):** only LCL function calls, literals, arithmetic, comparisons, `and` / `or` / `not` and parentheses are supported. Subscripts, attribute access, keyword arguments, Python builtins (such as `len`), f-strings, list and dict literals, lambdas and `%` string formatting now return an `Invalid arguments - ...` result.
+* **Behaviour change (REGEX):** `REGEX` uses Go RE2, so look-around, back-references and atomic groups are not supported, and `\D`, `\W` and `\S` inside character classes are ASCII-only.
+* **Behaviour change (UNIX_TO_STR):** `%s` in `UNIX_TO_STR` formats is epoch seconds.
+* Packaging: platform wheels bundle the library for Linux x86_64 and aarch64 (manylinux_2_28) and macOS arm64 and x86_64 (12+). An sdist embeds the Go source so other platforms (Alpine/musl, Windows, older glibc) compile the library on install, which requires Go, a C compiler and `CGO_ENABLED=1`. `setuptools-scm` was removed from the build requirements.
+* CI: wheels are built with cibuildwheel, the sdist build is verified on Alpine, and the Python checks install the Go toolchain.
+
+### Dart
+
+* No changes in this release.
+
+### Go
+
+* Added the `lcl` package (`github.com/layrz-software/layrz-sdk/go/v4/lcl`), a Go port of the LCL engine. It includes a parser and evaluator for the supported subset of Python expressions and all 50 LCL functions.
+* Parity evidence: output is byte-identical to the 4.34.0 Python engine across 10,901 fixtures under `go/lcl/testdata/parity`. The fixtures are regenerable from a frozen `reference_core.py`.
+* Added the `cabi` package, which exports `LclPerform` and `LclFree` as a C shared library. Build it with `make -C go cabi`.
+* The LCL engine resolves time zones from an embedded copy of the Python `tzdata` database (version in `go/lcl/internal/tzdb/VERSION`, currently 2026.6 / IANA 2026f), falling back to the host zoneinfo only for zones it does not contain, so results are identical on every host.
+
 ## 4.34.0
 
 ### Python

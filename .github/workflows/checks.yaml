@@ -15,6 +15,16 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # The Python SDK loads the LCL engine from a Go c-shared library, so Go
+      # (and the runner's preinstalled C compiler) must be available.
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+
+      - name: Build LCL shared library
+        run: make -C go cabi OUT="$PWD/python/layrz_sdk/_lib/liblayrz_lcl.so"
+
       - uses: layrz-software/layrz-actions/.github/actions/check-python@v1
         id: check-python
         with:
@@ -114,7 +124,7 @@ jobs:
         id: check-go
         with:
           working-directory: ./go
-          go-version: '1.27.0'
+          go-version: '1.27.4'
           run-tests: true
           artifact-name: 'go-coverage-${{ github.run_id }}'
 
