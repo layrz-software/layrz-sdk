@@ -124,7 +124,7 @@ jobs:
         id: check-go
         with:
           working-directory: ./go
-          go-version: '1.27.0'
+          go-version: '1.27.4'
           run-tests: true
           artifact-name: 'go-coverage-${{ github.run_id }}'
 

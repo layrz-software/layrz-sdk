@@ -8,7 +8,7 @@ tidy:
 
 .PHONY: format
 format:
-	golangci-lint-v2 fmt ./...
+	golangci-lint fmt ./...
 
 .PHONY: tests
 tests:
@@ -16,7 +16,7 @@ tests:
 
 .PHONY: lint
 lint:
-	golangci-lint-v2 run ./...
+	golangci-lint run ./...
 
 .PHONY: checks
 checks:
