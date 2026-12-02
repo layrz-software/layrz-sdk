@@ -1,9 +1,15 @@
 """Tests for report pages, grouped headers and the report exporters"""
 
+import io
+import logging
 import warnings
+import zipfile
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree
 
+import msoffcrypto
+import olefile
 import pytest
 from pydantic import ValidationError
 
@@ -17,6 +23,9 @@ from layrz_sdk.entities import (
   collapse_header_matrix,
   layout_header_grid,
 )
+from layrz_sdk.entities.report import report as report_module
+from layrz_sdk.entities.report.encryption import MAX_PASSWORD_UTF16_UNITS, encrypt_xlsx
+from layrz_sdk.entities.report.sheet_names import unique_sheet_names
 
 GROUPED_MATRIX: list[list[str]] = [['Asset'], ['Speed', 'Max'], ['Speed', 'Avg']]
 
@@ -60,9 +69,7 @@ def test_grid_coordinates() -> None:
 
   assert depth == 2
   assert width == 3
-  placed = {
-    cell.header.content: (cell.first_row, cell.first_col, cell.last_row, cell.last_col) for cell in cells
-  }
+  placed = {cell.header.content: (cell.first_row, cell.first_col, cell.last_row, cell.last_col) for cell in cells}
   assert placed == {
     'Asset': (0, 0, 1, 0),
     'Speed': (0, 1, 0, 2),
@@ -209,9 +216,7 @@ def test_export_json_flat_is_unchanged() -> None:
 
 
 def test_export_json_grouped_shape() -> None:
-  exported: dict[str, Any] = Report(name='r', pages=[_grouped_page()]).export(
-    path='.', export_format=ReportFormat.JSON
-  )
+  exported: dict[str, Any] = Report(name='r', pages=[_grouped_page()]).export(path='.', export_format=ReportFormat.JSON)
   page_json = exported['pages'][0]
 
   assert [header['content'] for header in page_json['headers']] == ['Asset', 'Max', 'Avg']
@@ -273,3 +278,179 @@ def test_export_xlsx_flat_matches_legacy_layout(tmp_path: Path) -> None:
   assert [sheet['A1'].value, sheet['B1'].value] == ['A', 'B']
   assert [sheet['A2'].value, sheet['B2'].value] == ['a', 'b']
   assert sheet.freeze_panes == 'A2'
+
+
+# --- Unique sheet names (shared rule with the Go port) and in-memory encryption ---
+
+ASTRAL = '\U00020000'
+
+SHEET_NAME_EXAMPLES: list[tuple[str, list[str], list[str]]] = [
+  ('E1', ['Trips', 'Trips'], ['Trips', 'Trips_2']),
+  ('E2', ['Trips', 'trips', 'TRIPS'], ['Trips', 'trips_2', 'TRIPS_3']),
+  ('E3', ['A', 'A', 'A_2'], ['A', 'A_2', 'A_2_2']),
+  ('E4', ['***', 'Sheet1'], ['Sheet1', 'Sheet1_2']),
+  ('E5', ['Ventas: Q1', 'Ventas Q1'], ['Ventas Q1', 'Ventas Q1_2']),
+  (
+    'E6',
+    ['Resumen mensual 2024 enero', 'Resumen mensual 2024 febrero'],
+    ['Resumen mensual 2024', 'Resumen mensual 2024_2'],
+  ),
+  ('E7', [ASTRAL * 20, ASTRAL * 20], [ASTRAL * 15, ASTRAL * 14 + '_2']),
+  ('E8', ['İ', 'i'], ['İ', 'i']),
+  ('E9', ['Straße', 'STRASSE'], ['Straße', 'STRASSE']),
+  ('E10', ['Página ñ #1: abcdefghijklmnopqrstuv'], ['Página ñ 1 abcdefg']),
+]
+
+
+def _sheet_names_from_zip(data: bytes) -> list[str]:
+  """Read the worksheet names from `xl/workbook.xml` of an xlsx file"""
+  with zipfile.ZipFile(io.BytesIO(data)) as archive:
+    root = ElementTree.fromstring(archive.read('xl/workbook.xml'))
+  namespace = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+  return [sheet.attrib['name'] for sheet in root.findall('m:sheets/m:sheet', namespace)]
+
+
+def _simple_report(*page_names: str) -> Report:
+  """Report whose pages hold a single cell with the text `hello`"""
+  pages = [
+    ReportPage(name=name, headers=[ReportHeader(content='H')], rows=[ReportRow(content=[ReportCol(content='hello')])])
+    for name in page_names
+  ]
+  return Report(name='enc', pages=pages)
+
+
+def _encryption_info(data: bytes) -> bytes:
+  """Return the raw `EncryptionInfo` stream of an encrypted xlsx"""
+  with olefile.OleFileIO(io.BytesIO(data)) as ole:
+    return ole.openstream('EncryptionInfo').read()
+
+
+@pytest.mark.parametrize(('label', 'pages', 'expected'), SHEET_NAME_EXAMPLES, ids=[e[0] for e in SHEET_NAME_EXAMPLES])
+def test_unique_sheet_names_examples(label: str, pages: list[str], expected: list[str]) -> None:
+  assert unique_sheet_names(pages) == expected
+
+
+@pytest.mark.parametrize(('label', 'pages', 'expected'), SHEET_NAME_EXAMPLES, ids=[e[0] for e in SHEET_NAME_EXAMPLES])
+def test_export_xlsx_sheet_names_examples(label: str, pages: list[str], expected: list[str], tmp_path: Path) -> None:
+  openpyxl = pytest.importorskip('openpyxl')
+  path = _simple_report(*pages).export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL)
+
+  assert openpyxl.load_workbook(path).sheetnames == expected
+  assert _sheet_names_from_zip(path.read_bytes()) == expected
+
+
+def test_export_xlsx_without_pages_keeps_default_sheet(tmp_path: Path) -> None:
+  path = Report(name='empty').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL)
+  assert _sheet_names_from_zip(path.read_bytes()) == ['Sheet1']
+
+
+def test_export_xlsx_encrypted_roundtrip(tmp_path: Path) -> None:
+  openpyxl = pytest.importorskip('openpyxl')
+  path = _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password='Passw0rd')
+  data = path.read_bytes()
+
+  assert not zipfile.is_zipfile(io.BytesIO(data))
+  assert olefile.isOleFile(data)
+
+  info = _encryption_info(data)
+  assert info[:4] == b'\x04\x00\x04\x00'  # Agile 4.4
+  assert b'keyBits="256"' in info
+  assert b'cipherAlgorithm="AES"' in info
+  assert b'hashAlgorithm="SHA512"' in info
+
+  office_file = msoffcrypto.OfficeFile(io.BytesIO(data))
+  office_file.load_key(password='Passw0rd', verify_password=True)
+  plain = io.BytesIO()
+  office_file.decrypt(plain, verify_integrity=True)
+
+  sheet = openpyxl.load_workbook(plain).active
+  assert sheet.title == 'Trips'
+  assert [sheet['A1'].value, sheet['A2'].value] == ['H', 'hello']
+  assert list(tmp_path.iterdir()) == [path]
+
+
+def test_export_xlsx_encrypted_wrong_password_fails(tmp_path: Path) -> None:
+  path = _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password='Passw0rd')
+
+  office_file = msoffcrypto.OfficeFile(io.BytesIO(path.read_bytes()))
+  with pytest.raises(msoffcrypto.exceptions.InvalidKeyError):
+    office_file.load_key(password='wrong', verify_password=True)
+
+
+def test_export_xlsx_non_ascii_password_roundtrip(tmp_path: Path) -> None:
+  openpyxl = pytest.importorskip('openpyxl')
+  password = 'contraseña€日本'
+  path = _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password=password)
+
+  office_file = msoffcrypto.OfficeFile(io.BytesIO(path.read_bytes()))
+  office_file.load_key(password=password, verify_password=True)
+  plain = io.BytesIO()
+  office_file.decrypt(plain, verify_integrity=True)
+  assert openpyxl.load_workbook(plain).active['A2'].value == 'hello'
+
+
+def test_export_xlsx_empty_password_writes_plain_file(tmp_path: Path) -> None:
+  for password in ('', None):
+    path = _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password=password)
+    assert zipfile.is_zipfile(path)
+    path.unlink()
+
+
+def test_export_xlsx_max_length_password_is_accepted(tmp_path: Path) -> None:
+  path = _simple_report('Trips').export(
+    path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password='a' * MAX_PASSWORD_UTF16_UNITS
+  )
+  assert olefile.isOleFile(path.read_bytes())
+
+
+@pytest.mark.parametrize('password', ['a' * (MAX_PASSWORD_UTF16_UNITS + 1), ASTRAL * 128])
+def test_export_xlsx_too_long_password_raises_and_writes_nothing(password: str, tmp_path: Path) -> None:
+  with pytest.raises(ValueError):
+    _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password=password)
+
+  assert list(tmp_path.iterdir()) == []
+
+
+def test_encrypt_xlsx_rejects_too_long_password() -> None:
+  with pytest.raises(ValueError):
+    encrypt_xlsx(b'', 'a' * (MAX_PASSWORD_UTF16_UNITS + 1))
+
+
+def test_export_xlsx_encryption_failure_raises_and_writes_nothing(
+  tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+  def boom(data: bytes, password: str) -> bytes:
+    raise RuntimeError('boom')
+
+  monkeypatch.setattr(report_module, 'encrypt_xlsx', boom)
+
+  with pytest.raises(RuntimeError, match='boom'):
+    _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password='Passw0rd')
+
+  assert list(tmp_path.iterdir()) == []
+
+
+def test_export_xlsx_never_logs_the_password(tmp_path: Path, caplog: pytest.LogCaptureFixture) -> None:
+  password = 'S3cr3t-P4ss'
+  with caplog.at_level(logging.DEBUG):
+    _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password=password)
+
+  assert password not in caplog.text
+
+
+def test_export_xlsx_msoffice_crypt_path_is_deprecated_and_ignored(tmp_path: Path) -> None:
+  with pytest.warns(DeprecationWarning, match='msoffice_crypt_path'):
+    path = _simple_report('Trips').export(
+      path=tmp_path,
+      export_format=ReportFormat.MICROSOFT_EXCEL,
+      password='Passw0rd',
+      msoffice_crypt_path='/bin/false',
+    )
+
+  assert olefile.isOleFile(path.read_bytes())
+
+
+def test_export_xlsx_without_msoffice_crypt_path_does_not_warn(tmp_path: Path) -> None:
+  with warnings.catch_warnings():
+    warnings.simplefilter('error')
+    _simple_report('Trips').export(path=tmp_path, export_format=ReportFormat.MICROSOFT_EXCEL, password='Passw0rd')
