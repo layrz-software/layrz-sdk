@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/layrz-software/layrz-sdk/go/v4/types"
 )
 
 // Parity tests prove that the Go entities behave like Python layrz_sdk 4.2.11 for the paths used
@@ -64,9 +66,9 @@ func assertNow(t *testing.T, got any) {
 }
 
 // parityOpts is the default comparison: 1e-12 relative tolerance on non-integral numbers and
-// 1e-9 absolute on received_at.
+// 1e-9 absolute on received_at, plus identical number token text (Python repr).
 func parityOpts() compareOptions {
-	return compareOptions{tol: 1e-12, tolByPath: map[string]float64{"received_at": 1e-9}}
+	return compareOptions{tol: 1e-12, tolByPath: map[string]float64{"received_at": 1e-9}, text: true}
 }
 
 // goDevice decodes a device fixture value the way the service rows are decoded.
@@ -122,7 +124,7 @@ func TestParityDeviceMessage(t *testing.T) {
 		if in.Pk != nil {
 			// messageid cases assign a pk after parsing and only read received_at.
 			msg.Id = in.Pk
-			return map[string]any{"received_at": json.Number(fmt.Sprint(secondsOf(msg.ReceivedAt())))}, nil
+			return map[string]any{"received_at": json.Number(types.FormatPyFloat(secondsOf(msg.ReceivedAt())))}, nil
 		}
 		dump, err := toGeneric(msg)
 		if err != nil {
@@ -130,7 +132,7 @@ func TestParityDeviceMessage(t *testing.T) {
 		}
 		record := map[string]any{
 			"dump":        dump,
-			"received_at": json.Number(fmt.Sprint(secondsOf(msg.ReceivedAt()))),
+			"received_at": json.Number(types.FormatPyFloat(secondsOf(msg.ReceivedAt()))),
 			"has_point":   msg.HasPoint(),
 			"point_gis":   nil,
 			"datum_gis":   json.Number(fmt.Sprint(msg.DatumGis())),
@@ -170,8 +172,6 @@ func TestParityDeviceMessageTimestampMissing(t *testing.T) {
 
 func TestParityAsset(t *testing.T) {
 	opts := parityOpts()
-	// Current Python also dumps these two keys; 4.2.11 does not, so they are not in the fixtures.
-	opts.ignore = map[string]bool{"authenticated_users": true, "authenticated_assets": true}
 	runParityGroup(t, "asset", func(_ *testing.T, input json.RawMessage) (any, error) {
 		var a Asset
 		if err := json.Unmarshal(input, &a); err != nil {
@@ -181,9 +181,10 @@ func TestParityAsset(t *testing.T) {
 		if err != nil {
 			return nil, err
 		}
+		// Current Python also dumps these two keys; 4.2.11 does not, so they must be absent.
 		for _, key := range []string{"authenticated_users", "authenticated_assets"} {
-			if v, _ := lookup(got, key); fmt.Sprint(v) != "[]" {
-				return nil, fmt.Errorf("%s must serialize as [], got %v", key, v)
+			if _, present := lookup(got, key); present {
+				return nil, fmt.Errorf("%s must be absent from the asset dump", key)
 			}
 		}
 		return got, nil
@@ -263,7 +264,6 @@ func TestParityAssetKeyOrder(t *testing.T) {
 	want := []string{
 		"id", "name", "vin", "plate", "kind_id", "operation_mode", "sensors", "custom_fields", "devices",
 		"children", "static_position", "points", "primary_id", "contacts", "owner_id", "partition_number",
-		"authenticated_users", "authenticated_assets",
 	}
 	raw, err := json.Marshal(Asset{})
 	if err != nil {

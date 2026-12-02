@@ -99,6 +99,11 @@ type compareOptions struct {
 	ignore map[string]bool
 	// tolByPath overrides tol for the exact dotted paths listed.
 	tolByPath map[string]float64
+	// text additionally requires the number token text to be identical (Python repr: 0.0, 19.0,
+	// 1e-05), except for the paths in textLoose.
+	text bool
+	// textLoose lists the dotted paths whose number text is only compared numerically.
+	textLoose map[string]bool
 }
 
 // compareJSON compares two generic JSON trees semantically. Key sets must match exactly (minus
@@ -157,6 +162,9 @@ func compareJSON(path string, want, got any, opts compareOptions) []string {
 		}
 		if !numbersEqual(w, g, tol) {
 			return []string{fmt.Sprintf("%s: want %s, got %s", path, w, g)}
+		}
+		if opts.text && !opts.textLoose[path] && w.String() != g.String() {
+			return []string{fmt.Sprintf("%s: number text differs: want %s, got %s", path, w, g)}
 		}
 		return nil
 	default:

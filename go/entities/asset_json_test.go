@@ -80,9 +80,15 @@ func TestAssetAndDeviceNullDefaults(t *testing.T) {
 	}
 	want := `{"id":1,"name":"a","vin":null,"plate":null,"kind_id":null,"operation_mode":"STATIC","sensors":[],` +
 		`"custom_fields":[],"devices":[],"children":[],"static_position":null,"points":[],"primary_id":null,` +
-		`"contacts":[],"owner_id":null,"partition_number":null,"authenticated_users":[],"authenticated_assets":[]}`
+		`"contacts":[],"owner_id":null,"partition_number":null}`
 	if string(out) != want {
 		t.Errorf("asset JSON:\n got %s\nwant %s", out, want)
+	}
+
+	// authenticated_users / authenticated_assets are omitted when empty and kept when set.
+	withAuth, _ := json.Marshal(Asset{AuthenticatedUsers: []User{{ID: 1}}})
+	if !strings.Contains(string(withAuth), `"authenticated_users":[`) || strings.Contains(string(withAuth), "authenticated_assets") {
+		t.Errorf("authenticated_* omitempty semantics broken: %s", withAuth)
 	}
 
 	dev, _ := json.Marshal(Device{Id: 1})
@@ -94,7 +100,7 @@ func TestAssetAndDeviceNullDefaults(t *testing.T) {
 	}
 
 	alt, _ := json.Marshal(StaticPosition{Latitude: 1, Longitude: 2})
-	if string(alt) != `{"latitude":1,"longitude":2,"altitude":null}` {
+	if string(alt) != `{"latitude":1.0,"longitude":2.0,"altitude":null}` {
 		t.Errorf("static position JSON = %s", alt)
 	}
 }

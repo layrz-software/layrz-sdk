@@ -2,46 +2,8 @@ package entities
 
 import (
 	"encoding/json"
-	"math"
 	"testing"
 )
-
-func TestPyFloatRepr(t *testing.T) {
-	t.Log("Running tests for pyFloatRepr against Python repr(float)")
-	cases := map[float64]string{
-		19.4326:                     "19.4326",
-		-99.1332:                    "-99.1332",
-		1e-05:                       "1e-05",
-		-1e-05:                      "-1e-05",
-		0.0001:                      "0.0001",
-		1.5e-07:                     "1.5e-07",
-		1e21:                        "1e+21",
-		1e16:                        "1e+16",
-		1e15:                        "1000000000000000.0",
-		123456789012345680:          "1.2345678901234568e+17",
-		19:                          "19.0",
-		-99:                         "-99.0",
-		0:                           "0.0",
-		2240.5:                      "2240.5",
-		19.123456789012344:          "19.123456789012344",
-		-99.12345678901234:          "-99.12345678901234",
-		0.5:                         "0.5",
-		100:                         "100.0",
-		math.MaxFloat64:             "1.7976931348623157e+308",
-		math.SmallestNonzeroFloat64: "5e-324",
-	}
-	for in, want := range cases {
-		if got := pyFloatRepr(in); got != want {
-			t.Errorf("pyFloatRepr(%v) = %q, want %q", in, got, want)
-		}
-	}
-	if got := pyFloatRepr(math.Copysign(0, -1)); got != "-0.0" {
-		t.Errorf("pyFloatRepr(-0) = %q", got)
-	}
-	if got := pyFloatRepr(math.Inf(1)); got != "inf" {
-		t.Errorf("pyFloatRepr(+Inf) = %q", got)
-	}
-}
 
 func TestPointGisFormatting(t *testing.T) {
 	t.Log("Running tests for PointGis Python-compatible formatting")
