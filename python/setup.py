@@ -18,7 +18,8 @@ MONOREPO_GO = ROOT.parent / 'go'
 EMBEDDED_GO = ROOT / '_go'
 PACKAGE = 'layrz_sdk'
 LIBRARY_STEM = 'liblayrz_lcl'
-GO_PACKAGES = ('lcl', 'cabi')
+GO_PACKAGES = ('lcl', 'lcl/internal/tzdb', 'cabi')
+GO_DATA_FILES = ('zoneinfo.zip', 'VERSION')
 
 
 def library_filename() -> str:
@@ -121,7 +122,8 @@ class Sdist(sdist):
 
 def embed_go_source() -> None:
   """
-  Writes `_go/` with a minimal go.mod and the non-test sources of `lcl/` and `cabi/`.
+  Writes `_go/` with a minimal go.mod and the non-test sources of `lcl/` and `cabi/`
+  plus the embedded data files (`GO_DATA_FILES`) of `lcl/internal/tzdb/`.
 
   The go.mod keeps only the module path and Go version because the engine imports the standard library only,
   so no third-party module (or network access) is needed at install time.
@@ -140,10 +142,14 @@ def embed_go_source() -> None:
   kept = [match.group(0) for match in matches if match]
   (EMBEDDED_GO / 'go.mod').write_text('\n\n'.join(kept) + '\n', encoding='utf-8')
   for package in GO_PACKAGES:
-    (EMBEDDED_GO / package).mkdir()
+    (EMBEDDED_GO / package).mkdir(parents=True)
     for file in sorted((MONOREPO_GO / package).glob('*.go')):
       if not file.name.endswith('_test.go'):
         shutil.copy2(file, EMBEDDED_GO / package / file.name)
+    for name in GO_DATA_FILES:
+      data_file = MONOREPO_GO / package / name
+      if data_file.is_file():
+        shutil.copy2(data_file, EMBEDDED_GO / package / name)
 
 
 class BinaryDistribution(Distribution):
