@@ -11,9 +11,19 @@ type ExportOptions struct {
 	// opens the files of the other. A password longer than 255 UTF-16 code units is rejected with ErrPasswordTooLong
 	// before anything is rendered or written. The password is never logged and never appears in an error message.
 	Password string
-	// Now returns the instant that stamps the file name built by Report.Export. It defaults to time.Now and exists so
-	// the name is deterministic in tests. Report.Write does not use it.
+	// Now returns the instant recorded as the creation and modification time in the workbook's document properties
+	// and, in Report.Export, the instant that stamps the file name (both from a single call). It defaults to time.Now
+	// and exists so both are deterministic in tests.
 	Now func() time.Time
+}
+
+// now returns the instant Now returns, or time.Now when Now is nil.
+func (o ExportOptions) now() time.Time {
+	if o.Now != nil {
+		return o.Now()
+	}
+
+	return time.Now()
 }
 
 // Warning is a non-fatal problem found while writing a workbook. The Python engine logs these; the Go engine returns
