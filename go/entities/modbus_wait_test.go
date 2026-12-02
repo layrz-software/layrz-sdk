@@ -100,7 +100,7 @@ func TestModbusConfigStrictness(t *testing.T) {
 	}
 
 	// The deprecated alias keeps compiling for existing consumers.
-	legacy := ModubsParameter(p)
+	legacy := func(v ModubsParameter) ModubsParameter { return v }(p)
 	if legacy != p {
 		t.Error("ModubsParameter must alias ModbusParameter")
 	}
