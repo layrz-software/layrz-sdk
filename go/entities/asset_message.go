@@ -87,10 +87,7 @@ func (a *AssetMessage) PointGis() *string {
 		return nil
 	}
 
-	lat := *toFloat64(a.Position["latitude"])
-	lon := *toFloat64(a.Position["longitude"])
-
-	point := fmt.Sprintf("POINT(%f %f)", lon, lat)
+	point := pointWKT(a.Position["longitude"], a.Position["latitude"])
 	return &point
 }
 

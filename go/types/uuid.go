@@ -2,18 +2,27 @@ package types
 
 import (
 	"encoding/binary"
+	"encoding/json"
+	"fmt"
 	"time"
 
 	"github.com/google/uuid"
 )
 
+// Uuid is a UUID that marshals to and from a quoted JSON string.
 type Uuid uuid.UUID
 
 // UnmarshalJSON implements the json.Unmarshaler interface.
+// The JSON value must be a quoted UUID string.
 func (u *Uuid) UnmarshalJSON(data []byte) error {
-	var libUUID uuid.UUID
-	if err := libUUID.UnmarshalText(data); err != nil {
-		return err
+	var text string
+	if err := json.Unmarshal(data, &text); err != nil {
+		return fmt.Errorf("uuid must be a JSON string: %w", err)
+	}
+
+	libUUID, err := uuid.Parse(text)
+	if err != nil {
+		return fmt.Errorf("invalid uuid %q: %w", text, err)
 	}
 
 	*u = Uuid(libUUID)

@@ -1,10 +1,8 @@
 package entities
 
 import (
-	"encoding/binary"
 	"encoding/json"
 	"fmt"
-	"strconv"
 	"strings"
 	"time"
 
@@ -53,7 +51,8 @@ func (d *DeviceMessage) UnmarshalJSON(data []byte) error {
 }
 
 // ReceivedAt extracts the timestamp embedded in the UUIDv7 Id.
-// Returns current UTC time if Id is nil or not a valid UUIDv7.
+// Returns current UTC time if Id is nil or not a valid UUIDv7. Divergence: Python raises when the
+// id is not a UUID or not version 7; Go has no error return here and falls back to now.
 func (a *DeviceMessage) ReceivedAt() time.Time {
 	if a.Id == nil {
 		return time.Now().UTC()
@@ -84,59 +83,32 @@ func (a *DeviceMessage) HasPoint() bool {
 	return toFloat64(a.Position["latitude"]) != nil && toFloat64(a.Position["longitude"]) != nil
 }
 
-// PointGis returns the GIS point representation of the device message
+// PointGis returns the GIS point representation of the device message as a WKT string, formatted
+// like Python's f'POINT({longitude} {latitude})': integers print as plain decimals and floats use
+// Python repr formatting.
 func (a *DeviceMessage) PointGis() *string {
 	if !a.HasPoint() {
 		return nil
 	}
 
-	lat := *toFloat64(a.Position["latitude"])
-	lon := *toFloat64(a.Position["longitude"])
+	lat := a.Position["latitude"]
+	lon := a.Position["longitude"]
 
-	point := fmt.Sprintf("POINT(%f %f)", lon, lat)
+	point := pointWKT(lon, lat)
 	return &point
 }
 
-// toFloat64 converts common numeric JSON-unmarshaled types to *float64.
-func toFloat64(v any) *float64 {
-	switch n := v.(type) {
-	case float64:
-		return &n
-	case float32:
-		f := float64(n)
-		return &f
-	case int:
-		f := float64(n)
-		return &f
-	case int32:
-		f := float64(n)
-		return &f
-	case int64:
-		f := float64(n)
-		return &f
-	}
-	return nil
-}
-
-// uuidV7FromTime builds a UUIDv7 with the given timestamp encoded in the first 48 bits.
-func uuidV7FromTime(t time.Time) uuid.UUID {
-	var u uuid.UUID
-	msec := uint64(t.UnixMilli())
-	// Encode ms timestamp into first 6 bytes
-	binary.BigEndian.PutUint16(u[0:2], uint16(msec>>32))
-	binary.BigEndian.PutUint32(u[2:6], uint32(msec))
-	// Set version 7 in bits 4–7 of byte 6
-	u[6] = (u[6] & 0x0f) | 0x70
-	// Set variant bits (10xx) in byte 8
-	u[8] = (u[8] & 0x3f) | 0x80
-	return u
-}
-
 // DeviceMessageFromMap constructs a DeviceMessage from a raw telemetry map and a Device.
-// Mirrors Python's DeviceMessage.parse_from_dict:
-//   - reads "timestamp" key (Unix seconds) for received_at; falls back to now
-//   - position.* keys populate position (stripped, numeric only) and payload (raw)
-//   - keys in RejectedKeys are excluded from payload
+// Mirrors Python's DeviceMessage.parse_from_dict (layrz_sdk 4.2.11):
+//   - the device must have a non-zero protocol ID;
+//   - the "timestamp" key (Unix seconds) sets received_at; it must be a JSON number (float64,
+//     any integer kind or json.Number), and values outside year 1..9999 or negative are
+//     rejected. A missing key falls back to now. Divergence: Python also accepts true as 1.0;
+//     Go rejects bool. Strings and null are rejected, as in Python;
+//   - position.* keys populate position when numeric (ints stay int64, floats stay float64, and
+//     json.Number is honoured so callers can decode with UseNumber); bool values are dropped
+//     (divergence: Python coerces them to 1.0/0.0). The key is the part after "position.";
+//   - every key not in RejectedKeys, position.* included, is copied untouched into payload.
 func DeviceMessageFromMap(data *map[string]any, device *Device) (*DeviceMessage, error) {
 	if data == nil {
 		return nil, fmt.Errorf("data is nil")
@@ -146,37 +118,17 @@ func DeviceMessageFromMap(data *map[string]any, device *Device) (*DeviceMessage,
 		return nil, fmt.Errorf("device is nil")
 	}
 
-	if device.ProtocolId == nil {
-		return nil, fmt.Errorf("device protocol ID is nil")
+	if device.ProtocolId == nil || *device.ProtocolId == 0 {
+		return nil, fmt.Errorf("device protocol ID is required")
 	}
 
-	var receivedAt time.Time
+	receivedAt := time.Now().UTC()
 	if rawTimestamp, ok := (*data)["timestamp"]; ok {
-		var timestamp float64
-		switch v := rawTimestamp.(type) {
-		case float64:
-			timestamp = v
-		case float32:
-			timestamp = float64(v)
-		case int64:
-			timestamp = float64(v)
-		case int32:
-			timestamp = float64(v)
-		case int:
-			timestamp = float64(v)
-		case string:
-			parsed, err := strconv.ParseFloat(v, 64)
-			if err != nil {
-				return nil, fmt.Errorf("invalid string format for timestamp: %v", err)
-			}
-			timestamp = parsed
-		default:
-			return nil, fmt.Errorf("invalid type for timestamp: %T", rawTimestamp)
+		parsed, err := timeFromTimestamp(rawTimestamp)
+		if err != nil {
+			return nil, err
 		}
-		msec := int64(timestamp * types.MicrosecondsToSeconds)
-		receivedAt = time.UnixMicro(msec).UTC()
-	} else {
-		receivedAt = time.Now().UTC()
+		receivedAt = parsed
 	}
 
 	position := make(map[string]any)
@@ -184,15 +136,9 @@ func DeviceMessageFromMap(data *map[string]any, device *Device) (*DeviceMessage,
 
 	for key, value := range *data {
 		if posKey, ok := strings.CutPrefix(key, "position."); ok {
-			// Only numeric values go into position (mirrors Python's isinstance(value, (float, int)))
-			if f := toFloat64(value); f != nil {
-				position[posKey] = *f
+			if normalized, numeric := positionValue(value); numeric {
+				position[posKey] = normalized
 			}
-			// Raw position.* key also goes into payload unless rejected
-			if _, rejected := RejectedKeys[key]; !rejected {
-				payload[key] = value
-			}
-			continue
 		}
 
 		if _, rejected := RejectedKeys[key]; !rejected {
@@ -200,8 +146,7 @@ func DeviceMessageFromMap(data *map[string]any, device *Device) (*DeviceMessage,
 		}
 	}
 
-	u := uuidV7FromTime(receivedAt)
-	idStr := u.String()
+	idStr := uuidV7FromTime(receivedAt).String()
 
 	return &DeviceMessage{
 		Id:         &idStr,
