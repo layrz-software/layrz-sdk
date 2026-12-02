@@ -150,22 +150,25 @@ jobs:
           if-no-files-found: error
 
       # Install the sdist on a platform without a prebuilt wheel (musl). Only dist/
-      # is mounted into the container, so the build cannot see the repo's ../go.
-      - name: Verify sdist builds on Alpine (musl)
+      # is mounted into the container, so the install cannot see the repo. The Go
+      # shared library cannot be loaded by musl, so setup.py skips building it there
+      # and no Go toolchain or C compiler is installed: LCL must raise ImportError.
+      - name: Verify sdist installs on Alpine (musl, LCL unsupported)
         run: |
-          GO_VERSION="$(awk '/^go [0-9]/ {print $2; exit}' go/go.mod)"
-          docker run --rm \
+          docker run --rm -i \
             -v "$PWD/dist:/dist:ro" \
-            -e GO_VERSION="$GO_VERSION" \
-            -e CGO_ENABLED=1 \
-            python:3.13-alpine sh -euc '
-              apk add --no-cache curl make gcc musl-dev
-              curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz" | tar -C /usr/local -xz
-              export PATH="/usr/local/go/bin:$PATH"
-              cd /tmp
-              pip install /dist/*.tar.gz
-              python -c "from layrz_sdk.lcl import LclCore; r = LclCore(script='"'"'GET_PARAM(\"a\")'"'"', payload={'"'"'a'"'"': 1}).perform(); assert r == '"'"'1'"'"', r"
-            '
+            python:3.13-alpine sh -euc 'cd /tmp && pip install /dist/*.tar.gz </dev/null && python -' <<'PY'
+          import layrz_sdk
+          from layrz_sdk.lcl import LclCore
+
+          try:
+            LclCore(script="GET_PARAM('a')", payload={'a': 1}).perform()
+          except ImportError as error:
+            assert 'musl' in str(error), error
+          else:
+            raise AssertionError('LclCore.perform() should raise ImportError on musl')
+          print('OK: sdist installs on musl and LCL reports it is unsupported')
+          PY
 
   deploy-python:
     runs-on: ubuntu-latest
