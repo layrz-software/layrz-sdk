@@ -1,0 +1,936 @@
+[
+  {
+    "name": "mode_SINGLE",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "SINGLE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.4326,
+        "longitude": -99.1332,
+        "speed": 42.5
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "mode_MULTIPLE",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "MULTIPLE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.4326,
+        "longitude": -99.1332,
+        "speed": 42.5
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "mode_ASSETMULTIPLE",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "ASSETMULTIPLE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.4326,
+        "longitude": -99.1332,
+        "speed": 42.5
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "mode_DISCONNECTED",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "DISCONNECTED",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {},
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "STATIC_with_position",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "STATIC",
+        "primary_id": 10,
+        "static_position": {
+          "latitude": 19.4,
+          "longitude": -99.1,
+          "altitude": 5.5
+        },
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.4,
+        "longitude": -99.1,
+        "altitude": 5.5
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "STATIC_no_altitude",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "STATIC",
+        "primary_id": 10,
+        "static_position": {
+          "latitude": 19.4,
+          "longitude": -99.1
+        },
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.4,
+        "longitude": -99.1
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "STATIC_null_static_position",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "STATIC",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {},
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "ZONE_0_points",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "ZONE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": false,
+    "output": null,
+    "error": "GEOSException: UnsupportedOperationException: getY called on empty Point"
+  },
+  {
+    "name": "ZONE_1_point",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "ZONE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [
+          {
+            "latitude": 19.4326,
+            "longitude": -99.1332
+          }
+        ],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.4326,
+        "longitude": -99.1332
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "ZONE_2_points",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "ZONE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [
+          {
+            "latitude": 10.0,
+            "longitude": 20.0
+          },
+          {
+            "latitude": 20.0,
+            "longitude": 40.0
+          }
+        ],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 15.0,
+        "longitude": 30.0
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "ZONE_3_points",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "ZONE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [
+          {
+            "latitude": 0.0,
+            "longitude": 0.0
+          },
+          {
+            "latitude": 0.0,
+            "longitude": 10.0
+          },
+          {
+            "latitude": 10.0,
+            "longitude": 0.0
+          }
+        ],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 3.3333333333333335,
+        "longitude": 3.3333333333333335
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "ZONE_4_nontrivial_points",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "ZONE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [
+          {
+            "latitude": 19.432608123456788,
+            "longitude": -99.13320898765433
+          },
+          {
+            "latitude": 19.441234567891232,
+            "longitude": -99.14567891234567
+          },
+          {
+            "latitude": 19.425987654321098,
+            "longitude": -99.15012345678902
+          },
+          {
+            "latitude": 19.419876543210986,
+            "longitude": -99.12123456789013
+          }
+        ],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.429926722220024,
+        "longitude": -99.1375614811698
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "ZONE_collinear_points",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "ZONE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [
+          {
+            "latitude": 1.0,
+            "longitude": 1.0
+          },
+          {
+            "latitude": 2.0,
+            "longitude": 2.0
+          },
+          {
+            "latitude": 3.0,
+            "longitude": 3.0
+          }
+        ],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 2.0,
+        "longitude": 2.0
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "payload_prefixing_nested",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "position.latitude": 19.4326,
+        "position.longitude": -99.1332,
+        "position.speed": 42.5,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc",
+        "extra.key": "v",
+        "nested": {
+          "a": [
+            1,
+            2
+          ]
+        }
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "SINGLE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {
+        "latitude": 19.4326,
+        "longitude": -99.1332,
+        "speed": 42.5
+      },
+      "payload": {
+        "abc.position.latitude": 19.4326,
+        "abc.position.longitude": -99.1332,
+        "abc.position.speed": 42.5,
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6,
+        "abc.extra.key": "v",
+        "abc.nested": {
+          "a": [
+            1,
+            2
+          ]
+        }
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "single_without_position",
+    "input": {
+      "device_message_payload": {
+        "timestamp": 1700000000.123456,
+        "engine.on": true,
+        "battery.voltage": 12.6,
+        "ident": "abc"
+      },
+      "device": {
+        "id": 10,
+        "name": "Truck 1",
+        "ident": "abc",
+        "protocol": "proto",
+        "protocol_id": 5,
+        "model_id": 77,
+        "modbus": null
+      },
+      "asset": {
+        "id": 100,
+        "name": "Asset 1",
+        "vin": "VIN123",
+        "plate": "ABC-123",
+        "kind_id": 4,
+        "operation_mode": "SINGLE",
+        "primary_id": 10,
+        "static_position": null,
+        "points": [],
+        "position": null,
+        "owner_id": 1,
+        "partition_number": 3
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": null,
+      "asset_id": 100,
+      "position": {},
+      "payload": {
+        "abc.engine.on": true,
+        "abc.battery.voltage": 12.6
+      },
+      "sensors": {},
+      "geofences_ids": [],
+      "distance_traveled": 0.0,
+      "received_at": 1700000000.123,
+      "elapsed_time": 0.0
+    },
+    "error": null
+  }
+]

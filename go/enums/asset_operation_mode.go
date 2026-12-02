@@ -18,3 +18,17 @@ const (
 	// Zone mode: The asset operates within a defined zone.
 	AssetOperationModeZone AssetOperationMode = "ZONE"
 )
+
+// IsValid reports whether the mode is one of the known operation modes.
+func (m AssetOperationMode) IsValid() bool {
+	switch m {
+	case AssetOperationModeSingle,
+		AssetOperationModeMultiple,
+		AssetOperationModeAssetMultiple,
+		AssetOperationModeDisconnected,
+		AssetOperationModeStatic,
+		AssetOperationModeZone:
+		return true
+	}
+	return false
+}

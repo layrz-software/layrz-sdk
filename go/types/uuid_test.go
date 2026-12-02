@@ -107,3 +107,33 @@ func TestUuidTimestampFromV7NonV7(t *testing.T) {
 		t.Error("Expected nil timestamp for non-v7 UUID")
 	}
 }
+
+func TestUuidUnmarshalRejectsInvalid(t *testing.T) {
+	t.Log("Running tests for Uuid unmarshal of invalid input")
+	for _, in := range []string{`"not-a-uuid"`, `""`, `123`, `{}`} {
+		var u Uuid
+		if err := json.Unmarshal([]byte(in), &u); err == nil {
+			t.Errorf("expected an error for %s", in)
+		}
+	}
+}
+
+func TestUuidTime(t *testing.T) {
+	var u Uuid
+	if err := u.UnmarshalJSON([]byte(`"018bcfe5-687b-7000-8000-000000000000"`)); err != nil {
+		t.Fatal(err)
+	}
+	got, err := u.Time()
+	if err != nil || got.UnixMilli() != 1700000000123 {
+		t.Fatalf("Time() = %v, %v", got, err)
+	}
+	if err := u.UnmarshalJSON([]byte(`"f47ac10b-58cc-4372-a567-0e02b2c3d479"`)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := u.Time(); err == nil {
+		t.Fatal("expected error for UUIDv4")
+	}
+	if u.TimestampFromV7() != nil {
+		t.Fatal("TimestampFromV7 should be nil for UUIDv4")
+	}
+}

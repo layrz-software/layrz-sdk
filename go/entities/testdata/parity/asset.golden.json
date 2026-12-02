@@ -1,0 +1,669 @@
+[
+  {
+    "name": "mode_SINGLE",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "mode_MULTIPLE",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "MULTIPLE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "MULTIPLE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "mode_ASSETMULTIPLE",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ASSETMULTIPLE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ASSETMULTIPLE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "mode_DISCONNECTED",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "DISCONNECTED",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "DISCONNECTED",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "mode_STATIC",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "mode_ZONE",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ZONE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ZONE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "all_optional_null",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": null,
+      "plate": null,
+      "kind_id": null,
+      "operation_mode": "SINGLE",
+      "primary_id": null,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": null,
+      "partition_number": null
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": null,
+      "plate": null,
+      "kind_id": null,
+      "operation_mode": "SINGLE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": null,
+      "contacts": [],
+      "owner_id": null,
+      "partition_number": null
+    },
+    "error": null
+  },
+  {
+    "name": "points_null",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": null,
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValidationError: 1 validation error for Asset"
+  },
+  {
+    "name": "static_position_string",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "primary_id": 10,
+      "static_position": "{\"latitude\": 1, \"longitude\": 2}",
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "static_position_no_altitude",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "primary_id": 10,
+      "static_position": {
+        "latitude": 19.4,
+        "longitude": -99.1
+      },
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": {
+        "latitude": 19.4,
+        "longitude": -99.1,
+        "altitude": null
+      },
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "static_position_with_altitude",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "primary_id": 10,
+      "static_position": {
+        "latitude": 19.4,
+        "longitude": -99.1,
+        "altitude": 2240.5
+      },
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": {
+        "latitude": 19.4,
+        "longitude": -99.1,
+        "altitude": 2240.5
+      },
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "static_position_invalid_dict",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "primary_id": 10,
+      "static_position": {
+        "latitude": "x"
+      },
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "lowercase_static_mode",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "static",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValidationError: 1 validation error for Asset"
+  },
+  {
+    "name": "unknown_mode",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "WHATEVER",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValidationError: 1 validation error for Asset"
+  },
+  {
+    "name": "operation_mode_null",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": null,
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValidationError: 1 validation error for Asset"
+  },
+  {
+    "name": "zone_with_points",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ZONE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [
+        {
+          "latitude": 19.4,
+          "longitude": -99.1
+        },
+        {
+          "latitude": 19.5,
+          "longitude": -99.2
+        },
+        {
+          "latitude": 19.6,
+          "longitude": -99.0
+        }
+      ],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ZONE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [
+        {
+          "latitude": 19.4,
+          "longitude": -99.1,
+          "altitude": null
+        },
+        {
+          "latitude": 19.5,
+          "longitude": -99.2,
+          "altitude": null
+        },
+        {
+          "latitude": 19.6,
+          "longitude": -99.0,
+          "altitude": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "points_with_altitude",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [
+        {
+          "latitude": 1.0,
+          "longitude": 2.0,
+          "altitude": 3.0
+        }
+      ],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [
+        {
+          "latitude": 1.0,
+          "longitude": 2.0,
+          "altitude": 3.0
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "error": null
+  },
+  {
+    "name": "vin_int",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": 123,
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "primary_id": 10,
+      "static_position": null,
+      "points": [],
+      "position": null,
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": false,
+    "output": null,
+    "error": "ValidationError: 1 validation error for Asset"
+  },
+  {
+    "name": "missing_optional_keys",
+    "input": {
+      "id": 1,
+      "name": "min",
+      "operation_mode": "SINGLE"
+    },
+    "ok": true,
+    "output": {
+      "id": 1,
+      "name": "min",
+      "vin": null,
+      "plate": null,
+      "kind_id": null,
+      "operation_mode": "SINGLE",
+      "sensors": [],
+      "custom_fields": [],
+      "devices": [],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": null,
+      "contacts": [],
+      "owner_id": null,
+      "partition_number": null
+    },
+    "error": null
+  }
+]

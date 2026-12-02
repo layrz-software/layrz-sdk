@@ -1,19 +1,28 @@
 package types
 
 import (
-	"encoding/binary"
+	"encoding/json"
+	"fmt"
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/layrz-software/layrz-sdk/go/v4/helpers"
 )
 
+// Uuid is a UUID that marshals to and from a quoted JSON string.
 type Uuid uuid.UUID
 
 // UnmarshalJSON implements the json.Unmarshaler interface.
+// The JSON value must be a quoted UUID string.
 func (u *Uuid) UnmarshalJSON(data []byte) error {
-	var libUUID uuid.UUID
-	if err := libUUID.UnmarshalText(data); err != nil {
-		return err
+	var text string
+	if err := json.Unmarshal(data, &text); err != nil {
+		return fmt.Errorf("uuid must be a JSON string: %w", err)
+	}
+
+	libUUID, err := uuid.Parse(text)
+	if err != nil {
+		return fmt.Errorf("invalid uuid %q: %w", text, err)
 	}
 
 	*u = Uuid(libUUID)
@@ -34,18 +43,18 @@ func (u Uuid) MarshalJSON() ([]byte, error) {
 	return out, nil
 }
 
+// Time returns the UTC time embedded in a UUIDv7, with millisecond precision. It returns
+// helpers.ErrNotUUIDv7 for any other version.
+func (u Uuid) Time() (time.Time, error) {
+	return helpers.ExtractTimestampFromUUID(uuid.UUID(u))
+}
+
 // TimestampFromV7 extracts the timestamp from a UUIDv7.
 // Returns nil if the UUID is not version 7.
 func (u Uuid) TimestampFromV7() *time.Time {
-	libUUID := uuid.UUID(u)
-	if libUUID.Version() != 7 {
+	t, err := u.Time()
+	if err != nil {
 		return nil
 	}
-
-	// UUIDv7: first 48 bits are Unix timestamp in milliseconds
-	msec := int64(binary.BigEndian.Uint16(libUUID[0:2]))<<32 |
-		int64(binary.BigEndian.Uint32(libUUID[2:6]))
-
-	t := time.UnixMilli(msec).UTC()
 	return &t
 }
