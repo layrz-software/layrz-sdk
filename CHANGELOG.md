@@ -21,6 +21,7 @@
 * Added the `lcl` package (`github.com/layrz-software/layrz-sdk/go/v4/lcl`), a Go port of the LCL engine. It includes a parser and evaluator for the supported subset of Python expressions and all 50 LCL functions.
 * Parity evidence: output is byte-identical to the 4.34.0 Python engine across 10,901 fixtures under `go/lcl/testdata/parity`. The fixtures are regenerable from a frozen `reference_core.py`.
 * Added the `cabi` package, which exports `LclPerform` and `LclFree` as a C shared library. Build it with `make -C go cabi`.
+* The LCL engine resolves time zones from an embedded copy of the Python `tzdata` database (version in `go/lcl/internal/tzdb/VERSION`, currently 2026.6 / IANA 2026f), falling back to the host zoneinfo only for zones it does not contain, so results are identical on every host.
 
 ## 4.34.0
 
