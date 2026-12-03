@@ -41,6 +41,22 @@ abstract class OutboundServiceInput with _$OutboundServiceInput {
   /// Deserializes an [OutboundServiceInput] from a JSON map.
   factory OutboundServiceInput.fromJson(Map<String, dynamic> json) => _$OutboundServiceInputFromJson(json);
 
+  /// Builds an empty [OutboundServiceInput] whose [credentials], [assetsIds], [groupsIds] and [structure] are
+  /// growable.
+  ///
+  /// The default constructor falls back to `const` collections, which throw on write. Use this factory for a new
+  /// service that a form mutates in place.
+  factory OutboundServiceInput.blank({String? protocolId, AtsStreamModel? atsModel}) {
+    return OutboundServiceInput(
+      protocolId: protocolId,
+      atsModel: atsModel,
+      credentials: <String, dynamic>{},
+      assetsIds: <String>[],
+      groupsIds: <String>[],
+      structure: <OutboundStructureInput>[],
+    );
+  }
+
   /// Builds an [OutboundServiceInput] that edits [service], deep copying its credentials and lists.
   ///
   /// Pass the full record from [OutboundService.fetch].
@@ -142,6 +158,13 @@ abstract class OutboundStructureInput with _$OutboundStructureInput {
 
   /// Deserializes an [OutboundStructureInput] from a JSON map.
   factory OutboundStructureInput.fromJson(Map<String, dynamic> json) => _$OutboundStructureInputFromJson(json);
+
+  /// Builds an [OutboundStructureInput] whose [nested] list is growable.
+  ///
+  /// The default constructor falls back to a `const` list, which throws on write.
+  factory OutboundStructureInput.blank({String type = 'constant'}) {
+    return OutboundStructureInput(type: type, nested: <OutboundStructureInput>[]);
+  }
 
   /// Builds an [OutboundStructureInput] that edits [structure], copying its nested entries.
   factory OutboundStructureInput.fromStructure(OutboundStructure structure) {

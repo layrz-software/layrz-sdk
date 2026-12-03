@@ -77,6 +77,23 @@ void main() {
       atsModel: AtsStreamModel.exit,
     );
 
+    test('blank builds growable collections', () {
+      final input = OutboundServiceInput.blank(protocolId: '32');
+      input.credentials['hasValidation'] = 'false';
+      input.assetsIds.add('1');
+      input.groupsIds.add('2');
+      final entry = OutboundStructureInput.blank(type: 'json')..nested.add(OutboundStructureInput.blank());
+      input.structure.add(entry);
+
+      expect(input.protocolId, '32');
+      expect(input.credentials, {'hasValidation': 'false'});
+      expect(input.structure.single.nested, hasLength(1));
+    });
+
+    test('the default constructor keeps const collections', () {
+      expect(() => OutboundServiceInput().credentials['a'] = 1, throwsUnsupportedError);
+    });
+
     test('defaults send every list empty', () {
       expect(_wire(OutboundServiceInput().toJson()), {
         'id': null,
