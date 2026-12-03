@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Dart
+
+* Added `OutboundServiceInput.blank` and `OutboundStructureInput.blank`, which build growable collections. The default constructors fall back to `const` collections that throw on write, so a form that mutates a new input in place lost its credentials (the mutation was sent with `credentials: {}`).
+
 ## 4.35.2
 
 ### Python
