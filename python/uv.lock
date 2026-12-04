@@ -520,7 +520,7 @@ wheels = [
 
 [[package]]
 name = "layrz-sdk"
-version = "4.35.1"
+version = "4.36.0"
 source = { editable = "." }
 dependencies = [
     { name = "geopy" },

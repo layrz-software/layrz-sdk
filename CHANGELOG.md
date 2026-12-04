@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.37.0
+
+### Python
+
+* Added `SALE_RETURN`, `LOAN`, and `LOAN_RETURN` to `OrderCategories`, matching the Dart SDK. Operations with these categories failed validation in `AtsOperation`.
+
+### Dart
+
+* No changes in this release (version aligned).
+
+### Go
+
+* Added `SALE_RETURN`, `LOAN`, and `LOAN_RETURN` to `OrderCategories`.
+
 ## 4.36.0
 
 ### Python
