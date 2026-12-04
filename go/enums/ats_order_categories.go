@@ -16,5 +16,8 @@ const (
 	OrderCategoriesSaleFromThirdPartyTank              OrderCategories = "SALE_FROM_THIRD_PARTY_TANK"
 	OrderCategoriesSaleFromThirdPartyDeliveredBySeller OrderCategories = "SALE_FROM_THIRD_PARTY_DELIVERED_BY_SELLER"
 	OrderCategoriesRemittanceSale                      OrderCategories = "REMITTANCE_SALE"
+	OrderCategoriesSaleReturn                          OrderCategories = "SALE_RETURN"
+	OrderCategoriesLoan                                OrderCategories = "LOAN"
+	OrderCategoriesLoanReturn                          OrderCategories = "LOAN_RETURN"
 	OrderCategoriesNotDefined                          OrderCategories = "NOT_DEFINED"
 )
