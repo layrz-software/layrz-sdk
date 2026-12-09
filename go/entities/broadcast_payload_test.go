@@ -348,6 +348,78 @@ func TestBroadcastPayloadWithTrigger(t *testing.T) {
 	}
 }
 
+func TestBroadcastPayloadParentDevices(t *testing.T) {
+	t.Log("Running tests for BroadcastPayload parent devices")
+	jsonData := `{
+      "asset": {"id": 1, "name": "Sensor", "devices": [], "sensors": [], "custom_fields": [], "children": [], "points": [], "contacts": []},
+      "primary_device": {"id": 223841, "name": "Sensor", "ident": "7C:D9:F4:15:45:CE", "is_primary": true},
+      "parent_devices": [
+          {"id": 223159, "name": "Gateway", "ident": "AA:BB:CC:DD:EE:FF", "protocol": "generic"}
+      ],
+      "message_id": "019513f0-7c00-7000-8000-000000000004",
+      "received_at": 1770465935
+  }`
+
+	var payload BroadcastPayload
+	if err := json.Unmarshal([]byte(jsonData), &payload); err != nil {
+		t.Fatalf("Failed to unmarshal JSON: %v", err)
+	}
+
+	if len(payload.ParentDevices) != 1 {
+		t.Fatalf("Expected 1 parent device, got %d", len(payload.ParentDevices))
+	}
+
+	if payload.ParentDevices[0].Id != 223159 || payload.ParentDevices[0].Ident != "AA:BB:CC:DD:EE:FF" {
+		t.Errorf("Unexpected parent device: %+v", payload.ParentDevices[0])
+	}
+
+	marshaled, err := json.Marshal(payload)
+	if err != nil {
+		t.Fatalf("Failed to marshal JSON: %v", err)
+	}
+
+	var roundtrip BroadcastPayload
+	if err := json.Unmarshal(marshaled, &roundtrip); err != nil {
+		t.Fatalf("Failed to unmarshal roundtrip JSON: %v", err)
+	}
+
+	if len(roundtrip.ParentDevices) != 1 || roundtrip.ParentDevices[0].Id != 223159 {
+		t.Errorf("Roundtrip ParentDevices mismatch: %+v", roundtrip.ParentDevices)
+	}
+}
+
+func TestBroadcastPayloadWithoutParentDevices(t *testing.T) {
+	t.Log("Running tests for BroadcastPayload without parent devices")
+	jsonData := `{
+      "asset": {"id": 1, "name": "Test", "devices": [], "sensors": [], "custom_fields": [], "children": [], "points": [], "contacts": []},
+      "message_id": "019513f0-7c00-7000-8000-000000000005",
+      "received_at": 1770465935
+  }`
+
+	var payload BroadcastPayload
+	if err := json.Unmarshal([]byte(jsonData), &payload); err != nil {
+		t.Fatalf("Failed to unmarshal JSON: %v", err)
+	}
+
+	if len(payload.ParentDevices) != 0 {
+		t.Errorf("Expected no parent devices, got %d", len(payload.ParentDevices))
+	}
+
+	marshaled, err := json.Marshal(payload)
+	if err != nil {
+		t.Fatalf("Failed to marshal JSON: %v", err)
+	}
+
+	var raw map[string]any
+	if err := json.Unmarshal(marshaled, &raw); err != nil {
+		t.Fatalf("Failed to unmarshal marshaled JSON: %v", err)
+	}
+
+	if _, ok := raw["parent_devices"]; ok {
+		t.Error("Expected parent_devices to be omitted when empty")
+	}
+}
+
 func TestBroadcastPayloadMarshal(t *testing.T) {
 	t.Log("Running tests for BroadcastPayload marshal roundtrip")
 	jsonData := `{

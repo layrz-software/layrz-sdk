@@ -78,6 +78,48 @@ def test_broadcast_payload_with_trigger() -> None:
   assert bp.trigger.name == 'Speed Alert'
 
 
+def test_broadcast_payload_parent_devices() -> None:
+  data = {
+    'asset': {'id': 1, 'name': 'Sensor', 'operation_mode': 'SINGLE', 'devices': []},
+    'primary_device': {
+      'id': 223841,
+      'name': 'Sensor',
+      'ident': '7C:D9:F4:15:45:CE',
+      'protocol': 'generic',
+      'is_primary': True,
+    },
+    'parent_devices': [
+      {'id': 223159, 'name': 'Gateway', 'ident': 'AA:BB:CC:DD:EE:FF', 'protocol': 'generic'},
+    ],
+    'message_id': '019c4e15-9438-7000-a9b0-267d78ee7c4d',
+    'received_at': 1770465935,
+  }
+  bp = BroadcastPayload.model_validate(data)
+
+  assert len(bp.parent_devices) == 1
+  assert bp.parent_devices[0].pk == 223159
+  assert bp.parent_devices[0].ident == 'AA:BB:CC:DD:EE:FF'
+
+  dumped = bp.model_dump(mode='json', by_alias=True)
+  assert dumped['parent_devices'][0]['id'] == 223159
+  assert dumped['parent_devices'][0]['ident'] == 'AA:BB:CC:DD:EE:FF'
+
+  roundtrip = BroadcastPayload.model_validate(dumped)
+  assert [device.pk for device in roundtrip.parent_devices] == [223159]
+
+
+def test_broadcast_payload_without_parent_devices() -> None:
+  data = {
+    'asset': {'id': 1, 'name': 'Vehicle', 'operation_mode': 'SINGLE', 'devices': []},
+    'message_id': '019c4e15-9438-7000-a9b0-267d78ee7c4d',
+    'received_at': 1770465935,
+  }
+  bp = BroadcastPayload.model_validate(data)
+
+  assert bp.parent_devices == []
+  assert bp.model_dump(mode='json', by_alias=True)['parent_devices'] == []
+
+
 def test_broadcast_payload_roundtrip() -> None:
   data = {
     'asset': {

@@ -8,6 +8,9 @@ type BroadcastPayload struct {
 	Asset Asset `json:"asset"`
 	// PrimaryDevice is the primary Device object related to the broadcast.
 	PrimaryDevice *Device `json:"primary_device,omitempty"`
+	// ParentDevices are the Devices that have the primary device as a peripheral (e.g. the gateway of a sensor),
+	// ordered by id. Empty when the primary device has no parent.
+	ParentDevices []Device `json:"parent_devices,omitempty"`
 	// Trigger is the event or condition that triggered the broadcast.
 	Trigger *Trigger `json:"trigger,omitempty"`
 	// MessageId is the identifier of the message being broadcasted.
