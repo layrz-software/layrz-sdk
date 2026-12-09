@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.38.0
+
+### Python
+
+* `BroadcastPayload` adds `parent_devices` (`list[Device]`, default empty): the devices that have the primary device as a peripheral (e.g. the gateway of a sensor), ordered by id.
+
+### Dart
+
+* No changes in this release (version aligned).
+
+### Go
+
+* `BroadcastPayload` adds `ParentDevices` (`[]Device`, JSON `parent_devices`, omitted when empty): the devices that have the primary device as a peripheral (e.g. the gateway of a sensor), ordered by id.
+
 ## 4.37.0
 
 ### Python

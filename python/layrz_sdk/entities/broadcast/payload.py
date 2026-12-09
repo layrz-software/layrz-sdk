@@ -33,6 +33,18 @@ class BroadcastPayload(BaseModel):
       return None
     return v.model_dump(mode='json', by_alias=True)
 
+  parent_devices: list[Device] = Field(
+    default_factory=list,
+    description=(
+      'Devices that have the primary device as a peripheral (e.g. the gateway of a sensor), ordered by id. '
+      'Empty when the primary device has no parent'
+    ),
+  )
+
+  @field_serializer('parent_devices', when_used='always')
+  def serialize_parent_devices(self, v: list[Device]) -> list[dict[str, Any]]:
+    return [device.model_dump(mode='json', by_alias=True) for device in v]
+
   trigger: Trigger | None = Field(default=None, description='Trigger object, if available')
 
   @field_serializer('trigger', when_used='always')
