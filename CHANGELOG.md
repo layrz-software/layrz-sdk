@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.38.1
+
+### Python
+
+* No changes in this release.
+
+### Dart
+
+* `geofences`: `ExternalGeofence.import` now sends `apiToken` as an explicit `importGeofencesFromExternal(apiToken: $apiToken, data: $data)` argument, matching the backend schema. The mutation previously only sent `data`, so the API token relied solely on the connector's auth header.
+
+### Go
+
+* No changes in this release.
+
 ## 4.38.0
 
 ### Python

@@ -139,8 +139,12 @@ void main() {
 
       expect(status, ApiStatus.ok);
       expect(errors, isNull);
-      expect(_query(server.requests.single), contains('importGeofencesFromExternal(data: \$data)'));
+      expect(
+        _query(server.requests.single),
+        contains('importGeofencesFromExternal(apiToken: \$apiToken, data: \$data)'),
+      );
       expect(server.requests.single['variables'], {
+        'apiToken': 'token',
         'data': {
           'externalAccountId': 'a1',
           'resourceId': '10',
