@@ -1,18 +1,20 @@
 # Changelog
 
-## 4.38.1
+## 4.38.2
 
 ### Python
 
-* No changes in this release.
+* No changes in this release (version aligned; 4.38.1 was never published after a failed release).
 
 ### Dart
 
-* `geofences`: `ExternalGeofence.import` now sends `apiToken` as an explicit `importGeofencesFromExternal(apiToken: $apiToken, data: $data)` argument, matching the backend schema. The mutation previously only sent `data`, so the API token relied solely on the connector's auth header.
+* `geofences`: `ExternalGeofence.import` now sends `apiToken` as an explicit `importGeofencesFromExternal(apiToken: $apiToken, data: $data)` argument, matching the backend schema. The mutation previously only sent `data`, so the API token relied solely on the connector's auth header. (Published as 4.38.1 before this release; see note below.)
 
 ### Go
 
 * No changes in this release.
+
+> Note: 4.38.1 only partially released — the Dart package published to pub.dev, but the Python upload failed (version wasn't bumped there) and the release tag was rolled back. 4.38.2 re-releases the same Dart change with Python aligned, so pub.dev has both 4.38.1 and 4.38.2 of the Dart package with identical content.
 
 ## 4.38.0
 
