@@ -209,6 +209,7 @@ abstract class ExternalGeofence with _$ExternalGeofence {
         GqlMutation(
           name: 'importGeofencesFromExternal',
           variables: [
+            GqlVariable(name: 'apiToken', type: .string, isRequired: true, value: apiToken),
             GqlVariable(
               name: 'data',
               type: .input(of: 'WialonGeofenceInput'),
@@ -222,7 +223,7 @@ abstract class ExternalGeofence with _$ExternalGeofence {
             ),
           ],
         )..add(
-          GqlField(name: 'importGeofencesFromExternal', args: {'data': 'data'})
+          GqlField(name: 'importGeofencesFromExternal', args: {'apiToken': 'apiToken', 'data': 'data'})
             ..add(GqlField(name: 'status'))
             ..add(GqlField(name: 'errors')),
         ),
