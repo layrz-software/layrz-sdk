@@ -66,5 +66,21 @@ void main() {
       expect(device?.id, '3');
       expect(lastRequest['query'] as String, contains(r'mappitDevices(id: $id)'));
     });
+
+    test('renders extraFields next to the fragment', () async {
+      payload = {'devices': ok()};
+
+      await Device.fromJson({
+        'id': '3',
+        'name': 'Truck',
+        'ident': '123',
+      }).fetch(
+        apiToken: 't',
+        uri: uri(),
+        extraFields: [GqlField(name: 'additionalFields')],
+      );
+
+      expect(lastRequest['query'] as String, contains('additionalFields'));
+    });
   });
 }

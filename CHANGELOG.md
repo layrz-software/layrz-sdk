@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.38.3
+
+### Python
+
+* No changes in this release (version aligned).
+
+### Dart
+
+* `device`: `Device.fetch` now accepts an optional `extraFields` list of `GqlField`, rendered next to the fragment in the `result` field, so callers can request fields such as `additionalFields` on a single device fetch. Mirrors `Device.fetchAll`.
+
+### Go
+
+* No changes in this release.
+
 ## 4.38.2
 
 ### Python

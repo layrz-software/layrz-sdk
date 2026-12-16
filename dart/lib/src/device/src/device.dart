@@ -329,6 +329,9 @@ abstract class Device with _$Device {
     /// [appId] is the ID of the app to fetch the devices for, if any.
     /// If not provided, all devices visible to the user will be fetched.
     String? appId,
+
+    /// [extraFields] is the list of additional fields to fetch from the API, if any.
+    List<GqlField>? extraFields,
   }) async {
     final connector = LayrzConnector(uri: uri, apiToken: apiToken);
     try {
@@ -353,6 +356,7 @@ abstract class Device with _$Device {
               GqlField(
                 name: 'result',
                 fragment: fragment(variant: variant),
+                fields: [...?extraFields],
               ),
             ),
         ),
