@@ -104,6 +104,8 @@ type compareOptions struct {
 	text bool
 	// textLoose lists the dotted paths whose number text is only compared numerically.
 	textLoose map[string]bool
+	// normalizeWant, when set, rewrites the decoded Python expectation before comparing.
+	normalizeWant func(any) any
 }
 
 // compareJSON compares two generic JSON trees semantically. Key sets must match exactly (minus
@@ -290,6 +292,9 @@ func runParityGroup(t *testing.T, group string, run parityRunner, opts compareOp
 			want, derr := decodeNumber(c.Output)
 			if derr != nil {
 				t.Fatalf("decode expected output: %v", derr)
+			}
+			if opts.normalizeWant != nil {
+				want = opts.normalizeWant(want)
 			}
 			caseOpts := opts
 			caseOpts.ignore = map[string]bool{}

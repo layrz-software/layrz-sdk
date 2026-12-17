@@ -60,7 +60,10 @@ class Locator(BaseModel):
   def serialize_updated_at(self, updated_at: datetime) -> float:
     return updated_at.timestamp()
 
-  mqtt_config: LocatorMqttConfig | None = Field(..., description='Defines the MQTT configuration of the locator')
+  mqtt_config: LocatorMqttConfig | None = Field(
+    default=None,
+    description='Defines the MQTT configuration of the locator, serialized as null when not configured',
+  )
   assets: list[Asset] = Field(
     default_factory=list,
     description='Defines the list of assets associated with the locator',

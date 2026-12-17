@@ -1,0 +1,1859 @@
+[
+  {
+    "name": "minimal",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "mqtt_config_missing",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "mqtt_config_full",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "mqtt.example.com",
+        "port": 8883,
+        "username": "user",
+        "password": "secret",
+        "topic": "locators/abc"
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "mqtt.example.com",
+        "port": 8883,
+        "username": "user",
+        "password": "secret",
+        "topic": "locators/abc"
+      },
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "mqtt_config_no_credentials",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "h",
+        "port": 1883,
+        "topic": "t"
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "h",
+        "port": 1883,
+        "username": null,
+        "password": null,
+        "topic": "t"
+      },
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "mqtt_config_null_credentials",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "h",
+        "port": 1883,
+        "username": null,
+        "password": null,
+        "topic": "t"
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "h",
+        "port": 1883,
+        "username": null,
+        "password": null,
+        "topic": "t"
+      },
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "with_expiry",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "is_expired": true,
+      "expires_at": 1770552335.25,
+      "customization_id": 3
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": true,
+      "expires_at": 1770552335.25,
+      "customization_id": 3
+    },
+    "error": null
+  },
+  {
+    "name": "with_geofence",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "geofences": [
+        {
+          "id": 10,
+          "name": "Zone A",
+          "color": "#FF0000",
+          "geom_wgs84": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "geom_web_mercator": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  111325.14
+                ],
+                [
+                  111319.49,
+                  111325.14
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "owner_id": 3
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [
+        {
+          "id": 10,
+          "name": "Zone A",
+          "color": "#FF0000",
+          "geom_wgs84": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "geom_web_mercator": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  111325.14
+                ],
+                [
+                  111319.49,
+                  111325.14
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "owner_id": 3
+        }
+      ],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "geofence_without_owner",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "geofences": [
+        {
+          "id": 10,
+          "name": "Zone A",
+          "color": "#FF0000",
+          "geom_wgs84": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "geom_web_mercator": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  111325.14
+                ],
+                [
+                  111319.49,
+                  111325.14
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [
+        {
+          "id": 10,
+          "name": "Zone A",
+          "color": "#FF0000",
+          "geom_wgs84": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "geom_web_mercator": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  111325.14
+                ],
+                [
+                  111319.49,
+                  111325.14
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "owner_id": null
+        }
+      ],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "with_trigger",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "triggers": [
+        {
+          "id": 1,
+          "name": "Overspeed",
+          "code": "OVR",
+          "type": "FORMULA",
+          "cooldown_time": 60
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [],
+      "triggers": [
+        {
+          "id": 1,
+          "name": "Overspeed",
+          "code": "OVR",
+          "cooldown_time": 60.0,
+          "type": "FORMULA",
+          "presence_type": null,
+          "case_type": null,
+          "case_comment_pattern": null,
+          "case_comment_value": null,
+          "exact_hour": null,
+          "crontab_format": null,
+          "weekdays": [],
+          "is_plain_crontab": false,
+          "timezone_id": null,
+          "parameters": [],
+          "manual_action_fields": [],
+          "formula": null,
+          "script": null,
+          "is_legacy": false,
+          "priority": 0,
+          "color": "#2196F3",
+          "sequence": 0,
+          "care_protocol_id": null,
+          "has_case_expirity": false,
+          "when_case_expires_delta": null,
+          "should_stack": false,
+          "stack_upper_limit": null,
+          "owner_id": null,
+          "search_time_delta": null,
+          "is_paused": false,
+          "should_generate_locator": false,
+          "locator_expires_delta": null,
+          "locator_expires_triggers_ids": [],
+          "locator_geofences_ids": [],
+          "locator_customization_id": null
+        }
+      ],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "with_full_trigger",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "triggers": [
+        {
+          "id": 42,
+          "name": "Full trigger",
+          "code": "FULL",
+          "cooldown_time": 90.5,
+          "type": "FORMULA",
+          "presence_type": "BOTH",
+          "case_type": "ON_COMMENT_PATTERN",
+          "case_comment_pattern": "CONTAINS",
+          "case_comment_value": "fixed",
+          "exact_hour": "08:30:15",
+          "crontab_format": "*/5 * * * *",
+          "weekdays": [
+            "MON",
+            "WED",
+            "SUN"
+          ],
+          "is_plain_crontab": true,
+          "timezone_id": 12,
+          "parameters": [
+            "engine.on",
+            "position.speed"
+          ],
+          "manual_action_fields": [
+            {
+              "name": "a",
+              "kind": "TEXT"
+            },
+            {
+              "name": "b",
+              "required": true
+            }
+          ],
+          "formula": "GET_PARAM('position.speed') > 100",
+          "script": "def validate(): pass",
+          "is_legacy": true,
+          "priority": 3,
+          "color": "#FF0000",
+          "sequence": 7,
+          "care_protocol_id": 9,
+          "has_case_expirity": true,
+          "when_case_expires_delta": 3600.0,
+          "should_stack": true,
+          "stack_upper_limit": 5,
+          "owner_id": 2,
+          "search_time_delta": 600,
+          "is_paused": true,
+          "should_generate_locator": true,
+          "locator_expires_delta": 86400.25,
+          "locator_expires_triggers_ids": [
+            3,
+            4
+          ],
+          "locator_geofences_ids": [
+            10,
+            11
+          ],
+          "locator_customization_id": 6
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [],
+      "triggers": [
+        {
+          "id": 42,
+          "name": "Full trigger",
+          "code": "FULL",
+          "cooldown_time": 90.5,
+          "type": "FORMULA",
+          "presence_type": "BOTH",
+          "case_type": "ON_COMMENT_PATTERN",
+          "case_comment_pattern": "CONTAINS",
+          "case_comment_value": "fixed",
+          "exact_hour": "08:30:15",
+          "crontab_format": "*/5 * * * *",
+          "weekdays": [
+            "MON",
+            "WED",
+            "SUN"
+          ],
+          "is_plain_crontab": true,
+          "timezone_id": 12,
+          "parameters": [
+            "engine.on",
+            "position.speed"
+          ],
+          "manual_action_fields": [
+            {
+              "name": "a",
+              "kind": "TEXT"
+            },
+            {
+              "name": "b",
+              "required": true
+            }
+          ],
+          "formula": "GET_PARAM('position.speed') > 100",
+          "script": "def validate(): pass",
+          "is_legacy": true,
+          "priority": 3,
+          "color": "#FF0000",
+          "sequence": 7,
+          "care_protocol_id": 9,
+          "has_case_expirity": true,
+          "when_case_expires_delta": 3600.0,
+          "should_stack": true,
+          "stack_upper_limit": 5,
+          "owner_id": 2,
+          "search_time_delta": 600.0,
+          "is_paused": true,
+          "should_generate_locator": true,
+          "locator_expires_delta": 86400.25,
+          "locator_expires_triggers_ids": [
+            3,
+            4
+          ],
+          "locator_geofences_ids": [
+            10,
+            11
+          ],
+          "locator_customization_id": 6
+        }
+      ],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "with_asset",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [
+        {
+          "id": 100,
+          "name": "Asset 1",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "12.5"
+                },
+                {
+                  "value": "abc"
+                },
+                {}
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": 300.5
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "name": "cf2",
+              "value": "v2"
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol": "proto",
+              "protocol_id": 5,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {}
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": null,
+      "assets": [
+        {
+          "id": 100,
+          "name": "Asset 1",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": 12.5
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "abc"
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": null
+                }
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0.0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": "PT5M0.5S"
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min",
+              "type": "UNKNOWN",
+              "subtype": "UNKNOWN",
+              "formula": "",
+              "script": "",
+              "mask": [],
+              "measuring_unit": null,
+              "has_validator": false,
+              "min_value": null,
+              "max_value": null,
+              "is_instant": false,
+              "ranges": [],
+              "has_headers": false,
+              "headers": [],
+              "csv_separator": ",",
+              "parameter": "",
+              "parent_id": null,
+              "function_id": null,
+              "is_legacy": false,
+              "max_history_search": "PT1M"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "id": null,
+              "name": "cf2",
+              "value": "v2",
+              "is_fixed": false
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol_id": 5,
+              "protocol": "proto",
+              "model": null,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "children": [],
+          "static_position": null,
+          "points": [],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {
+              "name": "",
+              "phone": "",
+              "email": ""
+            }
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        }
+      ],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "everything",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "mqtt.example.com",
+        "port": 8883,
+        "username": "user",
+        "password": "secret",
+        "topic": "locators/abc"
+      },
+      "assets": [
+        {
+          "id": 100,
+          "name": "Asset 1",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "12.5"
+                },
+                {
+                  "value": "abc"
+                },
+                {}
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": 300.5
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "name": "cf2",
+              "value": "v2"
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol": "proto",
+              "protocol_id": 5,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {}
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        },
+        {
+          "id": 101,
+          "name": "Second",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "12.5"
+                },
+                {
+                  "value": "abc"
+                },
+                {}
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": 300.5
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "name": "cf2",
+              "value": "v2"
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol": "proto",
+              "protocol_id": 5,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {}
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        }
+      ],
+      "geofences": [
+        {
+          "id": 10,
+          "name": "Zone A",
+          "color": "#FF0000",
+          "geom_wgs84": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "geom_web_mercator": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  111325.14
+                ],
+                [
+                  111319.49,
+                  111325.14
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "owner_id": 3
+        }
+      ],
+      "triggers": [
+        {
+          "id": 42,
+          "name": "Full trigger",
+          "code": "FULL",
+          "cooldown_time": 90.5,
+          "type": "FORMULA",
+          "presence_type": "BOTH",
+          "case_type": "ON_COMMENT_PATTERN",
+          "case_comment_pattern": "CONTAINS",
+          "case_comment_value": "fixed",
+          "exact_hour": "08:30:15",
+          "crontab_format": "*/5 * * * *",
+          "weekdays": [
+            "MON",
+            "WED",
+            "SUN"
+          ],
+          "is_plain_crontab": true,
+          "timezone_id": 12,
+          "parameters": [
+            "engine.on",
+            "position.speed"
+          ],
+          "manual_action_fields": [
+            {
+              "name": "a",
+              "kind": "TEXT"
+            },
+            {
+              "name": "b",
+              "required": true
+            }
+          ],
+          "formula": "GET_PARAM('position.speed') > 100",
+          "script": "def validate(): pass",
+          "is_legacy": true,
+          "priority": 3,
+          "color": "#FF0000",
+          "sequence": 7,
+          "care_protocol_id": 9,
+          "has_case_expirity": true,
+          "when_case_expires_delta": 3600.0,
+          "should_stack": true,
+          "stack_upper_limit": 5,
+          "owner_id": 2,
+          "search_time_delta": 600,
+          "is_paused": true,
+          "should_generate_locator": true,
+          "locator_expires_delta": 86400.25,
+          "locator_expires_triggers_ids": [
+            3,
+            4
+          ],
+          "locator_geofences_ids": [
+            10,
+            11
+          ],
+          "locator_customization_id": 6
+        },
+        {
+          "id": 2,
+          "name": "Overspeed",
+          "code": "OVR"
+        }
+      ],
+      "is_expired": false,
+      "expires_at": 1770552335.0,
+      "customization_id": 8
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465999.5,
+      "mqtt_config": {
+        "host": "mqtt.example.com",
+        "port": 8883,
+        "username": "user",
+        "password": "secret",
+        "topic": "locators/abc"
+      },
+      "assets": [
+        {
+          "id": 100,
+          "name": "Asset 1",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": 12.5
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "abc"
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": null
+                }
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0.0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": "PT5M0.5S"
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min",
+              "type": "UNKNOWN",
+              "subtype": "UNKNOWN",
+              "formula": "",
+              "script": "",
+              "mask": [],
+              "measuring_unit": null,
+              "has_validator": false,
+              "min_value": null,
+              "max_value": null,
+              "is_instant": false,
+              "ranges": [],
+              "has_headers": false,
+              "headers": [],
+              "csv_separator": ",",
+              "parameter": "",
+              "parent_id": null,
+              "function_id": null,
+              "is_legacy": false,
+              "max_history_search": "PT1M"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "id": null,
+              "name": "cf2",
+              "value": "v2",
+              "is_fixed": false
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol_id": 5,
+              "protocol": "proto",
+              "model": null,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "children": [],
+          "static_position": null,
+          "points": [],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {
+              "name": "",
+              "phone": "",
+              "email": ""
+            }
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        },
+        {
+          "id": 101,
+          "name": "Second",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": 12.5
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "abc"
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": null
+                }
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0.0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": "PT5M0.5S"
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min",
+              "type": "UNKNOWN",
+              "subtype": "UNKNOWN",
+              "formula": "",
+              "script": "",
+              "mask": [],
+              "measuring_unit": null,
+              "has_validator": false,
+              "min_value": null,
+              "max_value": null,
+              "is_instant": false,
+              "ranges": [],
+              "has_headers": false,
+              "headers": [],
+              "csv_separator": ",",
+              "parameter": "",
+              "parent_id": null,
+              "function_id": null,
+              "is_legacy": false,
+              "max_history_search": "PT1M"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "id": null,
+              "name": "cf2",
+              "value": "v2",
+              "is_fixed": false
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol_id": 5,
+              "protocol": "proto",
+              "model": null,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "children": [],
+          "static_position": null,
+          "points": [],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {
+              "name": "",
+              "phone": "",
+              "email": ""
+            }
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        }
+      ],
+      "geofences": [
+        {
+          "id": 10,
+          "name": "Zone A",
+          "color": "#FF0000",
+          "geom_wgs84": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "geom_web_mercator": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  111325.14
+                ],
+                [
+                  111319.49,
+                  111325.14
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "owner_id": 3
+        }
+      ],
+      "triggers": [
+        {
+          "id": 42,
+          "name": "Full trigger",
+          "code": "FULL",
+          "cooldown_time": 90.5,
+          "type": "FORMULA",
+          "presence_type": "BOTH",
+          "case_type": "ON_COMMENT_PATTERN",
+          "case_comment_pattern": "CONTAINS",
+          "case_comment_value": "fixed",
+          "exact_hour": "08:30:15",
+          "crontab_format": "*/5 * * * *",
+          "weekdays": [
+            "MON",
+            "WED",
+            "SUN"
+          ],
+          "is_plain_crontab": true,
+          "timezone_id": 12,
+          "parameters": [
+            "engine.on",
+            "position.speed"
+          ],
+          "manual_action_fields": [
+            {
+              "name": "a",
+              "kind": "TEXT"
+            },
+            {
+              "name": "b",
+              "required": true
+            }
+          ],
+          "formula": "GET_PARAM('position.speed') > 100",
+          "script": "def validate(): pass",
+          "is_legacy": true,
+          "priority": 3,
+          "color": "#FF0000",
+          "sequence": 7,
+          "care_protocol_id": 9,
+          "has_case_expirity": true,
+          "when_case_expires_delta": 3600.0,
+          "should_stack": true,
+          "stack_upper_limit": 5,
+          "owner_id": 2,
+          "search_time_delta": 600.0,
+          "is_paused": true,
+          "should_generate_locator": true,
+          "locator_expires_delta": 86400.25,
+          "locator_expires_triggers_ids": [
+            3,
+            4
+          ],
+          "locator_geofences_ids": [
+            10,
+            11
+          ],
+          "locator_customization_id": 6
+        },
+        {
+          "id": 2,
+          "name": "Overspeed",
+          "code": "OVR",
+          "cooldown_time": 0.0,
+          "type": null,
+          "presence_type": null,
+          "case_type": null,
+          "case_comment_pattern": null,
+          "case_comment_value": null,
+          "exact_hour": null,
+          "crontab_format": null,
+          "weekdays": [],
+          "is_plain_crontab": false,
+          "timezone_id": null,
+          "parameters": [],
+          "manual_action_fields": [],
+          "formula": null,
+          "script": null,
+          "is_legacy": false,
+          "priority": 0,
+          "color": "#2196F3",
+          "sequence": 0,
+          "care_protocol_id": null,
+          "has_case_expirity": false,
+          "when_case_expires_delta": null,
+          "should_stack": false,
+          "stack_upper_limit": null,
+          "owner_id": null,
+          "search_time_delta": null,
+          "is_paused": false,
+          "should_generate_locator": false,
+          "locator_expires_delta": null,
+          "locator_expires_triggers_ids": [],
+          "locator_geofences_ids": [],
+          "locator_customization_id": null
+        }
+      ],
+      "is_expired": false,
+      "expires_at": 1770552335.0,
+      "customization_id": 8
+    },
+    "error": null
+  },
+  {
+    "name": "fractional_timestamps",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.123456,
+      "updated_at": 1770465935.000001,
+      "mqtt_config": null
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.123456,
+      "updated_at": 1770465935.000001,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  },
+  {
+    "name": "integer_timestamps",
+    "input": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935,
+      "updated_at": 1770465936,
+      "mqtt_config": null
+    },
+    "ok": true,
+    "output": {
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "token": "abc123def456",
+      "owner_id": 7,
+      "created_at": 1770465935.0,
+      "updated_at": 1770465936.0,
+      "mqtt_config": null,
+      "assets": [],
+      "geofences": [],
+      "triggers": [],
+      "is_expired": false,
+      "expires_at": null,
+      "customization_id": null
+    },
+    "error": null
+  }
+]

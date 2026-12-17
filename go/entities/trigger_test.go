@@ -133,7 +133,7 @@ func TestTriggerScheduled(t *testing.T) {
 		"cooldown_time": 0,
 		"type": "EXACTTIME",
 		"exact_hour": "08:00:00",
-		"weekdays": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY"],
+		"weekdays": ["MON", "TUE", "WED", "THU", "FRI"],
 		"is_plain_crontab": false,
 		"timezone_id": 42,
 		"priority": 1,
@@ -162,15 +162,14 @@ func TestTriggerScheduled(t *testing.T) {
 	}
 
 	if trigger.Weekdays[0] != enums.WeekdayMonday {
-		t.Errorf("Expected first weekday 'MONDAY', got '%s'", trigger.Weekdays[0])
+		t.Errorf("Expected first weekday 'MON', got '%s'", trigger.Weekdays[0])
 	}
 
 	if trigger.TimezoneId == nil || *trigger.TimezoneId != 42 {
 		t.Error("Expected TimezoneId 42")
 	}
 
-	plainCrontab := false
-	if trigger.IsPlainCrontab == nil || *trigger.IsPlainCrontab != plainCrontab {
+	if trigger.IsPlainCrontab {
 		t.Error("Expected IsPlainCrontab false")
 	}
 }
@@ -187,7 +186,7 @@ func TestTriggerCaseChanges(t *testing.T) {
 		"case_comment_pattern": "STARTS_WITH",
 		"case_comment_value": "URGENT:",
 		"priority": 5,
-		"has_case_expiry": true,
+		"has_case_expirity": true,
 		"when_case_expires_delta": 86400,
 		"is_legacy": false,
 		"is_paused": false,

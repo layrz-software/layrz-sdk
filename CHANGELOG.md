@@ -1,5 +1,30 @@
 # Changelog
 
+## 4.39.0
+
+### Python
+
+* `Locator.mqtt_config` now defaults to `None` (still nullable, still always dumped as `null`), so a payload that omits the key validates instead of failing. Previously the field was required.
+
+### Dart
+
+* No changes in this release. (`Trigger.hasCaseExpirity`, `Locator.mqttConfig` and `Locator.updatedAt` already exist in the GraphQL model.)
+
+### Go
+
+Goal: the JSON of `Trigger`, `Locator`, `Asset` (with its nested entities), `AssetMessage` and the new `AssetConstants` now equals Python's `model_dump(mode='json', by_alias=True)`, so Python services (`Trigger.model_validate`, `Locator.model_validate`, ...) can consume payloads produced by Go services. Golden fixtures generated from Python (`interop/parity/generate_current.py`) are asserted in `go/entities/parity_current_test.go`.
+
+* **Behaviour change (JSON) / breaking:** `Trigger.HasCaseExpiry` is now serialized as `has_case_expirity` (it was `has_case_expiry`, a key Python never read). The Go field name is unchanged.
+* **Breaking (Go API):** `Trigger.Sequence` is now `int` (was `*int`) and `Trigger.IsPlainCrontab` is `bool` (was `*bool`); both are always serialized (`0` / `false` by default), like Python.
+* **Behaviour change (JSON):** `Trigger` writes every key, with `null` / `[]` / `false` instead of omitting empty values (`omitempty` removed), an empty `Type` as `null`, and a zero `when_case_expires_delta`, `search_time_delta` or `locator_expires_delta` as `null` (Python returns `None` for a zero timedelta there). A missing `color` decodes as `#2196F3`, `priority` accepts numeric strings and falls back to `0`, and a non-list `manual_action_fields` becomes `[]`.
+* **Behaviour change (JSON) / breaking:** `enums.Weekday` values are now `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`, `SUN` (were `MONDAY`..`SUNDAY`), the values Python and Dart use. The Go constants keep their names.
+* **Behaviour change (JSON):** `Locator` adds `updated_at` (`UpdatedAt types.UnixTime`) and `mqtt_config` (`MqttConfig *LocatorMqttConfig`, always written, `null` when nil); `assets`, `geofences` and `triggers` are always written (`[]` when nil) and `expires_at` / `customization_id` are written as `null` instead of omitted. New `entities.LocatorMqttConfig`.
+* New `entities.AssetConstants` (`distance_traveled`, `primary_device` default `N/A`, `elapsed_time` in seconds).
+* **Behaviour change (JSON):** `Sensor` now carries every Python field (`slug`, `type`, `subtype`, `has_validator`, `min_value`, `max_value`, `is_instant`, `ranges`, `has_headers`, `headers`, `csv_separator`, `parameter`, `parent_id`, `function_id`, `is_legacy`, `max_history_search`) and always writes `formula`, `script`, `mask` and `measuring_unit`. `max_history_search` is written as an ISO 8601 duration (`PT1M`), exactly as Python does. New `enums.SensorType`, `enums.SensorSubtype`, `entities.SensorRange`, `types.IsoDuration` and `types.IntOrFloat`. `SensorMask` always writes its four keys and keeps the int/float kind of `value` (numeric strings become floats, like Python).
+* **Behaviour change (JSON):** `CustomField` adds `id` (`null` when unset); `Geofence.owner_id` is always written (`null` when unset), nil geometries are written as `{}` and geometry numbers keep their input text.
+* `types.Time` (`exact_hour`) writes and reads microseconds (`08:30:00.250000`) and accepts `HH:MM`.
+* Documented difference kept on purpose: `Device.model` (when `nil`) and `Asset.authenticated_users` / `authenticated_assets` (when empty) are still omitted, because the Kafka devices service contract is Python 4.2.11 where those keys do not exist. Python fills the same defaults, so the decoded models are identical.
+
 ## 4.38.3
 
 ### Python

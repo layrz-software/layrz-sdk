@@ -69,3 +69,16 @@ def test_locator_expired() -> None:
   assert loc.mqtt_config is None
   assert loc.expires_at is None
   assert len(loc.assets) == 0
+
+
+def test_locator_mqtt_config_defaults_to_none_and_dumps_null() -> None:
+  loc = Locator.model_validate(
+    {'id': 'loc-1', 'token': 't', 'owner_id': 1, 'created_at': 1770465935, 'updated_at': 1770465935}
+  )
+
+  assert loc.mqtt_config is None
+
+  dumped = loc.model_dump(mode='json', by_alias=True)
+  assert 'mqtt_config' in dumped
+  assert dumped['mqtt_config'] is None
+  assert dumped['updated_at'] == 1770465935.0
