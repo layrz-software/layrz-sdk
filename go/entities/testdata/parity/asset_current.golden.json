@@ -1,0 +1,2530 @@
+[
+  {
+    "name": "rich_single",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "12.5"
+            },
+            {
+              "value": "abc"
+            },
+            {}
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": 300.5
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": 12.5
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "abc"
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": null
+            }
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0.0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": "PT5M0.5S"
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": null,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "rich_multiple_modes_assetmultiple",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ASSETMULTIPLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "12.5"
+            },
+            {
+              "value": "abc"
+            },
+            {}
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": 300.5
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ],
+      "children": [
+        {
+          "id": 101,
+          "name": "Child",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "12.5"
+                },
+                {
+                  "value": "abc"
+                },
+                {}
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": 300.5
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "name": "cf2",
+              "value": "v2"
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol": "proto",
+              "protocol_id": 5,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {}
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "ASSETMULTIPLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": 12.5
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "abc"
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": null
+            }
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0.0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": "PT5M0.5S"
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [],
+      "children": [
+        {
+          "id": 101,
+          "name": "Child",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": 12.5
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "abc"
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": null
+                }
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0.0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": "PT5M0.5S"
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min",
+              "type": "UNKNOWN",
+              "subtype": "UNKNOWN",
+              "formula": "",
+              "script": "",
+              "mask": [],
+              "measuring_unit": null,
+              "has_validator": false,
+              "min_value": null,
+              "max_value": null,
+              "is_instant": false,
+              "ranges": [],
+              "has_headers": false,
+              "headers": [],
+              "csv_separator": ",",
+              "parameter": "",
+              "parent_id": null,
+              "function_id": null,
+              "is_legacy": false,
+              "max_history_search": "PT1M"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "id": null,
+              "name": "cf2",
+              "value": "v2",
+              "is_fixed": false
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol_id": 5,
+              "protocol": "proto",
+              "model": null,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "children": [],
+          "static_position": null,
+          "points": [],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {
+              "name": "",
+              "phone": "",
+              "email": ""
+            }
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        }
+      ],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "children_dropped_when_single",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "12.5"
+            },
+            {
+              "value": "abc"
+            },
+            {}
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": 300.5
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ],
+      "children": [
+        {
+          "id": 101,
+          "name": "Asset 1",
+          "vin": "VIN123",
+          "plate": "ABC-123",
+          "kind_id": 4,
+          "operation_mode": "SINGLE",
+          "sensors": [
+            {
+              "id": 15,
+              "name": "Temperature",
+              "slug": "temperature",
+              "type": "LAMBDA",
+              "subtype": "CONDITION",
+              "formula": "GET_PARAM('temp') * 0.1",
+              "script": "",
+              "mask": [
+                {
+                  "icon": "thermometer-high",
+                  "text": "Hot",
+                  "color": "#FF0000",
+                  "value": 40
+                },
+                {
+                  "icon": null,
+                  "text": null,
+                  "color": null,
+                  "value": "12.5"
+                },
+                {
+                  "value": "abc"
+                },
+                {}
+              ],
+              "measuring_unit": "°C",
+              "has_validator": true,
+              "min_value": -40,
+              "max_value": 125.5,
+              "is_instant": true,
+              "ranges": [
+                {
+                  "x": 0,
+                  "y": 10.5
+                }
+              ],
+              "has_headers": true,
+              "headers": [
+                "a",
+                "b"
+              ],
+              "csv_separator": ";",
+              "parameter": "temp",
+              "parent_id": 3,
+              "function_id": 4,
+              "is_legacy": true,
+              "max_history_search": 300.5
+            },
+            {
+              "id": 16,
+              "name": "Min",
+              "slug": "min"
+            }
+          ],
+          "custom_fields": [
+            {
+              "id": 5,
+              "name": "cf",
+              "value": "v",
+              "is_fixed": true
+            },
+            {
+              "name": "cf2",
+              "value": "v2"
+            }
+          ],
+          "devices": [
+            {
+              "id": 10,
+              "name": "Truck 1",
+              "ident": "abc",
+              "protocol": "proto",
+              "protocol_id": 5,
+              "is_primary": true,
+              "modbus": null
+            }
+          ],
+          "primary_id": 10,
+          "contacts": [
+            {
+              "name": "Ann",
+              "phone": "+5215555555555",
+              "email": "ann@example.com"
+            },
+            {}
+          ],
+          "owner_id": 1,
+          "partition_number": 3,
+          "authenticated_users": [
+            {
+              "id": 1,
+              "name": "Root"
+            }
+          ],
+          "authenticated_assets": [
+            {
+              "id": 2,
+              "name": "Other"
+            }
+          ]
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": 12.5
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "abc"
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": null
+            }
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0.0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": "PT5M0.5S"
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": null,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "no_auth_lists",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "12.5"
+            },
+            {
+              "value": "abc"
+            },
+            {}
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": 300.5
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": 12.5
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "abc"
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": null
+            }
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0.0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": "PT5M0.5S"
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": null,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [],
+      "authenticated_assets": []
+    },
+    "error": null
+  },
+  {
+    "name": "sensor_minimal",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": null,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "sensor_mask_null",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s",
+          "mask": null
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": null,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "sensor_zero_history",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s",
+          "max_history_search": 0
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT0S"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": null,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "sensor_unknown_type",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 1,
+          "name": "s",
+          "slug": "s",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": null,
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "device_with_model",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "12.5"
+            },
+            {
+              "value": "abc"
+            },
+            {}
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": 300.5
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol": "proto",
+          "protocol_id": 5,
+          "is_primary": true,
+          "modbus": null,
+          "model": "MST01"
+        }
+      ],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "SINGLE",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": 12.5
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "abc"
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": null
+            }
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0.0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": "PT5M0.5S"
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [
+        {
+          "id": 10,
+          "name": "Truck 1",
+          "ident": "abc",
+          "protocol_id": 5,
+          "protocol": "proto",
+          "model": "MST01",
+          "is_primary": true,
+          "modbus": null
+        }
+      ],
+      "children": [],
+      "static_position": null,
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  },
+  {
+    "name": "static_with_position",
+    "input": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "12.5"
+            },
+            {
+              "value": "abc"
+            },
+            {}
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": 300.5
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "name": "cf2",
+          "value": "v2"
+        }
+      ],
+      "devices": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {}
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ],
+      "static_position": {
+        "latitude": 19.4,
+        "longitude": -99.1,
+        "altitude": 5.5
+      }
+    },
+    "ok": true,
+    "output": {
+      "id": 100,
+      "name": "Asset 1",
+      "vin": "VIN123",
+      "plate": "ABC-123",
+      "kind_id": 4,
+      "operation_mode": "STATIC",
+      "sensors": [
+        {
+          "id": 15,
+          "name": "Temperature",
+          "slug": "temperature",
+          "type": "LAMBDA",
+          "subtype": "CONDITION",
+          "formula": "GET_PARAM('temp') * 0.1",
+          "script": "",
+          "mask": [
+            {
+              "icon": "thermometer-high",
+              "text": "Hot",
+              "color": "#FF0000",
+              "value": 40
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": 12.5
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": "abc"
+            },
+            {
+              "icon": null,
+              "text": null,
+              "color": null,
+              "value": null
+            }
+          ],
+          "measuring_unit": "°C",
+          "has_validator": true,
+          "min_value": -40,
+          "max_value": 125.5,
+          "is_instant": true,
+          "ranges": [
+            {
+              "x": 0.0,
+              "y": 10.5
+            }
+          ],
+          "has_headers": true,
+          "headers": [
+            "a",
+            "b"
+          ],
+          "csv_separator": ";",
+          "parameter": "temp",
+          "parent_id": 3,
+          "function_id": 4,
+          "is_legacy": true,
+          "max_history_search": "PT5M0.5S"
+        },
+        {
+          "id": 16,
+          "name": "Min",
+          "slug": "min",
+          "type": "UNKNOWN",
+          "subtype": "UNKNOWN",
+          "formula": "",
+          "script": "",
+          "mask": [],
+          "measuring_unit": null,
+          "has_validator": false,
+          "min_value": null,
+          "max_value": null,
+          "is_instant": false,
+          "ranges": [],
+          "has_headers": false,
+          "headers": [],
+          "csv_separator": ",",
+          "parameter": "",
+          "parent_id": null,
+          "function_id": null,
+          "is_legacy": false,
+          "max_history_search": "PT1M"
+        }
+      ],
+      "custom_fields": [
+        {
+          "id": 5,
+          "name": "cf",
+          "value": "v",
+          "is_fixed": true
+        },
+        {
+          "id": null,
+          "name": "cf2",
+          "value": "v2",
+          "is_fixed": false
+        }
+      ],
+      "devices": [],
+      "children": [],
+      "static_position": {
+        "latitude": 19.4,
+        "longitude": -99.1,
+        "altitude": 5.5
+      },
+      "points": [],
+      "primary_id": 10,
+      "contacts": [
+        {
+          "name": "Ann",
+          "phone": "+5215555555555",
+          "email": "ann@example.com"
+        },
+        {
+          "name": "",
+          "phone": "",
+          "email": ""
+        }
+      ],
+      "owner_id": 1,
+      "partition_number": 3,
+      "authenticated_users": [
+        {
+          "id": 1,
+          "name": "Root"
+        }
+      ],
+      "authenticated_assets": [
+        {
+          "id": 2,
+          "name": "Other"
+        }
+      ]
+    },
+    "error": null
+  }
+]

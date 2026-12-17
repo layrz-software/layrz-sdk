@@ -1,0 +1,69 @@
+[
+  {
+    "name": "defaults",
+    "input": {},
+    "ok": true,
+    "output": {
+      "distance_traveled": 0.0,
+      "primary_device": "N/A",
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "full",
+    "input": {
+      "distance_traveled": 1234.5,
+      "primary_device": "abc",
+      "elapsed_time": 90.25
+    },
+    "ok": true,
+    "output": {
+      "distance_traveled": 1234.5,
+      "primary_device": "abc",
+      "elapsed_time": 90.25
+    },
+    "error": null
+  },
+  {
+    "name": "integer_distance",
+    "input": {
+      "distance_traveled": 10,
+      "elapsed_time": 3600
+    },
+    "ok": true,
+    "output": {
+      "distance_traveled": 10.0,
+      "primary_device": "N/A",
+      "elapsed_time": 3600.0
+    },
+    "error": null
+  },
+  {
+    "name": "tiny_distance",
+    "input": {
+      "distance_traveled": 1e-05
+    },
+    "ok": true,
+    "output": {
+      "distance_traveled": 1e-05,
+      "primary_device": "N/A",
+      "elapsed_time": 0.0
+    },
+    "error": null
+  },
+  {
+    "name": "large_distance",
+    "input": {
+      "distance_traveled": 1e+21,
+      "elapsed_time": 1000000.0
+    },
+    "ok": true,
+    "output": {
+      "distance_traveled": 1e+21,
+      "primary_device": "N/A",
+      "elapsed_time": 1000000.0
+    },
+    "error": null
+  }
+]

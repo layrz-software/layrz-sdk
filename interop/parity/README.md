@@ -16,3 +16,16 @@ The script aborts unless `layrz-sdk == 4.2.11` is installed. Output lands in
 Each case is `{"name", "input", "ok", "output", "error"}`. On failure `ok` is false, `output` null and
 `error` is `<ExceptionClass>: <first line of message>`. Cases that depend on `now()` carry
 `"nondeterministic_fields"`; those fields must not be compared.
+
+## Current-SDK fixtures
+
+`generate_current.py` imports the package in `python/` (the current data contract) instead of the pinned
+4.2.11 and writes `trigger`, `locator`, `asset_current` (Asset with nested sensors, custom fields, devices and
+authenticated lists) and `asset_constants` goldens plus `meta_current.json`. Regenerate with:
+
+```sh
+cd python && uv run python -I ../interop/parity/generate_current.py
+```
+
+(`uv run` may touch `python/uv.lock`; discard that change.) The Go tests are in
+`go/entities/parity_current_test.go`. The existing `asset_message` golden is identical to the current Python output.
