@@ -18,4 +18,6 @@ type AtsReception struct {
 	IsMerged bool `json:"is_merged"`
 	// OrderID is the order ID associated with the reception.
 	OrderID *int64 `json:"order_id,omitempty"`
+	// IsCalculated indicates if the reception is calculated.
+	IsCalculated bool `json:"is_calculated"`
 }

@@ -4,6 +4,8 @@ import "github.com/layrz-software/layrz-sdk/go/v4/types"
 
 // AtsPossibleEntry represents a possible entry entity in the ATS module.
 type AtsPossibleEntry struct {
+	// ID is the primary key of the possible entry.
+	ID int64 `json:"id"`
 	// InitialTankLevel is the initial tank level in liters.
 	InitialTankLevel float64 `json:"initial_tank_level"`
 	// TankAccumulator is the tank accumulator in liters.

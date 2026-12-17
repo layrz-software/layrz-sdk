@@ -1,7 +1,7 @@
 from datetime import timedelta
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_serializer
 
 from .asset import Asset
 
@@ -25,10 +25,21 @@ class Function(BaseModel):
     default=None,
     description='Maximum time for the function to run',
   )
+
+  @field_serializer('maximum_time', when_used='always')
+  def serialize_maximum_time(self, value: timedelta | None) -> float | None:
+    """Serialize maximum_time to total seconds."""
+    return value.total_seconds() if value is not None else None
+
   minutes_delta: timedelta | None = Field(
     default=None,
     description='Time delta in minutes for the function to run',
   )
+
+  @field_serializer('minutes_delta', when_used='always')
+  def serialize_minutes_delta(self, value: timedelta | None) -> float | None:
+    """Serialize minutes_delta to total seconds."""
+    return value.total_seconds() if value is not None else None
 
   external_identifiers: list[str] = Field(
     default_factory=list,
