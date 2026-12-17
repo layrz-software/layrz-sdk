@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.40.0
+
+### Python
+
+* `AtsPossibleEntry` adds the required `pk` field (JSON `id`), matching Go and the entities the ATS service reads. **Behaviour change (JSON)**: payloads without `id` no longer validate and the dump now includes `id`.
+* `AtsReception` adds `is_calculated` (`bool`, default `False`).
+* `Function` now serializes `maximum_time` and `minutes_delta` as float seconds (like `Trigger` timedeltas) instead of the ISO 8601 pydantic default. **Behaviour change (JSON)**: needed so Python and Go exchange the same wire format; float seconds are still accepted on input.
+
+### Dart
+
+* No changes in this release (version aligned). Dart has no `AtsPossibleEntry` or `AtsReception` equivalent with these fields, and its `Function` is an API model with a different shape.
+
+### Go
+
+* Added the `Function` entity (`id`, `name`, `maximum_time`, `minutes_delta` as `*types.Duration` float seconds, `external_identifiers`, `credentials`, `assets`, `owner_id`, `algorithm_id`).
+* `AtsPossibleEntry` adds `ID` (JSON `id`).
+* `AtsReception` adds `IsCalculated` (JSON `is_calculated`, always emitted).
+
 ## 4.39.0
 
 ### Python
