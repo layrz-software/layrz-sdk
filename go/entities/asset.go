@@ -46,8 +46,26 @@ type Asset struct {
 	AuthenticatedAssets []AuthenticatedAsset `json:"authenticated_assets,omitempty"`
 }
 
-// Primary returns the Device of the primary device associated with the asset
+// Primary returns the primary device associated with the asset, matching the Python SDK property.
+//
+// It returns nil unless the operation mode is SINGLE or MULTIPLE. Otherwise it returns a pointer to
+// the first device in Devices whose IsPrimary is true, or nil when there is none. A nil receiver
+// returns nil. The pointer aliases the Devices slice element, it is not a copy.
 func (a *Asset) Primary() *Device {
+	if a == nil {
+		return nil
+	}
+
+	if a.OperationMode != enums.AssetOperationModeSingle && a.OperationMode != enums.AssetOperationModeMultiple {
+		return nil
+	}
+
+	for i := range a.Devices {
+		if a.Devices[i].IsPrimary {
+			return &a.Devices[i]
+		}
+	}
+
 	return nil
 }
 
