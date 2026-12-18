@@ -12,6 +12,10 @@ class AtsPossibleEntry(BaseModel):
     serialize_by_alias=True,
   )
 
+  pk: int = Field(
+    description='Defines the primary key of the AtsPossibleEntry',
+    alias='id',
+  )
   initial_tank_level: float = Field(description='Initial tank level in liters', default=0.0)
   tank_accumulator: float = Field(description='Tank accumulator in liters', default=0.0)
   is_ready: bool = Field(description='Indicates if the entry is ready', default=False)

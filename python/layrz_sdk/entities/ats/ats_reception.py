@@ -48,3 +48,7 @@ class AtsReception(BaseModel):
     description='Order ID associated with the reception',
     default=None,
   )
+  is_calculated: bool = Field(
+    description='Indicates if the reception is calculated',
+    default=False,
+  )
