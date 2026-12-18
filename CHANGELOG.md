@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.40.1
+
+### Python
+
+* No changes in this release (version aligned).
+
+### Dart
+
+* No changes in this release (version aligned). `Asset.primary` is a stored API field in Dart, not a computed property.
+
+### Go
+
+* `Asset.Primary()` was a stub that always returned `nil`. It now matches the Python `Asset.primary` property: it returns `nil` unless the operation mode is `SINGLE` or `MULTIPLE`, otherwise the first device in `Devices` with `IsPrimary` set, or `nil` when there is none. It is also safe on a nil receiver.
+
 ## 4.40.0
 
 ### Python
