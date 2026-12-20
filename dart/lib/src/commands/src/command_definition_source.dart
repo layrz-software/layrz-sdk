@@ -32,6 +32,12 @@ enum CommandDefinitionSource {
   /// Layrz API Definition: `PSG`
   @JsonValue('PSG')
   psg,
+
+  /// [native] refers that the command is sent in the native protocol of the device, for example the
+  /// Teltonika text commands.
+  /// Layrz API Definition: `NATIVE`
+  @JsonValue('NATIVE')
+  native,
   ;
 
   @override

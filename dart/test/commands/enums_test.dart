@@ -176,6 +176,10 @@ void main() {
       expect(CommandDefinitionSource.psg.toJson(), 'PSG');
     });
 
+    test('CommandDefinitionSource.native wire value', () {
+      expect(CommandDefinitionSource.native.toJson(), 'NATIVE');
+    });
+
     test('CommandDefinitionSource.fromJson() all values', () {
       expect(CommandDefinitionSource.fromJson('FLESPI'), CommandDefinitionSource.flespi);
       expect(CommandDefinitionSource.fromJson('CUSTOM'), CommandDefinitionSource.custom);
@@ -183,6 +187,7 @@ void main() {
       expect(CommandDefinitionSource.fromJson('BLE'), CommandDefinitionSource.ble);
       expect(CommandDefinitionSource.fromJson('SERIAL'), CommandDefinitionSource.serial);
       expect(CommandDefinitionSource.fromJson('PSG'), CommandDefinitionSource.psg);
+      expect(CommandDefinitionSource.fromJson('NATIVE'), CommandDefinitionSource.native);
     });
 
     test('CommandDefinitionSource.fromJson() with unknown value defaults to custom', () {
@@ -198,6 +203,7 @@ void main() {
         CommandDefinitionSource.ble,
         CommandDefinitionSource.serial,
         CommandDefinitionSource.psg,
+        CommandDefinitionSource.native,
       ];
 
       for (final source in sources) {
@@ -214,6 +220,7 @@ void main() {
       expect(CommandDefinitionSource.ble.toString(), 'BLE');
       expect(CommandDefinitionSource.serial.toString(), 'SERIAL');
       expect(CommandDefinitionSource.psg.toString(), 'PSG');
+      expect(CommandDefinitionSource.native.toString(), 'NATIVE');
     });
   });
 
@@ -233,6 +240,7 @@ void main() {
       expect(converter.toJson(CommandDefinitionSource.ble), 'BLE');
       expect(converter.toJson(CommandDefinitionSource.serial), 'SERIAL');
       expect(converter.toJson(CommandDefinitionSource.psg), 'PSG');
+      expect(converter.toJson(CommandDefinitionSource.native), 'NATIVE');
     });
 
     test('CommandDefinitionSourceConverter roundtrip', () {
