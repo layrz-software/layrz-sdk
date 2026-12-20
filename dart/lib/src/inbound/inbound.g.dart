@@ -200,7 +200,9 @@ _InboundProtocolInput _$InboundProtocolInputFromJson(
   requiresStructure: json['requiresStructure'] as bool? ?? false,
   commandsStructure:
       (json['commandsStructure'] as List<dynamic>?)
-          ?.map((e) => CommandDefinition.fromJson(e as Map<String, dynamic>))
+          ?.map(
+            (e) => CommandDefinitionInput.fromJson(e as Map<String, dynamic>),
+          )
           .toList() ??
       const [],
   configStructure:

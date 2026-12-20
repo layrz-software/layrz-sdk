@@ -67,8 +67,15 @@ from .charts.timeline_chart import TimelineChart
 from .charts.timeline_serie import TimelineSerie
 from .charts.timeline_serie_item import TimelineSerieItem
 from .checkpoint import Checkpoint, CheckpointOperationMode, CheckpointRef
+from .command_definition import CommandDefinition
+from .command_definition_source import CommandDefinitionSource
+from .command_payload_data_type import CommandPayloadDataType
+from .command_payload_definition import CommandPayloadDefinition
 from .command_series_ticket import CommandSeriesTicket, CommandSeriesTicketStatus
+from .command_validation import CommandValidationError, CommandViolation, validate_payload
 from .comment import Comment
+from .confiot_file import ConfIoTFile
+from .confiot_namespace import ConfIoTNamespace
 from .custom_field import CustomField
 from .destination_phone import DestinationPhone
 from .device import Device
@@ -168,9 +175,17 @@ __all__ = [
   'CheckpointOperationMode',
   'CheckpointRef',
   'ColumnChart',
+  'CommandDefinition',
+  'CommandDefinitionSource',
+  'CommandPayloadDataType',
+  'CommandPayloadDefinition',
   'CommandSeriesTicket',
   'CommandSeriesTicketStatus',
   'Comment',
+  'CommandValidationError',
+  'CommandViolation',
+  'ConfIoTFile',
+  'ConfIoTNamespace',
   'CustomField',
   'CustomReportPage',
   'Device',
@@ -259,4 +274,5 @@ __all__ = [
   'collapse_header_matrix',
   'layout_header_grid',
   'leaf_headers',
+  'validate_payload',
 ]

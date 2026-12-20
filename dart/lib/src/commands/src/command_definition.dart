@@ -2,6 +2,8 @@ part of '../commands.dart';
 
 @freezed
 abstract class CommandDefinition with _$CommandDefinition {
+  const CommandDefinition._();
+
   const factory CommandDefinition({
     /// [name] is the name of the command, this is also the translation key.
     required String name,
@@ -14,12 +16,19 @@ abstract class CommandDefinition with _$CommandDefinition {
 
     /// [payload] is the list of parameters of the command.
     required List<CommandPayloadDefinition> payload,
-
-    /// [translationKey] is the translation key of the command.
-    String? translationKey,
   }) = _CommandDefinition;
 
   factory CommandDefinition.fromJson(Map<String, dynamic> json) => _$CommandDefinitionFromJson(json);
+
+  /// [toInput] converts this output definition into a mutable [CommandDefinitionInput].
+  ///
+  /// A null [description] becomes an empty string.
+  CommandDefinitionInput toInput() => CommandDefinitionInput(
+    name: name,
+    description: description ?? '',
+    sources: [...sources],
+    payload: payload.map((e) => e.toInput()).toList(),
+  );
 
   // coverage:ignore-start
   /// [fragment] is the fragment of the command definition.

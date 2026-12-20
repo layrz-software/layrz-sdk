@@ -2,6 +2,8 @@ part of '../commands.dart';
 
 @freezed
 abstract class CommandPayloadDefinition with _$CommandPayloadDefinition {
+  const CommandPayloadDefinition._();
+
   const factory CommandPayloadDefinition({
     /// [parameter] is the name of the parameter, this is also the translation key.
     required String parameter,
@@ -49,6 +51,23 @@ abstract class CommandPayloadDefinition with _$CommandPayloadDefinition {
   }) = _CommandPayloadDefinition;
 
   factory CommandPayloadDefinition.fromJson(Map<String, dynamic> json) => _$CommandPayloadDefinitionFromJson(json);
+
+  /// [toInput] converts this output definition into a mutable [CommandPayloadDefinitionInput], recursively
+  /// converting [nested]. A null [description] becomes an empty string and a null [isRequired] becomes false.
+  CommandPayloadDefinitionInput toInput() => CommandPayloadDefinitionInput(
+    parameter: parameter,
+    description: description ?? '',
+    dataType: dataType,
+    isRequired: isRequired ?? false,
+    minValue: minValue,
+    maxValue: maxValue,
+    minLength: minLength,
+    maxLength: maxLength,
+    choices: choices == null ? null : [...choices!],
+    regexPattern: regexPattern,
+    nested: nested?.map((e) => e.toInput()).toList(),
+    maxQuantity: maxQuantity,
+  );
 
   // coverage:ignore-start
   /// [fragment] is the fragment of the command payload definition.

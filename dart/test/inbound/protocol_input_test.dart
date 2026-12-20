@@ -364,5 +364,100 @@ void main() {
 
       expect(input.operationMode, OperationMode.simulation);
     });
+
+    test('commandsStructure serializes only the input keys', () {
+      const definition = CommandDefinition(
+        name: 'reboot',
+        description: 'Reboot device',
+        sources: [
+          CommandDefinitionSource.serial,
+          CommandDefinitionSource.native,
+        ],
+        payload: [
+          CommandPayloadDefinition(
+            parameter: 'delay',
+            dataType: CommandPayloadDataType.integer,
+            isRequired: true,
+            minValue: 1,
+          ),
+        ],
+      );
+      final input = InboundProtocolInput(
+        dynamicIcon: AvatarInput(type: AvatarType.icon, icon: null),
+        commandsStructure: [definition.toInput()],
+      );
+
+      final json = input.toJson();
+      final commands = json['commandsStructure'] as List;
+      expect(commands, hasLength(1));
+      final command = commands.first as Map<String, dynamic>;
+      expect(command.containsKey('translationKey'), isFalse);
+      expect(command.keys.toSet(), {
+        'name',
+        'description',
+        'sources',
+        'payload',
+      });
+    });
+
+    test(
+      'CommandDefinition.toInput preserves name, description, sources and payload',
+      () {
+        const definition = CommandDefinition(
+          name: 'configure',
+          description: 'Configure',
+          sources: [CommandDefinitionSource.ble],
+          payload: [
+            CommandPayloadDefinition(
+              parameter: 'mode',
+              description: 'Mode',
+              dataType: CommandPayloadDataType.choice,
+              choices: ['a', 'b'],
+            ),
+            CommandPayloadDefinition(
+              parameter: 'group',
+              dataType: CommandPayloadDataType.nested,
+              nested: [
+                CommandPayloadDefinition(
+                  parameter: 'inner',
+                  dataType: CommandPayloadDataType.string,
+                ),
+              ],
+            ),
+          ],
+        );
+
+        final input = definition.toInput();
+        expect(input.name, 'configure');
+        expect(input.description, 'Configure');
+        expect(input.sources, [CommandDefinitionSource.ble]);
+        expect(input.payload, hasLength(2));
+        expect(input.payload[0].parameter, 'mode');
+        expect(input.payload[0].description, 'Mode');
+        expect(input.payload[0].dataType, CommandPayloadDataType.choice);
+        expect(input.payload[0].choices, ['a', 'b']);
+        expect(input.payload[1].description, '');
+        expect(input.payload[1].isRequired, isFalse);
+        expect(input.payload[1].nested!.single.parameter, 'inner');
+      },
+    );
+
+    test(
+      'commandsStructure round-trips through JSON as CommandDefinitionInput',
+      () {
+        final input = InboundProtocolInput(
+          dynamicIcon: AvatarInput(type: AvatarType.icon, icon: null),
+          commandsStructure: [
+            CommandDefinitionInput(name: 'x', description: 'X'),
+          ],
+        );
+        final restored = InboundProtocolInput.fromJson(input.toJson());
+        expect(
+          restored.commandsStructure.single,
+          isA<CommandDefinitionInput>(),
+        );
+        expect(restored.commandsStructure.single.name, 'x');
+      },
+    );
   });
 }

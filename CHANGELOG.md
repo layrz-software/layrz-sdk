@@ -1,5 +1,25 @@
 # Changelog
 
+## 4.41.0
+
+### Python
+
+* Added the `.confiot` command-definition entities, ported from Dart: `CommandDefinition`, `CommandPayloadDefinition`, `CommandPayloadDataType`, `CommandDefinitionSource`, `ConfIoTNamespace` and `ConfIoTFile` (with the `commands_configuration` property). They use camelCase JSON aliases, accept snake_case names too, and always dump every key (`null` when unset). Unknown enum strings fall back to `CUSTOM`, `STRING` and `UNKNOWN`.
+* Added `CommandDefinitionSource.NATIVE` (the device's native protocol, for example the Teltonika text commands).
+* Added the payload validator `validate_payload(definition, payload)`, which raises `CommandValidationError` carrying every `CommandViolation` (`path` + `message`, for example `params[1].id`). It rejects unknown keys and checks required, STRING (length, full-match regex), INTEGER (no decimals), FLOAT, BOOLEAN, CHOICE, CHOICE_INDEX, NESTED, LIST (`nested` describes each element, `max_quantity`) and BLUETOOTH_PAIR (MAC address or list of them). Regexes must avoid lookarounds and backreferences so they also work in Go RE2.
+
+### Dart
+
+* Added `CommandDefinitionSource.native` (`NATIVE`), the device's native protocol, for example the Teltonika text commands. Older SDK versions decode it as `custom`.
+* Fixed saving an inbound protocol failing with `Field "translationKey" is not defined by type "CommandDefinitionInput"`. **Breaking change**: `InboundProtocolInput.commandsStructure` is now `List<CommandDefinitionInput>` (was `List<CommandDefinition>`). Added `CommandDefinition.toInput()` and `CommandPayloadDefinition.toInput()` to convert fetched definitions; callers that assigned `CommandDefinition` values must call `.toInput()`.
+* **Breaking change**: removed `CommandDefinition.translationKey`; the API never had it. Parsing a command JSON that still contains `translationKey` (for example old `.confiot` files) keeps working, the key is ignored and never serialized.
+
+### Go
+
+* Added the `.confiot` command-definition entities, ported from Dart: `entities.CommandDefinition`, `entities.CommandPayloadDefinition`, `entities.ConfIoTFile` (with `CommandsConfiguration()`), and the enums `enums.CommandDefinitionSource`, `enums.CommandPayloadDataType` and `enums.ConfIoTNamespace`. Nullable fields are pointers, every key is always marshaled (`null` when unset) and unknown enum strings fall back to `CUSTOM`, `STRING` and `UNKNOWN`.
+* Added `enums.CommandDefinitionSourceNative` (`NATIVE`).
+* Added `entities.ValidatePayload(def, payload)`, which returns a `*entities.CommandValidationError` with every `CommandViolation` found; it applies the same rules and messages as the Python `validate_payload`. Shared fixtures live in `interop/commands/`.
+
 ## 4.40.1
 
 ### Python

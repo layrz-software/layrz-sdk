@@ -227,7 +227,7 @@ void main() {
             'dataType': 'INTEGER',
           },
         ],
-        'translationKey': 'command.turn_on',
+        'translationKey': null,
       };
 
       final definition = CommandDefinition.fromJson(json);
@@ -237,7 +237,7 @@ void main() {
       expect(definition.description, 'Command to turn on the device');
       expect(definition.sources.length, 2);
       expect(definition.payload.length, 1);
-      expect(definition.translationKey, 'command.turn_on');
+      expect(definition.toJson().containsKey('translationKey'), isFalse);
     });
 
     test('CommandDefinition.fromJson() with minimal fields (required only)', () {
@@ -253,25 +253,25 @@ void main() {
       expect(definition.sources, [CommandDefinitionSource.flespi]);
       expect(definition.payload, isEmpty);
       expect(definition.description, isNull);
-      expect(definition.translationKey, isNull);
     });
 
     test('CommandDefinition with multiple sources', () {
       final json = <String, dynamic>{
         'name': 'Multi-Source Command',
-        'sources': ['FLESPI', 'CUSTOM', 'LAYRZ_LINK', 'BLE', 'SERIAL', 'PSG'],
+        'sources': ['FLESPI', 'CUSTOM', 'LAYRZ_LINK', 'BLE', 'SERIAL', 'PSG', 'NATIVE'],
         'payload': [],
       };
 
       final definition = CommandDefinition.fromJson(json);
 
-      expect(definition.sources.length, 6);
+      expect(definition.sources.length, 7);
       expect(definition.sources[0], CommandDefinitionSource.flespi);
       expect(definition.sources[1], CommandDefinitionSource.custom);
       expect(definition.sources[2], CommandDefinitionSource.layrzLink);
       expect(definition.sources[3], CommandDefinitionSource.ble);
       expect(definition.sources[4], CommandDefinitionSource.serial);
       expect(definition.sources[5], CommandDefinitionSource.psg);
+      expect(definition.sources[6], CommandDefinitionSource.native);
     });
 
     test('CommandDefinition with complex payload structure', () {
@@ -317,7 +317,6 @@ void main() {
             dataType: CommandPayloadDataType.string,
           ),
         ],
-        translationKey: 'cmd.serialize',
       );
 
       final json = original.toJson();
@@ -325,7 +324,7 @@ void main() {
       expect(json['name'], 'Serialize Command');
       expect(json['description'], 'Command for serialization');
       expect(json['sources'], ['CUSTOM', 'FLESPI']);
-      expect(json['translationKey'], 'cmd.serialize');
+      expect(json.containsKey('translationKey'), isFalse);
     });
 
     test('CommandDefinition roundtrip (toJson/fromJson)', () {
