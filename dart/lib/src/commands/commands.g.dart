@@ -21,7 +21,6 @@ _CommandDefinition _$CommandDefinitionFromJson(Map<String, dynamic> json) =>
             (e) => CommandPayloadDefinition.fromJson(e as Map<String, dynamic>),
           )
           .toList(),
-      translationKey: json['translationKey'] as String?,
     );
 
 Map<String, dynamic> _$CommandDefinitionToJson(_CommandDefinition instance) =>
@@ -32,7 +31,6 @@ Map<String, dynamic> _$CommandDefinitionToJson(_CommandDefinition instance) =>
           .map(const CommandDefinitionSourceConverter().toJson)
           .toList(),
       'payload': instance.payload.map((e) => e.toJson()).toList(),
-      'translationKey': instance.translationKey,
     };
 
 _CommandDefinitionInput _$CommandDefinitionInputFromJson(
@@ -166,6 +164,7 @@ const _$CommandDefinitionSourceEnumMap = {
   CommandDefinitionSource.ble: 'BLE',
   CommandDefinitionSource.serial: 'SERIAL',
   CommandDefinitionSource.psg: 'PSG',
+  CommandDefinitionSource.native: 'NATIVE',
 };
 
 const _$CommandPayloadDataTypeEnumMap = {

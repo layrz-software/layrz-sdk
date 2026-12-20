@@ -19,8 +19,7 @@ mixin _$CommandDefinition {
  String get name;/// [description] is the fallback name of the command, when the translation is not available.
  String? get description;/// [source] is the source of the command.
 @CommandDefinitionSourceConverter() List<CommandDefinitionSource> get sources;/// [payload] is the list of parameters of the command.
- List<CommandPayloadDefinition> get payload;/// [translationKey] is the translation key of the command.
- String? get translationKey;
+ List<CommandPayloadDefinition> get payload;
 /// Create a copy of CommandDefinition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -33,16 +32,16 @@ $CommandDefinitionCopyWith<CommandDefinition> get copyWith => _$CommandDefinitio
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommandDefinition&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.sources, sources)&&const DeepCollectionEquality().equals(other.payload, payload)&&(identical(other.translationKey, translationKey) || other.translationKey == translationKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommandDefinition&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.sources, sources)&&const DeepCollectionEquality().equals(other.payload, payload));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(sources),const DeepCollectionEquality().hash(payload),translationKey);
+int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(sources),const DeepCollectionEquality().hash(payload));
 
 @override
 String toString() {
-  return 'CommandDefinition(name: $name, description: $description, sources: $sources, payload: $payload, translationKey: $translationKey)';
+  return 'CommandDefinition(name: $name, description: $description, sources: $sources, payload: $payload)';
 }
 
 
@@ -53,7 +52,7 @@ abstract mixin class $CommandDefinitionCopyWith<$Res>  {
   factory $CommandDefinitionCopyWith(CommandDefinition value, $Res Function(CommandDefinition) _then) = _$CommandDefinitionCopyWithImpl;
 @useResult
 $Res call({
- String name, String? description,@CommandDefinitionSourceConverter() List<CommandDefinitionSource> sources, List<CommandPayloadDefinition> payload, String? translationKey
+ String name, String? description,@CommandDefinitionSourceConverter() List<CommandDefinitionSource> sources, List<CommandPayloadDefinition> payload
 });
 
 
@@ -70,14 +69,13 @@ class _$CommandDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of CommandDefinition
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? description = freezed,Object? sources = null,Object? payload = null,Object? translationKey = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? description = freezed,Object? sources = null,Object? payload = null,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
 as List<CommandDefinitionSource>,payload: null == payload ? _self.payload : payload // ignore: cast_nullable_to_non_nullable
-as List<CommandPayloadDefinition>,translationKey: freezed == translationKey ? _self.translationKey : translationKey // ignore: cast_nullable_to_non_nullable
-as String?,
+as List<CommandPayloadDefinition>,
   ));
 }
 
@@ -162,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String? description, @CommandDefinitionSourceConverter()  List<CommandDefinitionSource> sources,  List<CommandPayloadDefinition> payload,  String? translationKey)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String? description, @CommandDefinitionSourceConverter()  List<CommandDefinitionSource> sources,  List<CommandPayloadDefinition> payload)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CommandDefinition() when $default != null:
-return $default(_that.name,_that.description,_that.sources,_that.payload,_that.translationKey);case _:
+return $default(_that.name,_that.description,_that.sources,_that.payload);case _:
   return orElse();
 
 }
@@ -183,10 +181,10 @@ return $default(_that.name,_that.description,_that.sources,_that.payload,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String? description, @CommandDefinitionSourceConverter()  List<CommandDefinitionSource> sources,  List<CommandPayloadDefinition> payload,  String? translationKey)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String? description, @CommandDefinitionSourceConverter()  List<CommandDefinitionSource> sources,  List<CommandPayloadDefinition> payload)  $default,) {final _that = this;
 switch (_that) {
 case _CommandDefinition():
-return $default(_that.name,_that.description,_that.sources,_that.payload,_that.translationKey);case _:
+return $default(_that.name,_that.description,_that.sources,_that.payload);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +201,10 @@ return $default(_that.name,_that.description,_that.sources,_that.payload,_that.t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String? description, @CommandDefinitionSourceConverter()  List<CommandDefinitionSource> sources,  List<CommandPayloadDefinition> payload,  String? translationKey)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String? description, @CommandDefinitionSourceConverter()  List<CommandDefinitionSource> sources,  List<CommandPayloadDefinition> payload)?  $default,) {final _that = this;
 switch (_that) {
 case _CommandDefinition() when $default != null:
-return $default(_that.name,_that.description,_that.sources,_that.payload,_that.translationKey);case _:
+return $default(_that.name,_that.description,_that.sources,_that.payload);case _:
   return null;
 
 }
@@ -217,8 +215,8 @@ return $default(_that.name,_that.description,_that.sources,_that.payload,_that.t
 /// @nodoc
 @JsonSerializable()
 
-class _CommandDefinition implements CommandDefinition {
-  const _CommandDefinition({required this.name, this.description, @CommandDefinitionSourceConverter() required this.sources, required this.payload, this.translationKey});
+class _CommandDefinition extends CommandDefinition {
+  const _CommandDefinition({required this.name, this.description, @CommandDefinitionSourceConverter() required this.sources, required this.payload}): super._();
   factory _CommandDefinition.fromJson(Map<String, dynamic> json) => _$CommandDefinitionFromJson(json);
 
 /// [name] is the name of the command, this is also the translation key.
@@ -229,8 +227,6 @@ class _CommandDefinition implements CommandDefinition {
 @override@CommandDefinitionSourceConverter() final  List<CommandDefinitionSource> sources;
 /// [payload] is the list of parameters of the command.
 @override final  List<CommandPayloadDefinition> payload;
-/// [translationKey] is the translation key of the command.
-@override final  String? translationKey;
 
 /// Create a copy of CommandDefinition
 /// with the given fields replaced by the non-null parameter values.
@@ -245,16 +241,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommandDefinition&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.sources, sources)&&const DeepCollectionEquality().equals(other.payload, payload)&&(identical(other.translationKey, translationKey) || other.translationKey == translationKey));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommandDefinition&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.sources, sources)&&const DeepCollectionEquality().equals(other.payload, payload));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(sources),const DeepCollectionEquality().hash(payload),translationKey);
+int get hashCode => Object.hash(runtimeType,name,description,const DeepCollectionEquality().hash(sources),const DeepCollectionEquality().hash(payload));
 
 @override
 String toString() {
-  return 'CommandDefinition(name: $name, description: $description, sources: $sources, payload: $payload, translationKey: $translationKey)';
+  return 'CommandDefinition(name: $name, description: $description, sources: $sources, payload: $payload)';
 }
 
 
@@ -265,7 +261,7 @@ abstract mixin class _$CommandDefinitionCopyWith<$Res> implements $CommandDefini
   factory _$CommandDefinitionCopyWith(_CommandDefinition value, $Res Function(_CommandDefinition) _then) = __$CommandDefinitionCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String? description,@CommandDefinitionSourceConverter() List<CommandDefinitionSource> sources, List<CommandPayloadDefinition> payload, String? translationKey
+ String name, String? description,@CommandDefinitionSourceConverter() List<CommandDefinitionSource> sources, List<CommandPayloadDefinition> payload
 });
 
 
@@ -282,14 +278,13 @@ class __$CommandDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of CommandDefinition
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? description = freezed,Object? sources = null,Object? payload = null,Object? translationKey = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? description = freezed,Object? sources = null,Object? payload = null,}) {
   return _then(_CommandDefinition(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
 as List<CommandDefinitionSource>,payload: null == payload ? _self.payload : payload // ignore: cast_nullable_to_non_nullable
-as List<CommandPayloadDefinition>,translationKey: freezed == translationKey ? _self.translationKey : translationKey // ignore: cast_nullable_to_non_nullable
-as String?,
+as List<CommandPayloadDefinition>,
   ));
 }
 
@@ -794,8 +789,8 @@ return $default(_that.parameter,_that.description,_that.dataType,_that.isRequire
 /// @nodoc
 @JsonSerializable()
 
-class _CommandPayloadDefinition implements CommandPayloadDefinition {
-  const _CommandPayloadDefinition({required this.parameter, this.description, @CommandPayloadDataTypeConverter() required this.dataType, this.isRequired, this.minValue, this.maxValue, this.minLength, this.maxLength, this.choices, @RegExpOrNullConverter() this.regexPattern, this.nested, this.maxQuantity});
+class _CommandPayloadDefinition extends CommandPayloadDefinition {
+  const _CommandPayloadDefinition({required this.parameter, this.description, @CommandPayloadDataTypeConverter() required this.dataType, this.isRequired, this.minValue, this.maxValue, this.minLength, this.maxLength, this.choices, @RegExpOrNullConverter() this.regexPattern, this.nested, this.maxQuantity}): super._();
   factory _CommandPayloadDefinition.fromJson(Map<String, dynamic> json) => _$CommandPayloadDefinitionFromJson(json);
 
 /// [parameter] is the name of the parameter, this is also the translation key.

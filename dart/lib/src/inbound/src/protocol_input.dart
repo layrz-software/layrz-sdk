@@ -103,7 +103,7 @@ abstract class InboundProtocolInput with _$InboundProtocolInput {
     @Default(false) bool requiresStructure,
 
     /// [commandsStructure] is the structure of the commands for the protocol.
-    @Default([]) List<CommandDefinition> commandsStructure,
+    @Default([]) List<CommandDefinitionInput> commandsStructure,
 
     /// [configStructure] is the structure of the configuration for the protocol.
     @Default([]) List<ConfigGrouping> configStructure,
@@ -161,7 +161,10 @@ abstract class InboundProtocolInput with _$InboundProtocolInput {
             ),
           ],
         )..add(
-          GqlField(name: id == null ? 'addInboundProtocol' : 'editInboundProtocol', args: {'data': 'data'})
+          GqlField(
+              name: id == null ? 'addInboundProtocol' : 'editInboundProtocol',
+              args: {'data': 'data'},
+            )
             ..add(GqlField(name: 'status'))
             ..add(GqlField(name: 'errors'))
             ..add(GqlField(name: 'result', fragment: InboundProtocol.fragment)),
@@ -181,7 +184,9 @@ abstract class InboundProtocolInput with _$InboundProtocolInput {
 
       return (response.status, response.errors, response.result);
     } catch (e, stack) {
-      Log.critical('layrz_sdk/InboundProtocolInput/save(): General exception => $e\n$stack');
+      Log.critical(
+        'layrz_sdk/InboundProtocolInput/save(): General exception => $e\n$stack',
+      );
       return (ApiStatus.internalError, null, null);
     }
   }
