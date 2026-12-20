@@ -1,0 +1,71 @@
+{
+  "definition": {
+    "name": "everything",
+    "description": null,
+    "sources": ["NATIVE"],
+    "payload": [
+      {"parameter": "name", "description": null, "dataType": "STRING", "isRequired": true, "minValue": null, "maxValue": null, "minLength": 2, "maxLength": 5, "choices": null, "regexPattern": "[a-z0-9]+", "nested": null, "maxQuantity": null},
+      {"parameter": "count", "description": null, "dataType": "INTEGER", "isRequired": null, "minValue": 1, "maxValue": 10, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "nested": null, "maxQuantity": null},
+      {"parameter": "ratio", "description": null, "dataType": "FLOAT", "isRequired": null, "minValue": 0.5, "maxValue": 2.5, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "nested": null, "maxQuantity": null},
+      {"parameter": "enabled", "description": null, "dataType": "BOOLEAN", "isRequired": null, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "nested": null, "maxQuantity": null},
+      {"parameter": "mode", "description": null, "dataType": "CHOICE", "isRequired": null, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": ["a", "b"], "regexPattern": null, "nested": null, "maxQuantity": null},
+      {"parameter": "level", "description": null, "dataType": "CHOICE_INDEX", "isRequired": null, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": ["low", "mid", "high"], "regexPattern": null, "nested": null, "maxQuantity": null},
+      {"parameter": "options", "description": null, "dataType": "NESTED", "isRequired": null, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "maxQuantity": null, "nested": [
+        {"parameter": "id", "description": null, "dataType": "INTEGER", "isRequired": true, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "nested": null, "maxQuantity": null},
+        {"parameter": "label", "description": null, "dataType": "STRING", "isRequired": null, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "nested": null, "maxQuantity": null}
+      ]},
+      {"parameter": "params", "description": null, "dataType": "LIST", "isRequired": null, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "maxQuantity": 2, "nested": [
+        {"parameter": "id", "description": null, "dataType": "INTEGER", "isRequired": true, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "nested": null, "maxQuantity": null}
+      ]},
+      {"parameter": "pair", "description": null, "dataType": "BLUETOOTH_PAIR", "isRequired": null, "minValue": null, "maxValue": null, "minLength": null, "maxLength": null, "choices": null, "regexPattern": null, "nested": null, "maxQuantity": 2}
+    ]
+  },
+  "cases": [
+    {"name": "minimal valid", "payload": {"name": "ab"}, "violations": []},
+    {"name": "full valid", "payload": {"name": "abc12", "count": 10, "ratio": 2.5, "enabled": false, "mode": "b", "level": 2, "options": {"id": 1, "label": "x"}, "params": [{"id": 1}, {"id": 2}], "pair": ["AA:BB:CC:DD:EE:FF", "aabbccddeeff"]}, "violations": []},
+    {"name": "null optionals are skipped", "payload": {"name": "ab", "count": null, "options": null, "pair": null}, "violations": []},
+    {"name": "required missing", "payload": {}, "violations": [{"path": "name", "message": "is required"}]},
+    {"name": "required null", "payload": {"name": null}, "violations": [{"path": "name", "message": "is required"}]},
+    {"name": "unknown keys sorted", "payload": {"name": "ab", "zeta": 1, "alpha": 2}, "violations": [{"path": "alpha", "message": "unknown parameter"}, {"path": "zeta", "message": "unknown parameter"}]},
+    {"name": "string wrong type", "payload": {"name": 12}, "violations": [{"path": "name", "message": "must be a string"}]},
+    {"name": "string too short", "payload": {"name": "a"}, "violations": [{"path": "name", "message": "must be at least 2 characters"}]},
+    {"name": "string too long", "payload": {"name": "abcdef"}, "violations": [{"path": "name", "message": "must be at most 5 characters"}]},
+    {"name": "string regex mismatch", "payload": {"name": "AB"}, "violations": [{"path": "name", "message": "does not match the pattern"}]},
+    {"name": "string regex is a full match", "payload": {"name": "ab-"}, "violations": [{"path": "name", "message": "does not match the pattern"}]},
+    {"name": "string length counts characters", "payload": {"name": "ééé"}, "violations": [{"path": "name", "message": "does not match the pattern"}]},
+    {"name": "several violations in one string", "payload": {"name": "A"}, "violations": [{"path": "name", "message": "must be at least 2 characters"}, {"path": "name", "message": "does not match the pattern"}]},
+    {"name": "integer decimal rejected", "payload": {"name": "ab", "count": 2.5}, "violations": [{"path": "count", "message": "must be an integer"}]},
+    {"name": "integer valued float accepted", "payload": {"name": "ab", "count": 3.0}, "violations": []},
+    {"name": "integer string rejected", "payload": {"name": "ab", "count": "3"}, "violations": [{"path": "count", "message": "must be an integer"}]},
+    {"name": "integer bool rejected", "payload": {"name": "ab", "count": true}, "violations": [{"path": "count", "message": "must be an integer"}]},
+    {"name": "integer below min", "payload": {"name": "ab", "count": 0}, "violations": [{"path": "count", "message": "must be at least 1"}]},
+    {"name": "integer above max", "payload": {"name": "ab", "count": 11}, "violations": [{"path": "count", "message": "must be at most 10"}]},
+    {"name": "float accepts integer", "payload": {"name": "ab", "ratio": 1}, "violations": []},
+    {"name": "float string rejected", "payload": {"name": "ab", "ratio": "1.5"}, "violations": [{"path": "ratio", "message": "must be a number"}]},
+    {"name": "float below min", "payload": {"name": "ab", "ratio": 0.25}, "violations": [{"path": "ratio", "message": "must be at least 0.5"}]},
+    {"name": "float above max", "payload": {"name": "ab", "ratio": 3}, "violations": [{"path": "ratio", "message": "must be at most 2.5"}]},
+    {"name": "boolean rejects numbers", "payload": {"name": "ab", "enabled": 1}, "violations": [{"path": "enabled", "message": "must be a boolean"}]},
+    {"name": "boolean rejects strings", "payload": {"name": "ab", "enabled": "true"}, "violations": [{"path": "enabled", "message": "must be a boolean"}]},
+    {"name": "choice not listed", "payload": {"name": "ab", "mode": "c"}, "violations": [{"path": "mode", "message": "must be one of: a, b"}]},
+    {"name": "choice wrong type", "payload": {"name": "ab", "mode": 1}, "violations": [{"path": "mode", "message": "must be a string"}]},
+    {"name": "choice index out of range", "payload": {"name": "ab", "level": 3}, "violations": [{"path": "level", "message": "must be a valid choice index (0 to 2)"}]},
+    {"name": "choice index negative", "payload": {"name": "ab", "level": -1}, "violations": [{"path": "level", "message": "must be a valid choice index (0 to 2)"}]},
+    {"name": "choice index decimal", "payload": {"name": "ab", "level": 1.5}, "violations": [{"path": "level", "message": "must be an integer"}]},
+    {"name": "choice index string", "payload": {"name": "ab", "level": "1"}, "violations": [{"path": "level", "message": "must be an integer"}]},
+    {"name": "nested wrong type", "payload": {"name": "ab", "options": [1]}, "violations": [{"path": "options", "message": "must be an object"}]},
+    {"name": "nested required and unknown", "payload": {"name": "ab", "options": {"extra": 1}}, "violations": [{"path": "options.id", "message": "is required"}, {"path": "options.extra", "message": "unknown parameter"}]},
+    {"name": "nested field type", "payload": {"name": "ab", "options": {"id": 1.5, "label": 2}}, "violations": [{"path": "options.id", "message": "must be an integer"}, {"path": "options.label", "message": "must be a string"}]},
+    {"name": "list wrong type", "payload": {"name": "ab", "params": {"id": 1}}, "violations": [{"path": "params", "message": "must be an array"}]},
+    {"name": "list element not an object", "payload": {"name": "ab", "params": [5]}, "violations": [{"path": "params[0]", "message": "must be an object"}]},
+    {"name": "list element paths", "payload": {"name": "ab", "params": [{"id": 1}, {"id": 2.5}]}, "violations": [{"path": "params[1].id", "message": "must be an integer"}]},
+    {"name": "list element required and unknown", "payload": {"name": "ab", "params": [{}, {"id": 1, "x": 1}]}, "violations": [{"path": "params[0].id", "message": "is required"}, {"path": "params[1].x", "message": "unknown parameter"}]},
+    {"name": "list over max quantity", "payload": {"name": "ab", "params": [{"id": 1}, {"id": 2}, {"id": 3}]}, "violations": [{"path": "params", "message": "must contain at most 2 items"}]},
+    {"name": "bluetooth single mac", "payload": {"name": "ab", "pair": "AA:BB:CC:DD:EE:FF"}, "violations": []},
+    {"name": "bluetooth twelve hex digits", "payload": {"name": "ab", "pair": "aabbccddeeff"}, "violations": []},
+    {"name": "bluetooth invalid mac", "payload": {"name": "ab", "pair": "AA:BB:CC:DD:EE"}, "violations": [{"path": "pair", "message": "must be a MAC address (AA:BB:CC:DD:EE:FF or 12 hex digits)"}]},
+    {"name": "bluetooth wrong type", "payload": {"name": "ab", "pair": 12}, "violations": [{"path": "pair", "message": "must be a MAC address (AA:BB:CC:DD:EE:FF or 12 hex digits)"}]},
+    {"name": "bluetooth array element", "payload": {"name": "ab", "pair": ["AA:BB:CC:DD:EE:FF", "nope"]}, "violations": [{"path": "pair[1]", "message": "must be a MAC address (AA:BB:CC:DD:EE:FF or 12 hex digits)"}]},
+    {"name": "bluetooth over max quantity", "payload": {"name": "ab", "pair": ["aabbccddeeff", "aabbccddeeff", "aabbccddeeff"]}, "violations": [{"path": "pair", "message": "must contain at most 2 items"}]},
+    {"name": "every violation is reported", "payload": {"count": 0, "ratio": 9, "mode": "z", "options": {}, "params": [{}], "bad": true}, "violations": [{"path": "name", "message": "is required"}, {"path": "count", "message": "must be at least 1"}, {"path": "ratio", "message": "must be at most 2.5"}, {"path": "mode", "message": "must be one of: a, b"}, {"path": "options.id", "message": "is required"}, {"path": "params[0].id", "message": "is required"}, {"path": "bad", "message": "unknown parameter"}]}
+  ]
+}
