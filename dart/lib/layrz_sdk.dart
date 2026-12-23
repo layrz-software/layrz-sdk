@@ -30,6 +30,8 @@
 /// - [report_job] — Callers to start and poll asynchronous report jobs.
 /// - [simulation] — Simulation cycle catalog for the Layrz Cycle Scripting language.
 /// - [tag] — Tag model with [TagInput] and [TagVariant] to list, fetch, save and delete tags.
+/// - [tenvio] - Tenvio (Pick & Pack) models: [TenvioMatrixItem], [TenvioItem], [TenvioOrder], [TenvioPackage],
+///   [TenvioDispatchGuide] and [TenvioDriver] with their inputs, enums and API callers.
 /// - [time_of_day] — A framework-independent [TimeOfDay] class for time-of-day values.
 /// - [token] — Authentication token models and token audience types.
 /// - [utils] — Utility classes including [LayrzNumber] (base-36 encoding) and [ParamData]
@@ -98,6 +100,7 @@ export 'src/scripting/scripting.dart';
 export 'src/sensors/sensors.dart';
 export 'src/simulation/simulation.dart';
 export 'src/tag/tag.dart';
+export 'src/tenvio/tenvio.dart';
 export 'src/time_of_day/time_of_day.dart';
 export 'src/token/token.dart';
 export 'src/triggers/triggers.dart';
