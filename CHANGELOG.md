@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.42.0
+
+### Python
+
+* No changes in this release (version aligned).
+
+### Dart
+
+* Added the `tenvio` module (`package:layrz_sdk/layrz_sdk.dart`), ported from `layrz_models` and aligned with the backend GraphQL schema, so the Tenvio apps no longer need `layrz_models`. Models: `TenvioMatrixItem`, `TenvioItem`, `TenvioItemQuantity` (backend type `TenvioOrderItemQuantity`), `TenvioOrder`, `TenvioOrderPhotos`, `TenvioPackage`, `TenvioPackageQuantity`, `TenvioPackageHistory`, `TrackedTenvioPackage`, `TenvioDispatchGuide`, `TenvioRoute`, `TenvioDriver`, `TenvioHomeDriverItem`, `TenvioHomeDispatchGuideItem`, `TenvioUnregisteredUser`, `TenvioMonitorAccess`, `TenvioCustomProperty` and `TenvioDestinationSetup`, each mutable `*Input` as an `@unfreezed` class, and the enums `TenvioOrderStatus`, `TenvioPackageStatus`, `TenvioDispatchGuideStatus`, `TenvioItemLocation`, `TenvioItemStatus`, `TenvioOrderPhotoStatus`, `TenvioDestinationType`, `TenvioPropertyDataType` and `LabelFormat`. Statuses expose `Color` literals and the destination type exposes an `MdiIcons` icon. The old `*Converter` classes were not carried over, the models use `@JsonEnum`.
+* Added the API callers used today by the Tenvio apps. They authenticate only through the connector's `Authorization` header (an `apiToken` variable is never sent) and require `appId`, except `TenvioPackage.track`: `TenvioMatrixItem.fetchAll/fetch/deleteMultiple` and `TenvioMatrixItemInput.save`; `TenvioItem.fetchAll/fetch/deleteMultiple/generateLabel/bulkAdd` and `TenvioItemInput.save`; `TenvioDriver.fetchAll/fetch/deleteMultiple` and `TenvioDriverInput.save`; `TenvioOrder.fetchAll/fetch/initialize/startPacking/close` and `TenvioOrderInput.save` (with `shouldStart`); `TenvioPackage.fetchAll/fetch/open/track/fetchReceiving/initialize/loadItems/closeCurrent/generateLabel`; `TenvioDispatchGuide.fetchAll/fetch/initialize/startLoading/load/startValidation/generateLabel` and `TenvioDispatchGuideInput.save` (with `shouldStart`); `TenvioMonitorAccess.fetch` and `TenvioMonitorAccessInput.save`; and `TenvioDestinationSetup.save`. The operations that have no `result` in the backend (`deleteTenvioDrivers`, `deleteTenvioItems`, `deleteTenvioMatrixItems`, `closeCurrentTenvioPackage`, `loadTenvioItemsIntoAPackage`) do not select it. The label mutations return the base64 PNG. Every entity has a `static GqlFragment get fragment` with only fields that exist in the backend (`User.tenvioPhone` is never selected).
+* The driver app flow (confirm, departure, finish, deliver, drop off failed, returned, set active, route optimization, drivers home, driver login, driver session and start load wait) has models but no callers yet. `generateTenvioMatrixItemLabel` and `generateTenvioLabel` do not exist in the backend and were not ported, so there is no matrix item label caller.
+* **Behaviour change (JSON)** compared with the same models in `layrz_models`: `TenvioPhotos` is now `TenvioOrderPhotos`, with `urls` as `List<String>` (it was a single `String?` and decoded wrongly) and `packageId` (was `packagedId`); `TenvioPropertyDataType.mutipleChoices` is now `multipleChoices` (the wire value `MULTIPLE_CHOICES` is unchanged); `TenvioDispatchGuideInput` no longer has `warehouseId` nor `status` (the backend rejected them), and its `save` answers `badRequest` locally when `id` is `null`.
+* **Behaviour change (JSON)**: removed what the backend does not have: `TenvioItem.movements`, `TenvioOrder.packedImage`, `TenvioItemMovement` and `DropoffFailedReason`.
+* **Behaviour change (JSON)**: fields that are nullable in the backend are nullable in Dart: `TenvioMatrixItem.code`, `TenvioOrder.warehouse` and `warehouseId`, `TenvioDriver.name`, `TenvioDispatchGuide.ownerId`, `TenvioUnregisteredUser.name` and `email`. The list fields that the backend may answer as `null` decode as an empty list when the model has a default.
+* Added the fields and enums that the backend has and Dart lacked: `TenvioItem.status/packageId/package/orderId/order`, `TenvioPackage.order/orderId/dropOffFailedReason/packers/packersIds/driver/driverId/totalItems/appId`, `TenvioMatrixItem.orders/totalOrdered`, `TenvioDispatchGuide.ownerId`, `TenvioUnregisteredUser.addressIsPlusCode/orders` (and `TenvioUnregisteredUserInput.addressIsPlusCode`), `TrackedTenvioPackage.id`, `TenvioPackageHistory.madeById`, `TenvioItemQuantity.orderId/order`, `TenvioOrder.itemsIds`, and the enums `TenvioItemStatus`, `TenvioOrderPhotoStatus` and `LabelFormat`.
+* The `unknown` values of `TenvioOrderStatus`, `TenvioPackageStatus`, `TenvioDispatchGuideStatus` and `TenvioItemLocation` are only decoding fallbacks, the `*Input` models never send them. `TenvioCustomProperty.defaultValue` accepts a string, a number or a JSON structure through `TenvioDynamicValueConverter`.
+
+### Go
+
+* No changes in this release (version aligned).
+
 ## 4.41.0
 
 ### Python
