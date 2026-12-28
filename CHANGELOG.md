@@ -1,5 +1,20 @@
 # Changelog
 
+## 4.42.1
+
+### Python
+
+* No changes in this release (version aligned).
+
+### Dart
+
+* Fixed the Tenvio lists coming back empty when the backend answers a nested warehouse with a `null` name (for example `{"id": "35101", "name": null, "mode": null}`): one such record made the whole `fetchAll` fail with `internalError`.
+* **Behaviour change (JSON)**: a Tenvio warehouse without `name` now decodes as `null` in `TenvioItem.warehouse`, `TenvioOrder.warehouse/destinationWarehouse`, `TenvioPackage.warehouse/destinationWarehouse`, `TenvioDispatchGuide.warehouse` and `TenvioHomeDriverItem.warehouse`. The `warehouseId` and `destinationWarehouseId` fields are decoded as before. `Asset.name` is still required.
+
+### Go
+
+* No changes in this release (version aligned).
+
 ## 4.42.0
 
 ### Python
