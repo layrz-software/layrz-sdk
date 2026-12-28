@@ -24,7 +24,7 @@ abstract class TenvioDispatchGuide with _$TenvioDispatchGuide {
     String? qrCode,
 
     /// [warehouse] is the warehouse where the dispatch guide was created.
-    Asset? warehouse,
+    @JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse,
 
     /// [warehouseId] is the identifier of the warehouse where the dispatch guide was created.
     String? warehouseId,

@@ -128,9 +128,7 @@ _TenvioDispatchGuide _$TenvioDispatchGuideFromJson(Map<String, dynamic> json) =>
         unknownValue: TenvioDispatchGuideStatus.unknown,
       ),
       qrCode: json['qrCode'] as String?,
-      warehouse: json['warehouse'] == null
-          ? null
-          : Asset.fromJson(json['warehouse'] as Map<String, dynamic>),
+      warehouse: _tenvioWarehouseFromJson(json['warehouse']),
       warehouseId: json['warehouseId'] as String?,
       driver: json['driver'] == null
           ? null
@@ -281,9 +279,7 @@ _TenvioHomeDriverItem _$TenvioHomeDriverItemFromJson(
   Map<String, dynamic> json,
 ) => _TenvioHomeDriverItem(
   warehouseId: json['warehouseId'] as String?,
-  warehouse: json['warehouse'] == null
-      ? null
-      : Asset.fromJson(json['warehouse'] as Map<String, dynamic>),
+  warehouse: _tenvioWarehouseFromJson(json['warehouse']),
   dispatchGuides:
       (json['dispatchGuides'] as List<dynamic>?)
           ?.map(
@@ -343,9 +339,7 @@ _TenvioItem _$TenvioItemFromJson(Map<String, dynamic> json) => _TenvioItem(
   customProperties: const DynamicMapConverterNullable().fromJson(
     json['customProperties'],
   ),
-  warehouse: json['warehouse'] == null
-      ? null
-      : Asset.fromJson(json['warehouse'] as Map<String, dynamic>),
+  warehouse: _tenvioWarehouseFromJson(json['warehouse']),
   warehouseId: json['warehouseId'] as String?,
   packageId: json['packageId'] as String?,
   package: json['package'] == null
@@ -602,9 +596,7 @@ Map<String, dynamic> _$TenvioMonitorAccessInputToJson(
 _TenvioOrder _$TenvioOrderFromJson(Map<String, dynamic> json) => _TenvioOrder(
   id: json['id'] as String,
   ownerId: json['ownerId'] as String,
-  warehouse: json['warehouse'] == null
-      ? null
-      : Asset.fromJson(json['warehouse'] as Map<String, dynamic>),
+  warehouse: _tenvioWarehouseFromJson(json['warehouse']),
   warehouseId: json['warehouseId'] as String?,
   qrCode: json['qrCode'] as String?,
   status: $enumDecode(
@@ -615,9 +607,7 @@ _TenvioOrder _$TenvioOrderFromJson(Map<String, dynamic> json) => _TenvioOrder(
   destinationType: _tenvioDestinationTypeFromJson(
     json['destinationType'] as String?,
   ),
-  destinationWarehouse: json['destinationWarehouse'] == null
-      ? null
-      : Asset.fromJson(json['destinationWarehouse'] as Map<String, dynamic>),
+  destinationWarehouse: _tenvioWarehouseFromJson(json['destinationWarehouse']),
   destinationWarehouseId: json['destinationWarehouseId'] as String?,
   destinationUser: json['destinationUser'] == null
       ? null
@@ -782,9 +772,7 @@ _TenvioPackage _$TenvioPackageFromJson(
       ? null
       : TenvioOrder.fromJson(json['order'] as Map<String, dynamic>),
   warehouseId: json['warehouseId'] as String?,
-  warehouse: json['warehouse'] == null
-      ? null
-      : Asset.fromJson(json['warehouse'] as Map<String, dynamic>),
+  warehouse: _tenvioWarehouseFromJson(json['warehouse']),
   qrCode: json['qrCode'] as String?,
   items: (json['items'] as List<dynamic>?)
       ?.map((e) => TenvioPackageQuantity.fromJson(e as Map<String, dynamic>))
@@ -793,9 +781,7 @@ _TenvioPackage _$TenvioPackageFromJson(
   destinationType: _tenvioDestinationTypeFromJson(
     json['destinationType'] as String?,
   ),
-  destinationWarehouse: json['destinationWarehouse'] == null
-      ? null
-      : Asset.fromJson(json['destinationWarehouse'] as Map<String, dynamic>),
+  destinationWarehouse: _tenvioWarehouseFromJson(json['destinationWarehouse']),
   destinationWarehouseId: json['destinationWarehouseId'] as String?,
   destinationUser: json['destinationUser'] == null
       ? null
