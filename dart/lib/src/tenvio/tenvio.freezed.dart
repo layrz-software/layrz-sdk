@@ -916,7 +916,7 @@ mixin _$TenvioDispatchGuide {
  String? get ownerId;/// [status] is the status of the dispatch guide.
 @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown) TenvioDispatchGuideStatus get status;/// [qrCode] is the QR code of the dispatch guide.
  String? get qrCode;/// [warehouse] is the warehouse where the dispatch guide was created.
- Asset? get warehouse;/// [warehouseId] is the identifier of the warehouse where the dispatch guide was created.
+@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? get warehouse;/// [warehouseId] is the identifier of the warehouse where the dispatch guide was created.
  String? get warehouseId;/// [driver] is the driver assigned to the dispatch guide.
  TenvioDriver? get driver;/// [driverId] is the identifier of the driver assigned to the dispatch guide.
  String? get driverId;/// [loader] is the user assigned to load the dispatch guide.
@@ -960,7 +960,7 @@ abstract mixin class $TenvioDispatchGuideCopyWith<$Res>  {
   factory $TenvioDispatchGuideCopyWith(TenvioDispatchGuide value, $Res Function(TenvioDispatchGuide) _then) = _$TenvioDispatchGuideCopyWithImpl;
 @useResult
 $Res call({
- String id, String? ownerId,@JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown) TenvioDispatchGuideStatus status, String? qrCode, Asset? warehouse, String? warehouseId, TenvioDriver? driver, String? driverId, User? loader, String? loaderId, List<TenvioPackage> packages, List<String> packagesIds, bool hasRoute, List<String> route,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt
+ String id, String? ownerId,@JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown) TenvioDispatchGuideStatus status, String? qrCode,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? warehouseId, TenvioDriver? driver, String? driverId, User? loader, String? loaderId, List<TenvioPackage> packages, List<String> packagesIds, bool hasRoute, List<String> route,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt
 });
 
 
@@ -1116,7 +1116,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown)  TenvioDispatchGuideStatus status,  String? qrCode,  Asset? warehouse,  String? warehouseId,  TenvioDriver? driver,  String? driverId,  User? loader,  String? loaderId,  List<TenvioPackage> packages,  List<String> packagesIds,  bool hasRoute,  List<String> route, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown)  TenvioDispatchGuideStatus status,  String? qrCode, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  TenvioDriver? driver,  String? driverId,  User? loader,  String? loaderId,  List<TenvioPackage> packages,  List<String> packagesIds,  bool hasRoute,  List<String> route, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TenvioDispatchGuide() when $default != null:
 return $default(_that.id,_that.ownerId,_that.status,_that.qrCode,_that.warehouse,_that.warehouseId,_that.driver,_that.driverId,_that.loader,_that.loaderId,_that.packages,_that.packagesIds,_that.hasRoute,_that.route,_that.createdAt,_that.updatedAt);case _:
@@ -1137,7 +1137,7 @@ return $default(_that.id,_that.ownerId,_that.status,_that.qrCode,_that.warehouse
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown)  TenvioDispatchGuideStatus status,  String? qrCode,  Asset? warehouse,  String? warehouseId,  TenvioDriver? driver,  String? driverId,  User? loader,  String? loaderId,  List<TenvioPackage> packages,  List<String> packagesIds,  bool hasRoute,  List<String> route, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown)  TenvioDispatchGuideStatus status,  String? qrCode, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  TenvioDriver? driver,  String? driverId,  User? loader,  String? loaderId,  List<TenvioPackage> packages,  List<String> packagesIds,  bool hasRoute,  List<String> route, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _TenvioDispatchGuide():
 return $default(_that.id,_that.ownerId,_that.status,_that.qrCode,_that.warehouse,_that.warehouseId,_that.driver,_that.driverId,_that.loader,_that.loaderId,_that.packages,_that.packagesIds,_that.hasRoute,_that.route,_that.createdAt,_that.updatedAt);case _:
@@ -1157,7 +1157,7 @@ return $default(_that.id,_that.ownerId,_that.status,_that.qrCode,_that.warehouse
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown)  TenvioDispatchGuideStatus status,  String? qrCode,  Asset? warehouse,  String? warehouseId,  TenvioDriver? driver,  String? driverId,  User? loader,  String? loaderId,  List<TenvioPackage> packages,  List<String> packagesIds,  bool hasRoute,  List<String> route, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown)  TenvioDispatchGuideStatus status,  String? qrCode, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  TenvioDriver? driver,  String? driverId,  User? loader,  String? loaderId,  List<TenvioPackage> packages,  List<String> packagesIds,  bool hasRoute,  List<String> route, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _TenvioDispatchGuide() when $default != null:
 return $default(_that.id,_that.ownerId,_that.status,_that.qrCode,_that.warehouse,_that.warehouseId,_that.driver,_that.driverId,_that.loader,_that.loaderId,_that.packages,_that.packagesIds,_that.hasRoute,_that.route,_that.createdAt,_that.updatedAt);case _:
@@ -1172,7 +1172,7 @@ return $default(_that.id,_that.ownerId,_that.status,_that.qrCode,_that.warehouse
 @JsonSerializable()
 
 class _TenvioDispatchGuide extends TenvioDispatchGuide {
-  const _TenvioDispatchGuide({required this.id, this.ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown) required this.status, this.qrCode, this.warehouse, this.warehouseId, this.driver, this.driverId, this.loader, this.loaderId, this.packages = const [], this.packagesIds = const [], this.hasRoute = false, this.route = const [], @TimestampConverter() required this.createdAt, @TimestampConverter() required this.updatedAt}): super._();
+  const _TenvioDispatchGuide({required this.id, this.ownerId, @JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown) required this.status, this.qrCode, @JsonKey(fromJson: _tenvioWarehouseFromJson) this.warehouse, this.warehouseId, this.driver, this.driverId, this.loader, this.loaderId, this.packages = const [], this.packagesIds = const [], this.hasRoute = false, this.route = const [], @TimestampConverter() required this.createdAt, @TimestampConverter() required this.updatedAt}): super._();
   factory _TenvioDispatchGuide.fromJson(Map<String, dynamic> json) => _$TenvioDispatchGuideFromJson(json);
 
 /// [id] is the unique identifier of the dispatch guide.
@@ -1184,7 +1184,7 @@ class _TenvioDispatchGuide extends TenvioDispatchGuide {
 /// [qrCode] is the QR code of the dispatch guide.
 @override final  String? qrCode;
 /// [warehouse] is the warehouse where the dispatch guide was created.
-@override final  Asset? warehouse;
+@override@JsonKey(fromJson: _tenvioWarehouseFromJson) final  Asset? warehouse;
 /// [warehouseId] is the identifier of the warehouse where the dispatch guide was created.
 @override final  String? warehouseId;
 /// [driver] is the driver assigned to the dispatch guide.
@@ -1241,7 +1241,7 @@ abstract mixin class _$TenvioDispatchGuideCopyWith<$Res> implements $TenvioDispa
   factory _$TenvioDispatchGuideCopyWith(_TenvioDispatchGuide value, $Res Function(_TenvioDispatchGuide) _then) = __$TenvioDispatchGuideCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String? ownerId,@JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown) TenvioDispatchGuideStatus status, String? qrCode, Asset? warehouse, String? warehouseId, TenvioDriver? driver, String? driverId, User? loader, String? loaderId, List<TenvioPackage> packages, List<String> packagesIds, bool hasRoute, List<String> route,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt
+ String id, String? ownerId,@JsonKey(unknownEnumValue: TenvioDispatchGuideStatus.unknown) TenvioDispatchGuideStatus status, String? qrCode,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? warehouseId, TenvioDriver? driver, String? driverId, User? loader, String? loaderId, List<TenvioPackage> packages, List<String> packagesIds, bool hasRoute, List<String> route,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt
 });
 
 
@@ -2272,7 +2272,7 @@ mixin _$TenvioHomeDriverItem {
 
 /// [warehouseId] is the identifier of the warehouse.
  String? get warehouseId;/// [warehouse] is the warehouse.
- Asset? get warehouse;/// [dispatchGuides] is the summary of the dispatch guides in the warehouse.
+@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? get warehouse;/// [dispatchGuides] is the summary of the dispatch guides in the warehouse.
  List<TenvioHomeDispatchGuideItem> get dispatchGuides;
 /// Create a copy of TenvioHomeDriverItem
 /// with the given fields replaced by the non-null parameter values.
@@ -2306,7 +2306,7 @@ abstract mixin class $TenvioHomeDriverItemCopyWith<$Res>  {
   factory $TenvioHomeDriverItemCopyWith(TenvioHomeDriverItem value, $Res Function(TenvioHomeDriverItem) _then) = _$TenvioHomeDriverItemCopyWithImpl;
 @useResult
 $Res call({
- String? warehouseId, Asset? warehouse, List<TenvioHomeDispatchGuideItem> dispatchGuides
+ String? warehouseId,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, List<TenvioHomeDispatchGuideItem> dispatchGuides
 });
 
 
@@ -2425,7 +2425,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? warehouseId,  Asset? warehouse,  List<TenvioHomeDispatchGuideItem> dispatchGuides)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  List<TenvioHomeDispatchGuideItem> dispatchGuides)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TenvioHomeDriverItem() when $default != null:
 return $default(_that.warehouseId,_that.warehouse,_that.dispatchGuides);case _:
@@ -2446,7 +2446,7 @@ return $default(_that.warehouseId,_that.warehouse,_that.dispatchGuides);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? warehouseId,  Asset? warehouse,  List<TenvioHomeDispatchGuideItem> dispatchGuides)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  List<TenvioHomeDispatchGuideItem> dispatchGuides)  $default,) {final _that = this;
 switch (_that) {
 case _TenvioHomeDriverItem():
 return $default(_that.warehouseId,_that.warehouse,_that.dispatchGuides);case _:
@@ -2466,7 +2466,7 @@ return $default(_that.warehouseId,_that.warehouse,_that.dispatchGuides);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? warehouseId,  Asset? warehouse,  List<TenvioHomeDispatchGuideItem> dispatchGuides)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  List<TenvioHomeDispatchGuideItem> dispatchGuides)?  $default,) {final _that = this;
 switch (_that) {
 case _TenvioHomeDriverItem() when $default != null:
 return $default(_that.warehouseId,_that.warehouse,_that.dispatchGuides);case _:
@@ -2481,13 +2481,13 @@ return $default(_that.warehouseId,_that.warehouse,_that.dispatchGuides);case _:
 @JsonSerializable()
 
 class _TenvioHomeDriverItem extends TenvioHomeDriverItem {
-  const _TenvioHomeDriverItem({this.warehouseId, this.warehouse, this.dispatchGuides = const []}): super._();
+  const _TenvioHomeDriverItem({this.warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson) this.warehouse, this.dispatchGuides = const []}): super._();
   factory _TenvioHomeDriverItem.fromJson(Map<String, dynamic> json) => _$TenvioHomeDriverItemFromJson(json);
 
 /// [warehouseId] is the identifier of the warehouse.
 @override final  String? warehouseId;
 /// [warehouse] is the warehouse.
-@override final  Asset? warehouse;
+@override@JsonKey(fromJson: _tenvioWarehouseFromJson) final  Asset? warehouse;
 /// [dispatchGuides] is the summary of the dispatch guides in the warehouse.
 @override@JsonKey() final  List<TenvioHomeDispatchGuideItem> dispatchGuides;
 
@@ -2524,7 +2524,7 @@ abstract mixin class _$TenvioHomeDriverItemCopyWith<$Res> implements $TenvioHome
   factory _$TenvioHomeDriverItemCopyWith(_TenvioHomeDriverItem value, $Res Function(_TenvioHomeDriverItem) _then) = __$TenvioHomeDriverItemCopyWithImpl;
 @override @useResult
 $Res call({
- String? warehouseId, Asset? warehouse, List<TenvioHomeDispatchGuideItem> dispatchGuides
+ String? warehouseId,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, List<TenvioHomeDispatchGuideItem> dispatchGuides
 });
 
 
@@ -2864,7 +2864,7 @@ mixin _$TenvioItem {
 /// customer.
 @TimestampOrNullConverter() DateTime? get pickupDate;/// [customProperties] are the values of the custom properties of the item, the key is the name of the property.
 @DynamicMapConverterNullable() Map<String, dynamic>? get customProperties;/// [warehouse] is the warehouse where the item is located. Only available when the item is in the warehouse.
- Asset? get warehouse;/// [warehouseId] is the identifier of the warehouse where the item is located.
+@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? get warehouse;/// [warehouseId] is the identifier of the warehouse where the item is located.
  String? get warehouseId;/// [packageId] is the identifier of the package where the item is included.
  String? get packageId;/// [package] is the package where the item is included.
  TenvioPackage? get package;/// [orderId] is the identifier of the order where the item is included.
@@ -2904,7 +2904,7 @@ abstract mixin class $TenvioItemCopyWith<$Res>  {
   factory $TenvioItemCopyWith(TenvioItem value, $Res Function(TenvioItem) _then) = _$TenvioItemCopyWithImpl;
 @useResult
 $Res call({
- String id, String? matrixId, TenvioMatrixItem? matrix,@JsonKey(unknownEnumValue: TenvioItemLocation.unknown) TenvioItemLocation? location,@JsonKey(fromJson: _tenvioItemStatusFromJson) TenvioItemStatus? status, String? address,@TimestampOrNullConverter() DateTime? pickupDate,@DynamicMapConverterNullable() Map<String, dynamic>? customProperties, Asset? warehouse, String? warehouseId, String? packageId, TenvioPackage? package, String? orderId, TenvioOrder? order,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
+ String id, String? matrixId, TenvioMatrixItem? matrix,@JsonKey(unknownEnumValue: TenvioItemLocation.unknown) TenvioItemLocation? location,@JsonKey(fromJson: _tenvioItemStatusFromJson) TenvioItemStatus? status, String? address,@TimestampOrNullConverter() DateTime? pickupDate,@DynamicMapConverterNullable() Map<String, dynamic>? customProperties,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? warehouseId, String? packageId, TenvioPackage? package, String? orderId, TenvioOrder? order,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
 });
 
 
@@ -3072,7 +3072,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? matrixId,  TenvioMatrixItem? matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown)  TenvioItemLocation? location, @JsonKey(fromJson: _tenvioItemStatusFromJson)  TenvioItemStatus? status,  String? address, @TimestampOrNullConverter()  DateTime? pickupDate, @DynamicMapConverterNullable()  Map<String, dynamic>? customProperties,  Asset? warehouse,  String? warehouseId,  String? packageId,  TenvioPackage? package,  String? orderId,  TenvioOrder? order, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String? matrixId,  TenvioMatrixItem? matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown)  TenvioItemLocation? location, @JsonKey(fromJson: _tenvioItemStatusFromJson)  TenvioItemStatus? status,  String? address, @TimestampOrNullConverter()  DateTime? pickupDate, @DynamicMapConverterNullable()  Map<String, dynamic>? customProperties, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  String? packageId,  TenvioPackage? package,  String? orderId,  TenvioOrder? order, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TenvioItem() when $default != null:
 return $default(_that.id,_that.matrixId,_that.matrix,_that.location,_that.status,_that.address,_that.pickupDate,_that.customProperties,_that.warehouse,_that.warehouseId,_that.packageId,_that.package,_that.orderId,_that.order,_that.createdAt,_that.updatedAt);case _:
@@ -3093,7 +3093,7 @@ return $default(_that.id,_that.matrixId,_that.matrix,_that.location,_that.status
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? matrixId,  TenvioMatrixItem? matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown)  TenvioItemLocation? location, @JsonKey(fromJson: _tenvioItemStatusFromJson)  TenvioItemStatus? status,  String? address, @TimestampOrNullConverter()  DateTime? pickupDate, @DynamicMapConverterNullable()  Map<String, dynamic>? customProperties,  Asset? warehouse,  String? warehouseId,  String? packageId,  TenvioPackage? package,  String? orderId,  TenvioOrder? order, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String? matrixId,  TenvioMatrixItem? matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown)  TenvioItemLocation? location, @JsonKey(fromJson: _tenvioItemStatusFromJson)  TenvioItemStatus? status,  String? address, @TimestampOrNullConverter()  DateTime? pickupDate, @DynamicMapConverterNullable()  Map<String, dynamic>? customProperties, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  String? packageId,  TenvioPackage? package,  String? orderId,  TenvioOrder? order, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _TenvioItem():
 return $default(_that.id,_that.matrixId,_that.matrix,_that.location,_that.status,_that.address,_that.pickupDate,_that.customProperties,_that.warehouse,_that.warehouseId,_that.packageId,_that.package,_that.orderId,_that.order,_that.createdAt,_that.updatedAt);case _:
@@ -3113,7 +3113,7 @@ return $default(_that.id,_that.matrixId,_that.matrix,_that.location,_that.status
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? matrixId,  TenvioMatrixItem? matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown)  TenvioItemLocation? location, @JsonKey(fromJson: _tenvioItemStatusFromJson)  TenvioItemStatus? status,  String? address, @TimestampOrNullConverter()  DateTime? pickupDate, @DynamicMapConverterNullable()  Map<String, dynamic>? customProperties,  Asset? warehouse,  String? warehouseId,  String? packageId,  TenvioPackage? package,  String? orderId,  TenvioOrder? order, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String? matrixId,  TenvioMatrixItem? matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown)  TenvioItemLocation? location, @JsonKey(fromJson: _tenvioItemStatusFromJson)  TenvioItemStatus? status,  String? address, @TimestampOrNullConverter()  DateTime? pickupDate, @DynamicMapConverterNullable()  Map<String, dynamic>? customProperties, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  String? packageId,  TenvioPackage? package,  String? orderId,  TenvioOrder? order, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _TenvioItem() when $default != null:
 return $default(_that.id,_that.matrixId,_that.matrix,_that.location,_that.status,_that.address,_that.pickupDate,_that.customProperties,_that.warehouse,_that.warehouseId,_that.packageId,_that.package,_that.orderId,_that.order,_that.createdAt,_that.updatedAt);case _:
@@ -3128,7 +3128,7 @@ return $default(_that.id,_that.matrixId,_that.matrix,_that.location,_that.status
 @JsonSerializable()
 
 class _TenvioItem extends TenvioItem {
-  const _TenvioItem({required this.id, this.matrixId, this.matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown) this.location, @JsonKey(fromJson: _tenvioItemStatusFromJson) this.status, this.address, @TimestampOrNullConverter() this.pickupDate, @DynamicMapConverterNullable() this.customProperties, this.warehouse, this.warehouseId, this.packageId, this.package, this.orderId, this.order, @TimestampOrNullConverter() this.createdAt, @TimestampOrNullConverter() this.updatedAt}): super._();
+  const _TenvioItem({required this.id, this.matrixId, this.matrix, @JsonKey(unknownEnumValue: TenvioItemLocation.unknown) this.location, @JsonKey(fromJson: _tenvioItemStatusFromJson) this.status, this.address, @TimestampOrNullConverter() this.pickupDate, @DynamicMapConverterNullable() this.customProperties, @JsonKey(fromJson: _tenvioWarehouseFromJson) this.warehouse, this.warehouseId, this.packageId, this.package, this.orderId, this.order, @TimestampOrNullConverter() this.createdAt, @TimestampOrNullConverter() this.updatedAt}): super._();
   factory _TenvioItem.fromJson(Map<String, dynamic> json) => _$TenvioItemFromJson(json);
 
 /// [id] is the unique identifier of the item.
@@ -3149,7 +3149,7 @@ class _TenvioItem extends TenvioItem {
 /// [customProperties] are the values of the custom properties of the item, the key is the name of the property.
 @override@DynamicMapConverterNullable() final  Map<String, dynamic>? customProperties;
 /// [warehouse] is the warehouse where the item is located. Only available when the item is in the warehouse.
-@override final  Asset? warehouse;
+@override@JsonKey(fromJson: _tenvioWarehouseFromJson) final  Asset? warehouse;
 /// [warehouseId] is the identifier of the warehouse where the item is located.
 @override final  String? warehouseId;
 /// [packageId] is the identifier of the package where the item is included.
@@ -3198,7 +3198,7 @@ abstract mixin class _$TenvioItemCopyWith<$Res> implements $TenvioItemCopyWith<$
   factory _$TenvioItemCopyWith(_TenvioItem value, $Res Function(_TenvioItem) _then) = __$TenvioItemCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String? matrixId, TenvioMatrixItem? matrix,@JsonKey(unknownEnumValue: TenvioItemLocation.unknown) TenvioItemLocation? location,@JsonKey(fromJson: _tenvioItemStatusFromJson) TenvioItemStatus? status, String? address,@TimestampOrNullConverter() DateTime? pickupDate,@DynamicMapConverterNullable() Map<String, dynamic>? customProperties, Asset? warehouse, String? warehouseId, String? packageId, TenvioPackage? package, String? orderId, TenvioOrder? order,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
+ String id, String? matrixId, TenvioMatrixItem? matrix,@JsonKey(unknownEnumValue: TenvioItemLocation.unknown) TenvioItemLocation? location,@JsonKey(fromJson: _tenvioItemStatusFromJson) TenvioItemStatus? status, String? address,@TimestampOrNullConverter() DateTime? pickupDate,@DynamicMapConverterNullable() Map<String, dynamic>? customProperties,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? warehouseId, String? packageId, TenvioPackage? package, String? orderId, TenvioOrder? order,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
 });
 
 
@@ -5615,12 +5615,12 @@ mixin _$TenvioOrder {
 /// [id] is the unique identifier of the order.
  String get id;/// [ownerId] is the identifier of the owner of the order.
  String get ownerId;/// [warehouse] is the warehouse where the order is located.
- Asset? get warehouse;/// [warehouseId] is the identifier of the warehouse where the order is located.
+@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? get warehouse;/// [warehouseId] is the identifier of the warehouse where the order is located.
  String? get warehouseId;/// [qrCode] is the QR code of the order, it contains the URI `tenvio://orders/:id`.
  String? get qrCode;/// [status] is the status of the order.
 @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown) TenvioOrderStatus get status;/// [destinationType] is the type of the destination.
 @JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? get destinationType;/// [destinationWarehouse] is the warehouse destination of the order.
- Asset? get destinationWarehouse;/// [destinationWarehouseId] is the identifier of the warehouse destination of the order.
+@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? get destinationWarehouse;/// [destinationWarehouseId] is the identifier of the warehouse destination of the order.
  String? get destinationWarehouseId;/// [destinationUser] is the user destination of the order.
  User? get destinationUser;/// [destinationUserId] is the identifier of the user destination of the order.
  String? get destinationUserId;/// [destinationUnregistered] is the unregistered user destination of the order.
@@ -5668,7 +5668,7 @@ abstract mixin class $TenvioOrderCopyWith<$Res>  {
   factory $TenvioOrderCopyWith(TenvioOrder value, $Res Function(TenvioOrder) _then) = _$TenvioOrderCopyWithImpl;
 @useResult
 $Res call({
- String id, String ownerId, Asset? warehouse, String? warehouseId, String? qrCode,@JsonKey(unknownEnumValue: TenvioOrderStatus.unknown) TenvioOrderStatus status,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType, Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered, List<String> notes, bool? requiresPhotos, bool? highPriority, List<User>? packers, List<String>? packersIds, List<TenvioItemQuantity>? itemQuantities, List<TenvioItem>? items, List<String>? itemsIds, List<TenvioOrderPhotos>? statusPhotos,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
+ String id, String ownerId,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? warehouseId, String? qrCode,@JsonKey(unknownEnumValue: TenvioOrderStatus.unknown) TenvioOrderStatus status,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered, List<String> notes, bool? requiresPhotos, bool? highPriority, List<User>? packers, List<String>? packersIds, List<TenvioItemQuantity>? itemQuantities, List<TenvioItem>? items, List<String>? itemsIds, List<TenvioOrderPhotos>? statusPhotos,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
 });
 
 
@@ -5843,7 +5843,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String ownerId,  Asset? warehouse,  String? warehouseId,  String? qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown)  TenvioOrderStatus status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType,  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered,  List<String> notes,  bool? requiresPhotos,  bool? highPriority,  List<User>? packers,  List<String>? packersIds,  List<TenvioItemQuantity>? itemQuantities,  List<TenvioItem>? items,  List<String>? itemsIds,  List<TenvioOrderPhotos>? statusPhotos, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String ownerId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  String? qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown)  TenvioOrderStatus status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered,  List<String> notes,  bool? requiresPhotos,  bool? highPriority,  List<User>? packers,  List<String>? packersIds,  List<TenvioItemQuantity>? itemQuantities,  List<TenvioItem>? items,  List<String>? itemsIds,  List<TenvioOrderPhotos>? statusPhotos, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TenvioOrder() when $default != null:
 return $default(_that.id,_that.ownerId,_that.warehouse,_that.warehouseId,_that.qrCode,_that.status,_that.destinationType,_that.destinationWarehouse,_that.destinationWarehouseId,_that.destinationUser,_that.destinationUserId,_that.destinationUnregistered,_that.notes,_that.requiresPhotos,_that.highPriority,_that.packers,_that.packersIds,_that.itemQuantities,_that.items,_that.itemsIds,_that.statusPhotos,_that.createdAt,_that.updatedAt);case _:
@@ -5864,7 +5864,7 @@ return $default(_that.id,_that.ownerId,_that.warehouse,_that.warehouseId,_that.q
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String ownerId,  Asset? warehouse,  String? warehouseId,  String? qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown)  TenvioOrderStatus status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType,  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered,  List<String> notes,  bool? requiresPhotos,  bool? highPriority,  List<User>? packers,  List<String>? packersIds,  List<TenvioItemQuantity>? itemQuantities,  List<TenvioItem>? items,  List<String>? itemsIds,  List<TenvioOrderPhotos>? statusPhotos, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String ownerId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  String? qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown)  TenvioOrderStatus status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered,  List<String> notes,  bool? requiresPhotos,  bool? highPriority,  List<User>? packers,  List<String>? packersIds,  List<TenvioItemQuantity>? itemQuantities,  List<TenvioItem>? items,  List<String>? itemsIds,  List<TenvioOrderPhotos>? statusPhotos, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _TenvioOrder():
 return $default(_that.id,_that.ownerId,_that.warehouse,_that.warehouseId,_that.qrCode,_that.status,_that.destinationType,_that.destinationWarehouse,_that.destinationWarehouseId,_that.destinationUser,_that.destinationUserId,_that.destinationUnregistered,_that.notes,_that.requiresPhotos,_that.highPriority,_that.packers,_that.packersIds,_that.itemQuantities,_that.items,_that.itemsIds,_that.statusPhotos,_that.createdAt,_that.updatedAt);case _:
@@ -5884,7 +5884,7 @@ return $default(_that.id,_that.ownerId,_that.warehouse,_that.warehouseId,_that.q
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String ownerId,  Asset? warehouse,  String? warehouseId,  String? qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown)  TenvioOrderStatus status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType,  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered,  List<String> notes,  bool? requiresPhotos,  bool? highPriority,  List<User>? packers,  List<String>? packersIds,  List<TenvioItemQuantity>? itemQuantities,  List<TenvioItem>? items,  List<String>? itemsIds,  List<TenvioOrderPhotos>? statusPhotos, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String ownerId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? warehouseId,  String? qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown)  TenvioOrderStatus status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered,  List<String> notes,  bool? requiresPhotos,  bool? highPriority,  List<User>? packers,  List<String>? packersIds,  List<TenvioItemQuantity>? itemQuantities,  List<TenvioItem>? items,  List<String>? itemsIds,  List<TenvioOrderPhotos>? statusPhotos, @TimestampOrNullConverter()  DateTime? createdAt, @TimestampOrNullConverter()  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _TenvioOrder() when $default != null:
 return $default(_that.id,_that.ownerId,_that.warehouse,_that.warehouseId,_that.qrCode,_that.status,_that.destinationType,_that.destinationWarehouse,_that.destinationWarehouseId,_that.destinationUser,_that.destinationUserId,_that.destinationUnregistered,_that.notes,_that.requiresPhotos,_that.highPriority,_that.packers,_that.packersIds,_that.itemQuantities,_that.items,_that.itemsIds,_that.statusPhotos,_that.createdAt,_that.updatedAt);case _:
@@ -5899,7 +5899,7 @@ return $default(_that.id,_that.ownerId,_that.warehouse,_that.warehouseId,_that.q
 @JsonSerializable()
 
 class _TenvioOrder extends TenvioOrder {
-  const _TenvioOrder({required this.id, required this.ownerId, this.warehouse, this.warehouseId, this.qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown) required this.status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson) this.destinationType, this.destinationWarehouse, this.destinationWarehouseId, this.destinationUser, this.destinationUserId, this.destinationUnregistered, this.notes = const [], this.requiresPhotos, this.highPriority, this.packers, this.packersIds, this.itemQuantities, this.items, this.itemsIds, this.statusPhotos, @TimestampOrNullConverter() this.createdAt, @TimestampOrNullConverter() this.updatedAt}): super._();
+  const _TenvioOrder({required this.id, required this.ownerId, @JsonKey(fromJson: _tenvioWarehouseFromJson) this.warehouse, this.warehouseId, this.qrCode, @JsonKey(unknownEnumValue: TenvioOrderStatus.unknown) required this.status, @JsonKey(fromJson: _tenvioDestinationTypeFromJson) this.destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson) this.destinationWarehouse, this.destinationWarehouseId, this.destinationUser, this.destinationUserId, this.destinationUnregistered, this.notes = const [], this.requiresPhotos, this.highPriority, this.packers, this.packersIds, this.itemQuantities, this.items, this.itemsIds, this.statusPhotos, @TimestampOrNullConverter() this.createdAt, @TimestampOrNullConverter() this.updatedAt}): super._();
   factory _TenvioOrder.fromJson(Map<String, dynamic> json) => _$TenvioOrderFromJson(json);
 
 /// [id] is the unique identifier of the order.
@@ -5907,7 +5907,7 @@ class _TenvioOrder extends TenvioOrder {
 /// [ownerId] is the identifier of the owner of the order.
 @override final  String ownerId;
 /// [warehouse] is the warehouse where the order is located.
-@override final  Asset? warehouse;
+@override@JsonKey(fromJson: _tenvioWarehouseFromJson) final  Asset? warehouse;
 /// [warehouseId] is the identifier of the warehouse where the order is located.
 @override final  String? warehouseId;
 /// [qrCode] is the QR code of the order, it contains the URI `tenvio://orders/:id`.
@@ -5917,7 +5917,7 @@ class _TenvioOrder extends TenvioOrder {
 /// [destinationType] is the type of the destination.
 @override@JsonKey(fromJson: _tenvioDestinationTypeFromJson) final  TenvioDestinationType? destinationType;
 /// [destinationWarehouse] is the warehouse destination of the order.
-@override final  Asset? destinationWarehouse;
+@override@JsonKey(fromJson: _tenvioWarehouseFromJson) final  Asset? destinationWarehouse;
 /// [destinationWarehouseId] is the identifier of the warehouse destination of the order.
 @override final  String? destinationWarehouseId;
 /// [destinationUser] is the user destination of the order.
@@ -5982,7 +5982,7 @@ abstract mixin class _$TenvioOrderCopyWith<$Res> implements $TenvioOrderCopyWith
   factory _$TenvioOrderCopyWith(_TenvioOrder value, $Res Function(_TenvioOrder) _then) = __$TenvioOrderCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String ownerId, Asset? warehouse, String? warehouseId, String? qrCode,@JsonKey(unknownEnumValue: TenvioOrderStatus.unknown) TenvioOrderStatus status,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType, Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered, List<String> notes, bool? requiresPhotos, bool? highPriority, List<User>? packers, List<String>? packersIds, List<TenvioItemQuantity>? itemQuantities, List<TenvioItem>? items, List<String>? itemsIds, List<TenvioOrderPhotos>? statusPhotos,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
+ String id, String ownerId,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? warehouseId, String? qrCode,@JsonKey(unknownEnumValue: TenvioOrderStatus.unknown) TenvioOrderStatus status,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered, List<String> notes, bool? requiresPhotos, bool? highPriority, List<User>? packers, List<String>? packersIds, List<TenvioItemQuantity>? itemQuantities, List<TenvioItem>? items, List<String>? itemsIds, List<TenvioOrderPhotos>? statusPhotos,@TimestampOrNullConverter() DateTime? createdAt,@TimestampOrNullConverter() DateTime? updatedAt
 });
 
 
@@ -6737,12 +6737,12 @@ mixin _$TenvioPackage {
  String? get orderId;/// [order] is the order of the package.
  TenvioOrder? get order;/// [warehouseId] is the identifier of the warehouse where the package is located.
  String? get warehouseId;/// [warehouse] is the warehouse where the package is located.
- Asset? get warehouse;/// [qrCode] is the QR code of the package, it contains the URI `tenvio://orders/:orderId/packages/:packageId`.
+@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? get warehouse;/// [qrCode] is the QR code of the package, it contains the URI `tenvio://orders/:orderId/packages/:packageId`.
  String? get qrCode;/// [items] are the quantities of matrix items included in the package.
  List<TenvioPackageQuantity>? get items;/// [totalItems] is the total number of physical items included in the package.
  int? get totalItems;/// [destinationType] is the type of the destination.
 @JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? get destinationType;/// [destinationWarehouse] is the warehouse destination of the package.
- Asset? get destinationWarehouse;/// [destinationWarehouseId] is the identifier of the warehouse destination of the package.
+@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? get destinationWarehouse;/// [destinationWarehouseId] is the identifier of the warehouse destination of the package.
  String? get destinationWarehouseId;/// [destinationUser] is the user destination of the package.
  User? get destinationUser;/// [destinationUserId] is the identifier of the user destination of the package.
  String? get destinationUserId;/// [destinationUnregistered] is the unregistered user destination of the package.
@@ -6792,7 +6792,7 @@ abstract mixin class $TenvioPackageCopyWith<$Res>  {
   factory $TenvioPackageCopyWith(TenvioPackage value, $Res Function(TenvioPackage) _then) = _$TenvioPackageCopyWithImpl;
 @useResult
 $Res call({
- String id, String trackingId, String? orderId, TenvioOrder? order, String? warehouseId, Asset? warehouse, String? qrCode, List<TenvioPackageQuantity>? items, int? totalItems,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType, Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered,@JsonKey(unknownEnumValue: TenvioPackageStatus.unknown) TenvioPackageStatus status, String? dropOffFailedReason, List<User>? packers, List<String>? packersIds, User? driver, String? driverId, String? appId,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt, bool isCurrent, List<TenvioPackageHistory>? history, bool requiresPhotos, String? signature
+ String id, String trackingId, String? orderId, TenvioOrder? order, String? warehouseId,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? qrCode, List<TenvioPackageQuantity>? items, int? totalItems,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered,@JsonKey(unknownEnumValue: TenvioPackageStatus.unknown) TenvioPackageStatus status, String? dropOffFailedReason, List<User>? packers, List<String>? packersIds, User? driver, String? driverId, String? appId,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt, bool isCurrent, List<TenvioPackageHistory>? history, bool requiresPhotos, String? signature
 });
 
 
@@ -6996,7 +6996,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String trackingId,  String? orderId,  TenvioOrder? order,  String? warehouseId,  Asset? warehouse,  String? qrCode,  List<TenvioPackageQuantity>? items,  int? totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType,  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown)  TenvioPackageStatus status,  String? dropOffFailedReason,  List<User>? packers,  List<String>? packersIds,  User? driver,  String? driverId,  String? appId, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  bool isCurrent,  List<TenvioPackageHistory>? history,  bool requiresPhotos,  String? signature)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String trackingId,  String? orderId,  TenvioOrder? order,  String? warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? qrCode,  List<TenvioPackageQuantity>? items,  int? totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown)  TenvioPackageStatus status,  String? dropOffFailedReason,  List<User>? packers,  List<String>? packersIds,  User? driver,  String? driverId,  String? appId, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  bool isCurrent,  List<TenvioPackageHistory>? history,  bool requiresPhotos,  String? signature)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TenvioPackage() when $default != null:
 return $default(_that.id,_that.trackingId,_that.orderId,_that.order,_that.warehouseId,_that.warehouse,_that.qrCode,_that.items,_that.totalItems,_that.destinationType,_that.destinationWarehouse,_that.destinationWarehouseId,_that.destinationUser,_that.destinationUserId,_that.destinationUnregistered,_that.status,_that.dropOffFailedReason,_that.packers,_that.packersIds,_that.driver,_that.driverId,_that.appId,_that.createdAt,_that.updatedAt,_that.isCurrent,_that.history,_that.requiresPhotos,_that.signature);case _:
@@ -7017,7 +7017,7 @@ return $default(_that.id,_that.trackingId,_that.orderId,_that.order,_that.wareho
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String trackingId,  String? orderId,  TenvioOrder? order,  String? warehouseId,  Asset? warehouse,  String? qrCode,  List<TenvioPackageQuantity>? items,  int? totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType,  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown)  TenvioPackageStatus status,  String? dropOffFailedReason,  List<User>? packers,  List<String>? packersIds,  User? driver,  String? driverId,  String? appId, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  bool isCurrent,  List<TenvioPackageHistory>? history,  bool requiresPhotos,  String? signature)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String trackingId,  String? orderId,  TenvioOrder? order,  String? warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? qrCode,  List<TenvioPackageQuantity>? items,  int? totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown)  TenvioPackageStatus status,  String? dropOffFailedReason,  List<User>? packers,  List<String>? packersIds,  User? driver,  String? driverId,  String? appId, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  bool isCurrent,  List<TenvioPackageHistory>? history,  bool requiresPhotos,  String? signature)  $default,) {final _that = this;
 switch (_that) {
 case _TenvioPackage():
 return $default(_that.id,_that.trackingId,_that.orderId,_that.order,_that.warehouseId,_that.warehouse,_that.qrCode,_that.items,_that.totalItems,_that.destinationType,_that.destinationWarehouse,_that.destinationWarehouseId,_that.destinationUser,_that.destinationUserId,_that.destinationUnregistered,_that.status,_that.dropOffFailedReason,_that.packers,_that.packersIds,_that.driver,_that.driverId,_that.appId,_that.createdAt,_that.updatedAt,_that.isCurrent,_that.history,_that.requiresPhotos,_that.signature);case _:
@@ -7037,7 +7037,7 @@ return $default(_that.id,_that.trackingId,_that.orderId,_that.order,_that.wareho
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String trackingId,  String? orderId,  TenvioOrder? order,  String? warehouseId,  Asset? warehouse,  String? qrCode,  List<TenvioPackageQuantity>? items,  int? totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType,  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown)  TenvioPackageStatus status,  String? dropOffFailedReason,  List<User>? packers,  List<String>? packersIds,  User? driver,  String? driverId,  String? appId, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  bool isCurrent,  List<TenvioPackageHistory>? history,  bool requiresPhotos,  String? signature)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String trackingId,  String? orderId,  TenvioOrder? order,  String? warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? warehouse,  String? qrCode,  List<TenvioPackageQuantity>? items,  int? totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson)  TenvioDestinationType? destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson)  Asset? destinationWarehouse,  String? destinationWarehouseId,  User? destinationUser,  String? destinationUserId,  TenvioUnregisteredUser? destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown)  TenvioPackageStatus status,  String? dropOffFailedReason,  List<User>? packers,  List<String>? packersIds,  User? driver,  String? driverId,  String? appId, @TimestampConverter()  DateTime createdAt, @TimestampConverter()  DateTime updatedAt,  bool isCurrent,  List<TenvioPackageHistory>? history,  bool requiresPhotos,  String? signature)?  $default,) {final _that = this;
 switch (_that) {
 case _TenvioPackage() when $default != null:
 return $default(_that.id,_that.trackingId,_that.orderId,_that.order,_that.warehouseId,_that.warehouse,_that.qrCode,_that.items,_that.totalItems,_that.destinationType,_that.destinationWarehouse,_that.destinationWarehouseId,_that.destinationUser,_that.destinationUserId,_that.destinationUnregistered,_that.status,_that.dropOffFailedReason,_that.packers,_that.packersIds,_that.driver,_that.driverId,_that.appId,_that.createdAt,_that.updatedAt,_that.isCurrent,_that.history,_that.requiresPhotos,_that.signature);case _:
@@ -7052,7 +7052,7 @@ return $default(_that.id,_that.trackingId,_that.orderId,_that.order,_that.wareho
 @JsonSerializable()
 
 class _TenvioPackage extends TenvioPackage {
-  const _TenvioPackage({required this.id, required this.trackingId, this.orderId, this.order, this.warehouseId, this.warehouse, this.qrCode, this.items, this.totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson) this.destinationType, this.destinationWarehouse, this.destinationWarehouseId, this.destinationUser, this.destinationUserId, this.destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown) required this.status, this.dropOffFailedReason, this.packers, this.packersIds, this.driver, this.driverId, this.appId, @TimestampConverter() required this.createdAt, @TimestampConverter() required this.updatedAt, this.isCurrent = false, this.history, this.requiresPhotos = false, this.signature}): super._();
+  const _TenvioPackage({required this.id, required this.trackingId, this.orderId, this.order, this.warehouseId, @JsonKey(fromJson: _tenvioWarehouseFromJson) this.warehouse, this.qrCode, this.items, this.totalItems, @JsonKey(fromJson: _tenvioDestinationTypeFromJson) this.destinationType, @JsonKey(fromJson: _tenvioWarehouseFromJson) this.destinationWarehouse, this.destinationWarehouseId, this.destinationUser, this.destinationUserId, this.destinationUnregistered, @JsonKey(unknownEnumValue: TenvioPackageStatus.unknown) required this.status, this.dropOffFailedReason, this.packers, this.packersIds, this.driver, this.driverId, this.appId, @TimestampConverter() required this.createdAt, @TimestampConverter() required this.updatedAt, this.isCurrent = false, this.history, this.requiresPhotos = false, this.signature}): super._();
   factory _TenvioPackage.fromJson(Map<String, dynamic> json) => _$TenvioPackageFromJson(json);
 
 /// [id] is the unique identifier of the package.
@@ -7066,7 +7066,7 @@ class _TenvioPackage extends TenvioPackage {
 /// [warehouseId] is the identifier of the warehouse where the package is located.
 @override final  String? warehouseId;
 /// [warehouse] is the warehouse where the package is located.
-@override final  Asset? warehouse;
+@override@JsonKey(fromJson: _tenvioWarehouseFromJson) final  Asset? warehouse;
 /// [qrCode] is the QR code of the package, it contains the URI `tenvio://orders/:orderId/packages/:packageId`.
 @override final  String? qrCode;
 /// [items] are the quantities of matrix items included in the package.
@@ -7076,7 +7076,7 @@ class _TenvioPackage extends TenvioPackage {
 /// [destinationType] is the type of the destination.
 @override@JsonKey(fromJson: _tenvioDestinationTypeFromJson) final  TenvioDestinationType? destinationType;
 /// [destinationWarehouse] is the warehouse destination of the package.
-@override final  Asset? destinationWarehouse;
+@override@JsonKey(fromJson: _tenvioWarehouseFromJson) final  Asset? destinationWarehouse;
 /// [destinationWarehouseId] is the identifier of the warehouse destination of the package.
 @override final  String? destinationWarehouseId;
 /// [destinationUser] is the user destination of the package.
@@ -7145,7 +7145,7 @@ abstract mixin class _$TenvioPackageCopyWith<$Res> implements $TenvioPackageCopy
   factory _$TenvioPackageCopyWith(_TenvioPackage value, $Res Function(_TenvioPackage) _then) = __$TenvioPackageCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String trackingId, String? orderId, TenvioOrder? order, String? warehouseId, Asset? warehouse, String? qrCode, List<TenvioPackageQuantity>? items, int? totalItems,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType, Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered,@JsonKey(unknownEnumValue: TenvioPackageStatus.unknown) TenvioPackageStatus status, String? dropOffFailedReason, List<User>? packers, List<String>? packersIds, User? driver, String? driverId, String? appId,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt, bool isCurrent, List<TenvioPackageHistory>? history, bool requiresPhotos, String? signature
+ String id, String trackingId, String? orderId, TenvioOrder? order, String? warehouseId,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse, String? qrCode, List<TenvioPackageQuantity>? items, int? totalItems,@JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType,@JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? destinationWarehouse, String? destinationWarehouseId, User? destinationUser, String? destinationUserId, TenvioUnregisteredUser? destinationUnregistered,@JsonKey(unknownEnumValue: TenvioPackageStatus.unknown) TenvioPackageStatus status, String? dropOffFailedReason, List<User>? packers, List<String>? packersIds, User? driver, String? driverId, String? appId,@TimestampConverter() DateTime createdAt,@TimestampConverter() DateTime updatedAt, bool isCurrent, List<TenvioPackageHistory>? history, bool requiresPhotos, String? signature
 });
 
 

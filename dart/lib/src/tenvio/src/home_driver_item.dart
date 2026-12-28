@@ -12,7 +12,7 @@ abstract class TenvioHomeDriverItem with _$TenvioHomeDriverItem {
     String? warehouseId,
 
     /// [warehouse] is the warehouse.
-    Asset? warehouse,
+    @JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse,
 
     /// [dispatchGuides] is the summary of the dispatch guides in the warehouse.
     @Default([]) List<TenvioHomeDispatchGuideItem> dispatchGuides,

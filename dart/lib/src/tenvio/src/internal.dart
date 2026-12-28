@@ -232,6 +232,13 @@ Future<String?> _tenvioGenerateLabel({
 }
 // coverage:ignore-end
 
+/// Decodes a nested warehouse. It is `null` when [json] is `null` or when the warehouse has no `name`, which the backend
+/// can answer and [Asset] does not accept. The sibling identifier field of the model is decoded on its own, so it is kept.
+Asset? _tenvioWarehouseFromJson(Object? json) {
+  if (json is! Map || json['name'] == null) return null;
+  return Asset.fromJson(Map<String, dynamic>.from(json));
+}
+
 /// Decodes a GraphQL list of objects with [fromJson]. A `null` payload is an empty list.
 List<T> _tenvioDecodeList<T>(Object? json, T Function(Map<String, dynamic> json) fromJson) {
   return [for (final element in json as List? ?? const []) fromJson(Map<String, dynamic>.from(element as Map))];

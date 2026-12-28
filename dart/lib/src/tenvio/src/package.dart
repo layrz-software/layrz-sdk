@@ -26,7 +26,7 @@ abstract class TenvioPackage with _$TenvioPackage {
     String? warehouseId,
 
     /// [warehouse] is the warehouse where the package is located.
-    Asset? warehouse,
+    @JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse,
 
     /// [qrCode] is the QR code of the package, it contains the URI `tenvio://orders/:orderId/packages/:packageId`.
     String? qrCode,
@@ -41,7 +41,7 @@ abstract class TenvioPackage with _$TenvioPackage {
     @JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType,
 
     /// [destinationWarehouse] is the warehouse destination of the package.
-    Asset? destinationWarehouse,
+    @JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? destinationWarehouse,
 
     /// [destinationWarehouseId] is the identifier of the warehouse destination of the package.
     String? destinationWarehouseId,

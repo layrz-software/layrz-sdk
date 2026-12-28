@@ -37,7 +37,7 @@ abstract class TenvioItem with _$TenvioItem {
     @DynamicMapConverterNullable() Map<String, dynamic>? customProperties,
 
     /// [warehouse] is the warehouse where the item is located. Only available when the item is in the warehouse.
-    Asset? warehouse,
+    @JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse,
 
     /// [warehouseId] is the identifier of the warehouse where the item is located.
     String? warehouseId,

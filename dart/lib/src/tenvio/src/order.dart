@@ -17,7 +17,7 @@ abstract class TenvioOrder with _$TenvioOrder {
     required String ownerId,
 
     /// [warehouse] is the warehouse where the order is located.
-    Asset? warehouse,
+    @JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? warehouse,
 
     /// [warehouseId] is the identifier of the warehouse where the order is located.
     String? warehouseId,
@@ -32,7 +32,7 @@ abstract class TenvioOrder with _$TenvioOrder {
     @JsonKey(fromJson: _tenvioDestinationTypeFromJson) TenvioDestinationType? destinationType,
 
     /// [destinationWarehouse] is the warehouse destination of the order.
-    Asset? destinationWarehouse,
+    @JsonKey(fromJson: _tenvioWarehouseFromJson) Asset? destinationWarehouse,
 
     /// [destinationWarehouseId] is the identifier of the warehouse destination of the order.
     String? destinationWarehouseId,
